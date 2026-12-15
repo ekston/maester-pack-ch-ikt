@@ -21,7 +21,12 @@
       "scope": "DLP policy presence; review actual rule actions, locations, exclusions and test events.",
       "review": "Verify predicate, licensing, Purview connection and approved data handling rules.",
       "status": "candidate",
-      "countsAsCoverage": false
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1025",
+        "MP.CHIKT.1026"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
     },
     {
       "id": "CAND.mobile-data-boundary",
@@ -41,7 +46,12 @@
       "scope": "App-to-app data transfer settings for managed iOS and Android apps only.",
       "review": "Verify policy settings, managed app coverage, assignment, exceptions and observed behaviour.",
       "status": "candidate",
-      "countsAsCoverage": false
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1018",
+        "MP.CHIKT.1019"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
     },
     {
       "id": "CAND.mobile-encryption",
@@ -61,7 +71,12 @@
       "scope": "Encryption setting for managed app data; not every file or device.",
       "review": "Review actual encryption predicate, scope and device state.",
       "status": "candidate",
-      "countsAsCoverage": false
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1020",
+        "MP.CHIKT.1021"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
     },
     {
       "id": "CAND.sharing-boundary",
@@ -142,7 +157,12 @@
       "scope": "Defender scanning and monitoring settings.",
       "review": "Check policy implementation versus actual endpoint telemetry, signatures and exclusions.",
       "status": "candidate",
-      "countsAsCoverage": false
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1023",
+        "MP.CHIKT.1024"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
     },
     {
       "id": "CAND.collaboration-malware",
@@ -162,7 +182,11 @@
       "scope": "Malware scanning and download prevention in M365 collaboration workloads.",
       "review": "Verify native predicates and detection scope; download restriction by itself is not detection.",
       "status": "candidate",
-      "countsAsCoverage": false
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1022"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
     },
     {
       "id": "CAND.office-macro",
