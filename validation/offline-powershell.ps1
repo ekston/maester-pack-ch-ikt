@@ -119,4 +119,28 @@ $script:dkim=@();Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM miss
 $script:accepted[0].SendingFromDomainDisabled=$true;Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM no applicable domains';Assert-Equal $script:detail.SkippedBecause 'Custom' 'DKIM skip'
 $script:accepted=@();Assert-Throws {Test-MtChfinmaDkimConfiguration} 'Empty domain inventory'
 $script:dkimError=$true;Assert-Throws {Test-MtChfinmaDkimConfiguration} 'Inventory error'
+# CH-IKT aggregation rejects missing, duplicate, mismatched and unknown native results.
+. "$root/maester-pack-ch-ikt/helpers/Invoke-MtChiktBuiltInCheck.ps1"
+function Get-MtSafeMarkdown { param([string]$Text); $Text }
+function Invoke-MtTest { [CmdletBinding()]param([string]$Id,[hashtable]$Parameter); $script:chiktRows[$Id] }
+$script:chiktRows=@{}
+function New-SyntheticChiktRow {param([string]$Id,[string]$Result); [pscustomobject]@{Id=$Id;Result=$Result;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic'}}}
+foreach($status in @('Passed','Failed','Investigate','Skipped','NotRun')){
+    $script:chiktRows['FAKE'] = @(New-SyntheticChiktRow -Id FAKE -Result $status)
+    $expected=if($status -eq 'Passed'){$true}elseif($status -eq 'Failed'){$false}else{$null}
+    Assert-Equal (Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence') $expected "CHIKT $status"
+}
+foreach($status in @('Error','Unknown')){
+    $script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id FAKE -Result $status)
+    Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} "CHIKT $status"
+}
+$script:chiktRows['FAKE']=@()
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} 'CHIKT missing'
+$script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id FAKE -Result Passed;New-SyntheticChiktRow -Id FAKE -Result Passed)
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} 'CHIKT duplicate'
+$script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id OTHER -Result Passed)
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} 'CHIKT mismatched'
+$script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id FAKE -Result Failed)
+$script:chiktRows['OTHER']=@(New-SyntheticChiktRow -Id OTHER -Result Error)
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE,OTHER -Reading 'Synthetic evidence'} 'CHIKT collection error must not be hidden by a failure'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."

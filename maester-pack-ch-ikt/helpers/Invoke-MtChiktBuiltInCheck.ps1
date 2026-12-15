@@ -12,8 +12,8 @@ function Invoke-MtChiktBuiltInCheck {
     result row.
 
     This helper runs each check named in -Id, in order, and requires all of them. The first rule that applies
-    gives the result of the calling test: it fails when one check failed; it ends in error when one check ended
-    in error or returned no result row, as when this version of Maester does not have it; it is skipped when one
+    gives the result of the calling test: it ends in error when a check errors or does not return exactly one matching, recognised result row; otherwise
+    it fails when one check failed; it is skipped when one
     check did not reach a verdict (Skipped, NotRun), so a missing licence or
     connection is never read as a failure; it asks for investigation when one check asks for it; otherwise it
     passes. The result text, the skip reason or the error message gives the result of every check.
@@ -46,7 +46,16 @@ function Invoke-MtChiktBuiltInCheck {
             $problem = $null
             $mtErrors = $null
             try {
-                $row = @(Invoke-MtTest @run -ErrorVariable mtErrors) | Select-Object -First 1
+                $rows = @(Invoke-MtTest @run -ErrorAction Stop -ErrorVariable mtErrors)
+                if ($rows.Count -ne 1 -or $null -eq $rows[0]) {
+                    $problem = "Expected exactly one result row for $checkId; received $($rows.Count)."
+                } elseif ([string]$rows[0].Id -ne $checkId) {
+                    $problem = "Native result ID did not match $checkId."
+                } elseif ([string]$rows[0].Result -notin @('Passed','Failed','Investigate','Skipped','NotRun','Error')) {
+                    $problem = "Native check $checkId returned an unrecognised result."
+                } else {
+                    $row = $rows[0]
+                }
             } catch {
                 $problem = [string]$_.Exception.Message
             }
@@ -69,7 +78,7 @@ function Invoke-MtChiktBuiltInCheck {
     $open = @($checks | Where-Object { $_.Result -notin $verdicts -and $_.Result -ne 'Error' }).Count -gt 0
     $investigate = @($checks | Where-Object { $_.Result -eq 'Investigate' }).Count -gt 0
 
-    if (-not $failed -and $errored) { throw (@($checks | ForEach-Object { $_.Line }) -join ' ') }
+    if ($errored) { throw (@($checks | ForEach-Object { $_.Line }) -join ' ') }
     if (-not $failed -and $open) {
         Add-MtTestResultDetail -SkippedBecause Custom -SkippedCustomReason (@($checks | ForEach-Object { $_.Line }) -join ' ')
         return $null
