@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": "0.1",
+  "framework": "ch-ikt-2023",
+  "version": "2023-05",
+  "measures": [
+    {
+      "id": "ID.AM-1",
+      "section": "Identify",
+      "category": "ID.AM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.AM-2",
+      "section": "Identify",
+      "category": "ID.AM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.AM-3",
+      "section": "Identify",
+      "category": "ID.AM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.AM-4",
+      "section": "Identify",
+      "category": "ID.AM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.AM-5",
+      "section": "Identify",
+      "category": "ID.AM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.AM-6",
+      "section": "Identify",
+      "category": "ID.AM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.BE-1",
+      "section": "Identify",
+      "category": "ID.BE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.BE-2",
+      "section": "Identify",
+      "category": "ID.BE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.BE-3",
+      "section": "Identify",
+      "category": "ID.BE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.BE-4",
+      "section": "Identify",
+      "category": "ID.BE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.BE-5",
+      "section": "Identify",
+      "category": "ID.BE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.GV-1",
+      "section": "Identify",
+      "category": "ID.GV",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.GV-2",
+      "section": "Identify",
+      "category": "ID.GV",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.GV-3",
+      "section": "Identify",
+      "category": "ID.GV",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.GV-4",
+      "section": "Identify",
+      "category": "ID.GV",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RA-1",
+      "section": "Identify",
+      "category": "ID.RA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RA-2",
+      "section": "Identify",
+      "category": "ID.RA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RA-3",
+      "section": "Identify",
+      "category": "ID.RA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RA-4",
+      "section": "Identify",
+      "category": "ID.RA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RA-5",
+      "section": "Identify",
+      "category": "ID.RA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RA-6",
+      "section": "Identify",
+      "category": "ID.RA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RM-1",
+      "section": "Identify",
+      "category": "ID.RM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RM-2",
+      "section": "Identify",
+      "category": "ID.RM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.RM-3",
+      "section": "Identify",
+      "category": "ID.RM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.SC-1",
+      "section": "Identify",
+      "category": "ID.SC",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.SC-2",
+      "section": "Identify",
+      "category": "ID.SC",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.SC-3",
+      "section": "Identify",
+      "category": "ID.SC",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.SC-4",
+      "section": "Identify",
+      "category": "ID.SC",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "ID.SC-5",
+      "section": "Identify",
+      "category": "ID.SC",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AC-1",
+      "section": "Protect",
+      "category": "PR.AC",
+      "existingTests": [
+        "MP.CHIKT.1009",
+        "MP.CHIKT.1010"
+      ],
+      "indicators": [],
+      "candidates": [
+        "CAND.privilege-review"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AC-2",
+      "section": "Protect",
+      "category": "PR.AC",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AC-3",
+      "section": "Protect",
+      "category": "PR.AC",
+      "existingTests": [
+        "MP.CHIKT.1007",
+        "MP.CHIKT.1008"
+      ],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AC-4",
+      "section": "Protect",
+      "category": "PR.AC",
+      "existingTests": [
+        "MP.CHIKT.1005"
+      ],
+      "indicators": [
+        "MP.CHIKT.1006"
+      ],
+      "candidates": [
+        "CAND.local-privilege",
+        "CAND.app-privilege"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AC-5",
+      "section": "Protect",
+      "category": "PR.AC",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AC-6",
+      "section": "Protect",
+      "category": "PR.AC",
+      "existingTests": [
+        "MP.CHIKT.1011"
+      ],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AC-7",
+      "section": "Protect",
+      "category": "PR.AC",
+      "existingTests": [
+        "MP.CHIKT.1001",
+        "MP.CHIKT.1002",
+        "MP.CHIKT.1003",
+        "MP.CHIKT.1004"
+      ],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AT-1",
+      "section": "Protect",
+      "category": "PR.AT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AT-2",
+      "section": "Protect",
+      "category": "PR.AT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AT-3",
+      "section": "Protect",
+      "category": "PR.AT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AT-4",
+      "section": "Protect",
+      "category": "PR.AT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.AT-5",
+      "section": "Protect",
+      "category": "PR.AT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-1",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [
+        "MP.CHIKT.1013"
+      ],
+      "indicators": [],
+      "candidates": [
+        "CAND.mobile-encryption"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-2",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-3",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-4",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-5",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [
+        "CAND.data-dlp",
+        "CAND.mobile-data-boundary",
+        "CAND.sharing-boundary",
+        "CAND.teams-file-boundary"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-6",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-7",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.DS-8",
+      "section": "Protect",
+      "category": "PR.DS",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-1",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [
+        "CAND.office-macro",
+        "CAND.office-asr"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-2",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-3",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-4",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [
+        "CAND.backup-restore"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-5",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-6",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-7",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-8",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-9",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-10",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-11",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.IP-12",
+      "section": "Protect",
+      "category": "PR.IP",
+      "existingTests": [],
+      "indicators": [
+        "MP.CHIKT.1017"
+      ],
+      "candidates": [
+        "CAND.vulnerability-patching"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.MA-1",
+      "section": "Protect",
+      "category": "PR.MA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.MA-2",
+      "section": "Protect",
+      "category": "PR.MA",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.PT-1",
+      "section": "Protect",
+      "category": "PR.PT",
+      "existingTests": [
+        "MP.CHIKT.1012"
+      ],
+      "indicators": [],
+      "candidates": [
+        "CAND.audit-sources"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.PT-2",
+      "section": "Protect",
+      "category": "PR.PT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.PT-3",
+      "section": "Protect",
+      "category": "PR.PT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.PT-4",
+      "section": "Protect",
+      "category": "PR.PT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "PR.PT-5",
+      "section": "Protect",
+      "category": "PR.PT",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.AE-1",
+      "section": "Detect",
+      "category": "DE.AE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.AE-2",
+      "section": "Detect",
+      "category": "DE.AE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.AE-3",
+      "section": "Detect",
+      "category": "DE.AE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.AE-4",
+      "section": "Detect",
+      "category": "DE.AE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.AE-5",
+      "section": "Detect",
+      "category": "DE.AE",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-1",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-2",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-3",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-4",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [
+        "MP.CHIKT.1014",
+        "MP.CHIKT.1015"
+      ],
+      "indicators": [],
+      "candidates": [
+        "CAND.endpoint-malware",
+        "CAND.collaboration-malware"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-5",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [
+        "CAND.mobile-threat-protection"
+      ],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-6",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-7",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [
+        "MP.CHIKT.1016"
+      ],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.CM-8",
+      "section": "Detect",
+      "category": "DE.CM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.DP-1",
+      "section": "Detect",
+      "category": "DE.DP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.DP-2",
+      "section": "Detect",
+      "category": "DE.DP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.DP-3",
+      "section": "Detect",
+      "category": "DE.DP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.DP-4",
+      "section": "Detect",
+      "category": "DE.DP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "DE.DP-5",
+      "section": "Detect",
+      "category": "DE.DP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.RP-1",
+      "section": "Respond",
+      "category": "RS.RP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.CO-1",
+      "section": "Respond",
+      "category": "RS.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.CO-2",
+      "section": "Respond",
+      "category": "RS.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.CO-3",
+      "section": "Respond",
+      "category": "RS.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.CO-4",
+      "section": "Respond",
+      "category": "RS.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.CO-5",
+      "section": "Respond",
+      "category": "RS.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.AN-1",
+      "section": "Respond",
+      "category": "RS.AN",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.AN-2",
+      "section": "Respond",
+      "category": "RS.AN",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.AN-3",
+      "section": "Respond",
+      "category": "RS.AN",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.AN-4",
+      "section": "Respond",
+      "category": "RS.AN",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.AN-5",
+      "section": "Respond",
+      "category": "RS.AN",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.MI-1",
+      "section": "Respond",
+      "category": "RS.MI",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.MI-2",
+      "section": "Respond",
+      "category": "RS.MI",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.MI-3",
+      "section": "Respond",
+      "category": "RS.MI",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.IM-1",
+      "section": "Respond",
+      "category": "RS.IM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RS.IM-2",
+      "section": "Respond",
+      "category": "RS.IM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RC.RP-1",
+      "section": "Recover",
+      "category": "RC.RP",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RC.IM-1",
+      "section": "Recover",
+      "category": "RC.IM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RC.IM-2",
+      "section": "Recover",
+      "category": "RC.IM",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RC.CO-1",
+      "section": "Recover",
+      "category": "RC.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RC.CO-2",
+      "section": "Recover",
+      "category": "RC.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    },
+    {
+      "id": "RC.CO-3",
+      "section": "Recover",
+      "category": "RC.CO",
+      "existingTests": [],
+      "indicators": [],
+      "candidates": [],
+      "assessment": "not-assessed"
+    }
+  ]
+}
