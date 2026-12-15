@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.2.1-rc.2 — unpublished
+
+- Replace PnP-dependent sharing checks with a guarded Graph read and documented OneDrive upper-bound inference.
+- Keep test IDs unchanged; distinguish inconclusive evidence from a detected deviation.
+- Remove PnP and SharePointOnline prerequisites; declare SharePointTenantSettings.Read.All.
+- Original RC1 Graph/Exchange run completed with four passes, six investigations, two expected SharePoint skips and zero errors. New sharing code requires runtime retest.
+
+## 0.2.1-rc.1 — unpublished
+
+- Pin Maester 3.0.0; correct module and test metadata.
+- Guard remote-domain collection against missing or malformed data.
+- Document stable upstream predicate limitations.
+- Structural and browser checks passed; runtime and independent review remain open.
+
+## 0.2.0 — development, unpublished
+
+- Added four provisional reference tests for audit ingestion, external forwarding, SharePoint and OneDrive sharing.
+- Updated CISA upstream control identifiers and documented overlap with CIS.
+- Added manual assessment and outsourcing evidence routes.
+- Kept original three identity checks and advisory verdict semantics.
+- No runtime or tenant validation yet.

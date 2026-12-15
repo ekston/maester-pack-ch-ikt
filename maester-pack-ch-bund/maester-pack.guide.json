@@ -1,0 +1,34 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
+  "Summary": "Unreleased selected evidence for AR009 and Annex 1; not a Swiss compliance assessment.",
+  "Prerequisites": [
+    {
+      "Text": "Maester 3.0.0 is the release-candidate target; use a development tenant first.",
+      "Command": "Install-Module Maester -RequiredVersion 3.0.0 -Scope CurrentUser"
+    },
+    {
+      "Text": "Exchange Online module for Lockbox.",
+      "Command": "Install-Module ExchangeOnlineManagement -Scope CurrentUser"
+    }
+  ],
+  "Connect": {
+    "Steps": [
+      {
+        "Text": "Connect to the same tenant for both services; review consent.",
+        "Command": "Connect-Maester -Service Graph, ExchangeOnline"
+      }
+    ]
+  },
+  "Run": {
+    "Commands": [
+      {
+        "Text": "Initial pack only",
+        "Command": "Invoke-Maester -Pack CHBUND -SkipBuiltIn"
+      }
+    ],
+    "Notes": [
+      "Install the local directory first with Install-MtPack ./maester-pack-ch-bund. Review permissions and code.",
+      "No tenant run or Maester installation validation has been completed."
+    ]
+  }
+}

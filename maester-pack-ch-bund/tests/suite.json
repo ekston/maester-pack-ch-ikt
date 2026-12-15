@@ -1,0 +1,18 @@
+{
+  "Id": "CHBUND",
+  "Name": "Swiss federal M365 directives, selected technical evidence",
+  "Upstream": {
+    "Name": "AR009 and annex 1",
+    "Url": "https://www.bk.admin.ch/dam/de/sd-web/rPZgMlJ8QDdE/ar009-microsoft365-1-1.pdf"
+  },
+  "Frameworks": [
+    {
+      "Key": "ch-bund-ar009",
+      "Version": "1.1"
+    },
+    {
+      "Key": "ch-bund-ar009-a1",
+      "Version": "2025-05-07"
+    }
+  ]
+}

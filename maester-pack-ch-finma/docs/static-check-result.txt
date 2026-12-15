@@ -1,0 +1,1 @@
+PASS: 7 unique test/help pairs; matching framework/suite/manifest version, reference IDs and services; all JSON parsed; two-source structure and provisional status; deterministic regeneration. No PowerShell/schema/runtime/tenant checks performed.

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
+  "Summary": "Advisory profile informed by FINMA Circular 2023/1 and independent security guidance. Not a FINMA compliance benchmark or endorsement.",
+  "Prerequisites": [
+    {
+      "Text": "Maester 3.0.0 is the release-candidate target; Entra P1 for Conditional Access, P2 or Identity Governance for PIM.",
+      "Command": "Install-Module Maester -RequiredVersion 3.0.0 -Scope CurrentUser"
+    },
+    {
+      "Text": "Install Exchange Online PowerShell for audit and forwarding checks.",
+      "Command": "Install-Module ExchangeOnlineManagement -Scope CurrentUser"
+    }
+  ],
+  "Connect": {
+    "Steps": [
+      {
+        "Text": "Connect to the intended development tenant for Graph and Exchange evidence, including SharePoint settings via Graph.",
+        "Command": "Connect-Maester -Service Graph,ExchangeOnline"
+      }
+    ],
+    "Notes": [
+      "The sharing checks use SharePointTenantSettings.Read.All; no PnP app registration or SharePoint write consent is required. Confirm service roles and the tenant identity."
+    ]
+  },
+  "Run": {
+    "Commands": [
+      {
+        "Text": "Run reference pack only after local installation.",
+        "Command": "Invoke-Maester -Pack CHFINMA -SkipBuiltIn"
+      }
+    ],
+    "Notes": [
+      "An Investigate finding is an architectural review prompt. A pass is a match to the reference predicate, not a regulatory conclusion. Reports may contain internal tenant data.",
+      "The guarded forwarding check treats all enabled remote domains as review prompts. Approved exceptions are evaluated in the Workbench, not a regulatory failure.",
+      "OneDrive uses a documented SharePoint ceiling as an upper bound. Where the bound is inconclusive, review the separate OneDrive setting manually."
+    ]
+  }
+}

@@ -11,5 +11,5 @@
       "Version": "2023-05"
     }
   ],
-  "HelpUrlTemplate": "https://github.com/ekston/maester-pack-ch-ikt/blob/main/tests/Test.{Id}.md"
+  "HelpUrlTemplate": "https://github.com/ekston/maester-pack-ch-ikt/blob/v0.1.0/tests/Test.{Id}.md"
 }

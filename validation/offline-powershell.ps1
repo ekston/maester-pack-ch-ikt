@@ -1,0 +1,70 @@
+# Run with pwsh -NoProfile -File ./validation/offline-powershell.ps1.
+# No tenant connection. Mocks exercise wrapper return/flag behaviour, not Maester engine semantics.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$files = @(Get-ChildItem $root/maester-pack-*/tests/*.ps1, $root/maester-pack-*/helpers/*.ps1 -File)
+foreach ($file in $files) {
+    $tokens = $null; $errors = $null
+    $null = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$errors)
+    if ($errors.Count) { throw "PowerShell syntax error in $($file.Name): $errors" }
+}
+# Load only helper functions; no module is needed for mocks.
+. "$root/maester-pack-ch-bund/helpers/Invoke-MtChbundBuiltIn.ps1"
+. "$root/maester-pack-ch-bund/helpers/Test-MtChbundGraphValue.ps1"
+. "$root/maester-pack-ch-finma/helpers/Invoke-MtChfinmaReferenceCheck.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaRemoteDomainForwarding.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaSharingCeiling.ps1"
+function Invoke-MtTest { [CmdletBinding()]param([string]$Id); $script:rows }
+function Add-MtTestResultDetail { [CmdletBinding()]param([string]$Result,[switch]$Investigate,[string]$SkippedBecause,[string]$SkippedCustomReason); $script:detail = @{Result=$Result;Investigate=[bool]$Investigate;SkippedBecause=$SkippedBecause;Reason=$SkippedCustomReason} }
+function Invoke-MgGraphRequest { [CmdletBinding()]param([string]$Method,[string]$Uri,[string]$OutputType); if ($Method -ne 'GET') {throw 'Unexpected method'}; if ($script:graphError) {throw 'Synthetic permission denied'}; $script:graph }
+function Get-RemoteDomain { [CmdletBinding()]param(); if ($script:domainError) {throw 'Synthetic permission denied'}; $script:domains }
+function Assert-Equal($actual,$expected,$label) { if ($null -eq $expected) {if ($null -ne $actual) {throw "$label expected null"}} elseif ($actual -ne $expected) {throw "$label expected $expected, got $actual"} }
+function Assert-Throws([scriptblock]$action,[string]$label) { $caught=$false;try { $null=& $action } catch { $caught=$true }; if(-not $caught){throw "$label expected error"} }
+foreach ($status in @('Passed','Failed','Investigate','Skipped','NotRun')) {
+    $script:rows = @([pscustomobject]@{Result=$status;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic detail'}})
+    $script:detail=$null;$x=Invoke-MtChbundBuiltIn -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}elseif($status -eq 'Failed'){$false}else{$null};Assert-Equal $x $expect "BUND $status";Assert-Equal $script:detail.Investigate ($status -eq 'Investigate') "BUND flag $status"
+    $script:detail=$null;$x=Invoke-MtChfinmaReferenceCheck -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}else{$null};Assert-Equal $x $expect "FINMA $status";Assert-Equal $script:detail.Investigate ($status -in @('Failed','Investigate')) "FINMA flag $status"
+    if ($status -in @('Skipped','NotRun')) {Assert-Equal $script:detail.SkippedBecause 'Custom' "skip $status"}
+}
+foreach ($case in @('Error','Unknown')) {$script:rows=@([pscustomobject]@{Result=$case});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} "FINMA $case";Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} "BUND $case"}
+$script:rows=@();Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Missing native result';Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} 'Missing native result BUND'
+$script:rows=@([pscustomobject]@{Result='Passed'},[pscustomobject]@{Result='Passed'});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Duplicate native results'
+$script:graphError=$false
+foreach ($case in @(@{state='disabled'},@{state='enabled'},@{},@{state=$null},@{state='unknownFutureValue'})) {
+    $script:graph=$case;$script:detail=$null;$x=Test-MtChbundGraphValue -Uri '/synthetic' -Property state -Expected disabled
+    if ($case.state -eq 'disabled') {Assert-Equal $x $true 'Disabled'} else {Assert-Equal $x $null 'Non-match or missing'}
+    if ($case.state -in @('enabled','unknownFutureValue')) {Assert-Equal $script:detail.Investigate $true 'Graph investigation'}
+    if (-not $case.state) {Assert-Equal $script:detail.SkippedBecause 'Custom' 'Graph skip'}
+}
+$script:graphError=$true;Assert-Throws {Test-MtChbundGraphValue -Uri '/synthetic' -Property state -Expected disabled} 'Graph error'
+$script:domainError=$false;$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled=$false});Assert-Equal (Test-MtChfinmaRemoteDomainForwarding) $true 'Default off'
+$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled=$true});Assert-Equal (Test-MtChfinmaRemoteDomainForwarding) $null 'Default on';Assert-Equal $script:detail.Investigate $true 'Forwarding flag'
+$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled=$false},[pscustomobject]@{DomainName='example.invalid';AutoForwardEnabled=$true});Assert-Equal (Test-MtChfinmaRemoteDomainForwarding) $null 'Specific domain on'
+$script:domains=@();Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Empty remote domain response'
+$script:domains=@([pscustomobject]@{DomainName='example.invalid';AutoForwardEnabled=$false});Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Default domain missing'
+$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled='False'});Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Invalid Boolean'
+$script:domainError=$true;Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Exchange access error'
+$script:graphError=$false
+foreach ($value in @('disabled','existingExternalUserSharingOnly','externalUserSharingOnly','externalUserAndGuestSharing')) {
+    $script:graph=@{sharingCapability=$value}
+    foreach ($workload in @('SharePoint','OneDrive')) {
+        $script:detail=$null
+        $x=Test-MtChfinmaSharingCeiling -Workload $workload
+        $pass=if($workload -eq 'SharePoint'){$value -ne 'externalUserAndGuestSharing'}else{$value -in @('disabled','existingExternalUserSharingOnly')}
+        $expect=if($pass){$true}else{$null}
+        Assert-Equal $x $expect "$workload $value"
+        Assert-Equal $script:detail.Investigate (-not $pass) "$workload flag $value"
+    }
+}
+foreach ($case in @(@{},@{sharingCapability=$null},@{sharingCapability='unknownFutureValue'},@{sharingCapability=1})) {
+    $script:graph=$case
+    foreach ($workload in @('SharePoint','OneDrive')) {
+        $script:detail=$null
+        Assert-Equal (Test-MtChfinmaSharingCeiling -Workload $workload) $null 'Missing/unknown sharing ceiling'
+        Assert-Equal $script:detail.SkippedBecause 'Custom' 'Sharing skip'
+    }
+}
+$script:graphError=$true
+Assert-Throws {Test-MtChfinmaSharingCeiling -Workload SharePoint} 'Sharing Graph access error'
+Assert-Throws {Test-MtChfinmaSharingCeiling -Workload OneDrive} 'OneDrive Graph access error'
+Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."

@@ -1,0 +1,31 @@
+# Disable automatic forwarding at the remote-domain boundary
+
+**Advisory reference ambition; partial technical evidence.** Not a FINMA requirement or approved institutional policy.
+
+**Regulatory relevance:** [FINMA Circular 2023/1](https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en), margin nos. 64, 76. Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.
+
+**Rationale:** Automatic forwarding can persist after account compromise and disclose confidential correspondence.
+
+## Independent corroboration
+
+- [CISA MS.EXO.1.1v2 (March 2025)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo11v2): Disables automatic external forwarding, with specifically approved domains permitted.
+- [CIS M365 Foundations v7.0.0 §6.2.1](https://www.cisecurity.org/benchmark/microsoft_365): Recommends blocking external forwarding mechanisms; broader than the selected remote-domain predicate.
+
+Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts.
+
+**Scope:** Exchange Online remote-domain settings. The reference ambition is all domains disabled; any enabled domain prompts review, including an approved exception.
+
+**Limitations:** Does not inspect mailbox forwarding, inbox rules, transport rules, outbound spam policies, connectors or other systems. A documented approved domain may be appropriate. No data is returned as a pass without a usable default remote domain.
+
+**Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict.
+
+#### Remediation action
+
+Review the finding with the control owner before any change. Review the default and other remote domains in Exchange Admin Center, Mail flow. Verify business justification for any enabled domain and the separate outbound spam policies, transport and inbox rules. Allow documented operational exceptions only after validating domain ownership, business need and equivalent monitoring; examine other forwarding mechanisms separately.
+
+#### Related links
+
+- Local guarded read; native check is a comparison reference only. [Maester comparison check CISA.MS.EXO.1.1](https://maester.dev/docs/tests/CISA.MS.EXO.1.1/)
+
+<!--- Results --->
+%TestResult%

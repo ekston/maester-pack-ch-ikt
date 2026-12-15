@@ -1,0 +1,13 @@
+# Reference profile coverage
+
+7 provisional reference objectives; no claim of circular coverage.
+
+| Test | Ambition | Related margin nos. | Corroboration | Underlying test | Evidence |
+|---|---|---|---|---|---|
+| MP.CHFINMA.1001 | Require phishing-resistant MFA for highly privileged roles | 64, 78, 80 | CISA MS.AAD.3.6v1 (June 2023) + ASD ISM-1872 rev. 2 and ISM-1682 rev. 4 (September 2026) | CISA.MS.AAD.3.6 | Partial |
+| MP.CHFINMA.1002 | Block legacy authentication that cannot enforce MFA | 64 | CISA MS.AAD.1.1v1 (June 2023) + ASD ISM-1919 rev. 1 (September 2026) | CISA.MS.AAD.1.1 | Partial |
+| MP.CHFINMA.1003 | Prefer just-in-time privileged directory access over standing assignments | 64, 78, 80 | CISA MS.AAD.7.4v1 (June 2023) + ASD ISM-1649 rev. 1 (June 2025) | CIS.M365.5.3.1 | Partial |
+| MP.CHFINMA.1004 | Enable Microsoft 365 unified audit ingestion | 65 | CISA MS.SECURITYSUITE.5.1v1 (March 2026) + CIS M365 Foundations v7.0.0 §3.1.1 | CIS.M365.3.1.1 | Partial |
+| MP.CHFINMA.1005 | Disable automatic forwarding at the remote-domain boundary | 64, 76 | CISA MS.EXO.1.1v2 (March 2025) + CIS M365 Foundations v7.0.0 §6.2.1 | CISA.MS.EXO.1.1 (comparison; local read or inference) | Partial |
+| MP.CHFINMA.1006 | Disable anonymous SharePoint sharing at tenant level | 64, 76, 78 | CISA MS.SHAREPOINT.1.1v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.3 | CIS.M365.7.2.3 (comparison; local read or inference) | Partial |
+| MP.CHFINMA.1007 | Restrict OneDrive sharing to existing guests or internal users | 64, 76, 78 | CISA MS.SHAREPOINT.1.2v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.4 (L2) | CISA.MS.SHAREPOINT.1.2 (comparison; local read or inference) | Partial |

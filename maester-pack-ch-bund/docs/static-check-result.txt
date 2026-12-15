@@ -1,0 +1,1 @@
+15 December 2026: 5 test/help pairs, unique IDs, framework references, JSON parse and basic write-command scan passed. Not PowerShell parsing, schema validation, Maester install or runtime testing.

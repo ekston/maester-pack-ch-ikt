@@ -1,0 +1,91 @@
+{
+  "TenantId": "00000000-0000-0000-0000-000000000001",
+  "ExecutedAt": "2026-10-01T10:00:00+00:00",
+  "CurrentVersion": "2.4.0",
+  "Tests": [
+    {
+      "Id": "MT.1001",
+      "Title": "At least one Conditional Access policy is configured with device compliance",
+      "Result": "Passed",
+      "Severity": "High"
+    },
+    {
+      "Id": "MT.1005",
+      "Title": "All Conditional Access policies exclude an emergency access account",
+      "Result": "Error",
+      "Severity": "High",
+      "ReasonCode": "TestError"
+    },
+    {
+      "Id": "MT.1022",
+      "Title": "All users utilizing a P1 license should be licensed",
+      "Result": "Failed",
+      "Severity": "Medium"
+    },
+    {
+      "Id": "MT.1100",
+      "Title": "Fixture check that fails in 2.x",
+      "Result": "Failed",
+      "Severity": "Medium"
+    },
+    {
+      "Id": "MT.1187",
+      "Title": "The Microsoft 365 traffic forwarding profile should be enabled",
+      "Result": "Passed",
+      "Severity": "Medium"
+    },
+    {
+      "Id": "CISA.MS.EXO.1.1",
+      "Title": "Automatic forwarding to external domains SHALL be disabled",
+      "Result": "Skipped",
+      "Severity": "High",
+      "ReasonCode": "TestSkipped"
+    },
+    {
+      "Id": "ORCA.100",
+      "Title": "Bulk Complaint Level threshold is between 4 and 6",
+      "Result": "Error",
+      "Severity": "Medium",
+      "ReasonCode": "TestError"
+    },
+    {
+      "Id": "EIDSCA.AF01",
+      "Title": "Default Authorization Settings - Enabled Self service password reset for administrators",
+      "Result": "Passed",
+      "Severity": "High"
+    },
+    {
+      "Id": "CT.0001",
+      "Title": "First custom check sharing an ID",
+      "Result": "Passed",
+      "Severity": "Low"
+    },
+    {
+      "Id": "CT.0001",
+      "Title": "Second custom check sharing an ID",
+      "Result": "Failed",
+      "Severity": "Low"
+    },
+    {
+      "Id": "",
+      "Title": "Custom check without an ID colon",
+      "Result": "Passed",
+      "Severity": ""
+    },
+    {
+      "Id": "CT.0002",
+      "Title": "Deselected custom check",
+      "Result": "NotRun",
+      "Severity": "",
+      "ReasonCode": "NotSelected"
+    },
+    {
+      "Id": "CT.LOAD.0001",
+      "Title": "Custom check in a file that failed discovery",
+      "Result": "Error",
+      "Severity": "",
+      "ReasonCode": "LoadFailed"
+    }
+  ],
+  "SchemaVersion": "2.1"
+}

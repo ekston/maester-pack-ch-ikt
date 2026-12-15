@@ -1,5 +1,34 @@
-# Swiss Maester — consolidation staging branch
+# Swiss Maester — evidence packs and Assurance Workbench
 
-This is a staging branch, not a release. The original CH-IKT v0.1.0 source has been relocated byte-for-byte into `maester-pack-ch-ikt/`. The original root-level layout remains available at the immutable `v0.1.0` tag and on `main` until migration is reviewed.
+A community project for Swiss Microsoft 365 architects and security teams. Independent, selectable Maester packs, with a common offline assessment companion. Not endorsed by BACS, BWL/FONES, the Confederation or FINMA. No pack or report certifies compliance.
 
-The next commit will add the CH-BUND and CH-FINMA release candidates, the shared Assurance Workbench, and validation tooling. Do not install or publish from this branch yet.
+| Pack | Code | Assessment mode | Current version | Tests |
+| --- | --- | --- | --- | ---: |
+| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.1-rc.1 (repository relocation only) | 17 |
+| [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.1-rc.1 | 5 |
+| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.1-rc.2 | 7 |
+
+**Release candidate, not a stable public release.** The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.
+
+## Run locally (Maester 3.0.0)
+
+From the repository root in PowerShell 7, with the complete source checkout:
+
+```powershell
+Import-Module Maester -RequiredVersion 3.0.0
+Install-MtPack ./maester-pack-ch-ikt -Scope Project
+Install-MtPack ./maester-pack-ch-bund -Scope Project
+Install-MtPack ./maester-pack-ch-finma -Scope Project
+Connect-Maester -Service Graph,ExchangeOnline
+Invoke-Maester -Pack CHIKT,CHBUND,CHFINMA -SkipBuiltIn -OutputFolder ./dev-tenant-results
+```
+
+Review each manifest and Maester approval prompt; verify the same authorised tenant for both services. Install only the packs you need. For CH-IKT, declare the organisation's approved inactivity threshold in the local config if you want test 1010 assessed; it has no default and can be skipped/not run. Licence, applicability and permission gates can lead to further skips. Do not enable preview scopes solely to obtain a green result. No SharePoint/PnP connection is required by CH-FINMA RC2. The pack tests are intended to read only; the default Maester connection can request more read scopes than the selected packs need.
+
+## Follow up
+
+Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence, assign actions, and save a project file in an approved location. The Workbench has 59 starter prompts, including 26 CH-IKT prompts. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
+
+## Development and review
+
+See [APPROACH.md](APPROACH.md) for assessment semantics, [validation/README.md](validation/README.md) for release gates, and the individual pack documentation for precise scope. The source-aligned and advisory modes deliberately differ. The existing CH-IKT test bodies and IDs were preserved; repository metadata is adjusted for the subfolder layout. No customer or development tenant raw reports should be committed.

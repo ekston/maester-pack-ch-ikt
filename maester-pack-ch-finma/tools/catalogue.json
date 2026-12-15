@@ -1,0 +1,446 @@
+{
+  "version": "0.2.0",
+  "reviewed": "2026-12-15",
+  "regulatory_source": {
+    "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+    "date": "2022-12-07",
+    "effective": "2024-01-01",
+    "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en"
+  },
+  "controls": [
+    {
+      "id": "1001",
+      "key": "PRIV-MFA",
+      "fn": "PrivilegedMfa",
+      "title": "Require phishing-resistant MFA for highly privileged roles",
+      "check": "CISA.MS.AAD.3.6",
+      "feature": "conditional-access",
+      "area": "privileged-access",
+      "resource": "Tenant",
+      "license": [
+        "AAD_PREMIUM"
+      ],
+      "impact": "Medium",
+      "mitre": [
+        "T1078.004",
+        "T1566.002"
+      ],
+      "margins": [
+        64,
+        78,
+        80
+      ],
+      "cisa": "MS.AAD.3.6v1 (June 2023)",
+      "asd": "ISM-1872 rev. 2 and ISM-1682 rev. 4 (September 2026)",
+      "cisa_support": "Requires phishing-resistant MFA for its defined highly privileged role population.",
+      "asd_support": "Requires phishing-resistant MFA for human users of online services and systems; the administrator subset is within that objective.",
+      "rationale": "Credential compromise can allow privileged access to tenant resources and critical data. Stronger authentication reduces phishing exposure.",
+      "scope": "Entra ID highly privileged roles and Conditional Access policy as evaluated by the underlying CISA check.",
+      "limitation": "Does not establish complete effective policy coverage, actual authentication events, workload identity protection, the complete privileged population, or protection of critical data outside the tenant.",
+      "alternative": "Evaluate equivalent phishing-resistant controls, emergency-access arrangements and federated authentication assurance; verify sign-in outcomes and exclusions.",
+      "action": "In Entra Conditional Access, stage a policy requiring phishing-resistant authentication strength for the applicable privileged roles and resources. Validate role coverage, exclusions, credential enrolment, recovery and report-only sign-in results before enforcement.",
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.3.6v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "support": "Requires phishing-resistant MFA for its defined highly privileged role population."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1872 rev. 2 and ISM-1682 rev. 4 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Requires phishing-resistant MFA for human users of online services and systems; the administrator subset is within that objective."
+        }
+      ],
+      "independence": "Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.",
+      "applicability": "FINMA 2023/1 margin 2 and 19–21; confirm institution and tenant scope. Margins 78 and 80 do not apply to category 4/5 banks and securities firms under margin 20; margin 64 remains a relevant general cyber-risk anchor for in-scope institutions.",
+      "policy": "No local policy assumed. Reference ambition only.",
+      "product": "entra",
+      "service": "Graph",
+      "permission": [
+        "Graph:Scope:Policy.Read.All"
+      ],
+      "category": "Identity and access",
+      "severity": "High",
+      "corroboration_status": "provisional: source lineage and predicate require review"
+    },
+    {
+      "id": "1002",
+      "key": "LEGACY-AUTH",
+      "fn": "LegacyAuthentication",
+      "title": "Block legacy authentication that cannot enforce MFA",
+      "check": "CISA.MS.AAD.1.1",
+      "feature": "conditional-access",
+      "area": "authentication",
+      "resource": "Tenant",
+      "license": [
+        "AAD_PREMIUM"
+      ],
+      "impact": "Medium",
+      "mitre": [
+        "T1110",
+        "T1078.004"
+      ],
+      "margins": [
+        64
+      ],
+      "cisa": "MS.AAD.1.1v1 (June 2023)",
+      "asd": "ISM-1919 rev. 1 (September 2026)",
+      "cisa_support": "Calls for blocking legacy authentication protocols that lack MFA support.",
+      "asd_support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services.",
+      "rationale": "An authentication route that bypasses MFA can defeat stronger sign-in controls.",
+      "scope": "Entra ID user sign-ins to cloud resources, within the legacy-client policy predicate of the built-in check.",
+      "limitation": "Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions.",
+      "alternative": "Review protocol-specific blocks, federation controls and approved temporary migration exceptions; validate effective protection with sign-in logs.",
+      "action": "Inventory legacy clients using sign-in data, migrate them to modern authentication, test a legacy-client block in report-only mode, and enforce after validating dependencies and recovery access.",
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.1.1v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "support": "Calls for blocking legacy authentication protocols that lack MFA support."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1919 rev. 1 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services."
+        }
+      ],
+      "independence": "Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.",
+      "applicability": "FINMA 2023/1 margin 2 and 19–21; confirm institution and tenant scope. Margins 78 and 80 do not apply to category 4/5 banks and securities firms under margin 20; margin 64 remains a relevant general cyber-risk anchor for in-scope institutions.",
+      "policy": "No local policy assumed. Reference ambition only.",
+      "product": "entra",
+      "service": "Graph",
+      "permission": [
+        "Graph:Scope:Policy.Read.All"
+      ],
+      "category": "Identity and access",
+      "severity": "High",
+      "corroboration_status": "provisional: source lineage and predicate require review"
+    },
+    {
+      "id": "1003",
+      "key": "JIT-PRIV",
+      "fn": "StandingPrivilege",
+      "title": "Prefer just-in-time privileged directory access over standing assignments",
+      "check": "CIS.M365.5.3.1",
+      "feature": "privileged-identity-management",
+      "area": "privileged-access",
+      "resource": "DirectoryRole",
+      "license": [
+        "AAD_PREMIUM_P2",
+        "Entra_Identity_Governance"
+      ],
+      "impact": "Medium",
+      "mitre": [
+        "T1078.004",
+        "T1098.003"
+      ],
+      "margins": [
+        64,
+        78,
+        80
+      ],
+      "cisa": "MS.AAD.7.4v1 (June 2023)",
+      "asd": "ISM-1649 rev. 1 (June 2025)",
+      "cisa_support": "Discourages permanent active assignments for highly privileged roles, with stated emergency, service account and group-PIM exceptions.",
+      "asd_support": "Calls for just-in-time administration of systems and resources.",
+      "rationale": "Reducing standing privileges limits exposure when an administrative identity is compromised and supports task-based access.",
+      "scope": "Entra directory role assignments read by the CIS Maester check; native PIM reference implementation, not a test of all PAM approaches.",
+      "limitation": "The CIS predicate may be more restrictive than CISA exceptions. It does not verify approval quality, activation duration, application or Azure resource roles, group-PIM paths or external PAM effectiveness. Native 3.0.0 iterates returned assignments and can match an empty evaluated set; confirm collection completeness and actual privileged role population manually before relying on a pass.",
+      "alternative": "Review third-party PAM, group-based just-in-time activation and documented emergency/service access. Verify time-bound access and compensating controls outside this test.",
+      "action": "Inventory permanent privileged assignments, identify emergency and service exceptions, and consider eligible or time-limited access using PIM or equivalent PAM. Test recovery and approval workflows before changing assignments.",
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.7.4v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "support": "Discourages permanent active assignments for highly privileged roles, with stated emergency, service account and group-PIM exceptions."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1649 rev. 1 (June 2025)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Calls for just-in-time administration of systems and resources."
+        }
+      ],
+      "independence": "Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.",
+      "applicability": "FINMA 2023/1 margin 2 and 19–21; confirm institution and tenant scope. Margins 78 and 80 do not apply to category 4/5 banks and securities firms under margin 20; margin 64 remains a relevant general cyber-risk anchor for in-scope institutions.",
+      "policy": "No local policy assumed. Reference ambition only.",
+      "product": "entra",
+      "service": "Graph",
+      "permission": [],
+      "category": "Identity and access",
+      "severity": "High",
+      "corroboration_status": "provisional: source lineage and predicate require review"
+    },
+    {
+      "id": "1004",
+      "key": "AUDIT-INGEST",
+      "fn": "UnifiedAudit",
+      "title": "Enable Microsoft 365 unified audit ingestion",
+      "check": "CIS.M365.3.1.1",
+      "product": "purview",
+      "feature": "audit",
+      "area": "logging-and-detection",
+      "resource": "Tenant",
+      "service": "ExchangeOnline",
+      "permission": [
+        "ExchangeOnline:Cmdlet:Get-AdminAuditLogConfig"
+      ],
+      "license": [],
+      "impact": "Low",
+      "severity": "High",
+      "mitre": [
+        "T1685.002"
+      ],
+      "margins": [
+        65
+      ],
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.SECURITYSUITE.5.1v1 (March 2026)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/securitysuite.html#mssecuritysuite51v1",
+          "support": "Specifically recommends enabling unified audit logging (supersedes MS.EXO.17.1)."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §3.1.1",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Requires the Microsoft 365 audit log search to be enabled; the associated native check reads unified audit ingestion."
+        }
+      ],
+      "rationale": "Without audit ingestion, activity evidence for detection and response may be unavailable.",
+      "scope": "Tenant-level unified audit ingestion flag via Exchange Online.",
+      "limitation": "Does not prove event completeness, actual event arrival, SIEM forwarding, retention, monitoring, or timely detection. See manual logging worksheet.",
+      "alternative": "Where an external SIEM is used, verify equivalent activity sources and end-to-end collection; do not assume it replaces all native audit events.",
+      "action": "Review the Purview Audit status and the underlying read of Get-AdminAuditLogConfig; enable ingestion through an approved change if missing, then verify representative events arrive and are searchable.",
+      "category": "Logging and monitoring",
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0.",
+      "applicability": "Confirm FINMA 2023/1 entity scope and proportionality in margins 2 and 19–21. Margin 65 concerns timely detection and logging; no universal product or retention duration is prescribed.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: source lineage and predicate require review"
+    },
+    {
+      "id": "1005",
+      "key": "MAIL-FORWARD",
+      "fn": "ExternalForwarding",
+      "title": "Disable automatic forwarding at the remote-domain boundary",
+      "check": "CISA.MS.EXO.1.1",
+      "product": "exchange",
+      "feature": "mail-flow",
+      "area": "email-protection",
+      "resource": "Domain",
+      "service": "ExchangeOnline",
+      "permission": [
+        "ExchangeOnline:Cmdlet:Get-RemoteDomain"
+      ],
+      "license": [],
+      "impact": "Medium",
+      "severity": "High",
+      "mitre": [
+        "T1114.003",
+        "T1048"
+      ],
+      "margins": [
+        64,
+        76
+      ],
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.EXO.1.1v2 (March 2025)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo11v2",
+          "support": "Disables automatic external forwarding, with specifically approved domains permitted."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §6.2.1",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Recommends blocking external forwarding mechanisms; broader than the selected remote-domain predicate."
+        }
+      ],
+      "rationale": "Automatic forwarding can persist after account compromise and disclose confidential correspondence.",
+      "scope": "Exchange Online remote-domain settings. The reference ambition is all domains disabled; any enabled domain prompts review, including an approved exception.",
+      "limitation": "Does not inspect mailbox forwarding, inbox rules, transport rules, outbound spam policies, connectors or other systems. A documented approved domain may be appropriate. No data is returned as a pass without a usable default remote domain.",
+      "alternative": "Allow documented operational exceptions only after validating domain ownership, business need and equivalent monitoring; examine other forwarding mechanisms separately.",
+      "action": "Review the default and other remote domains in Exchange Admin Center, Mail flow. Verify business justification for any enabled domain and the separate outbound spam policies, transport and inbox rules.",
+      "category": "Data protection",
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts.",
+      "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: source lineage and predicate require review",
+      "implementation": "guarded-remote-domain"
+    },
+    {
+      "id": "1006",
+      "key": "SPO-SHARING",
+      "fn": "SharePointSharing",
+      "title": "Disable anonymous SharePoint sharing at tenant level",
+      "check": "CIS.M365.7.2.3",
+      "product": "sharepoint",
+      "feature": "external-sharing",
+      "area": "external-access",
+      "resource": "Tenant",
+      "service": "Graph",
+      "permission": [
+        "Graph:Scope:SharePointTenantSettings.Read.All"
+      ],
+      "license": [],
+      "impact": "Medium",
+      "severity": "Medium",
+      "mitre": [
+        "T1213.002",
+        "T1530"
+      ],
+      "margins": [
+        64,
+        76,
+        78
+      ],
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.SHAREPOINT.1.1v1 (June 2023)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint11v1",
+          "support": "Recommends existing guests or internal only; both exclude anonymous Anyone links."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §7.2.3",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Allows new and existing guests, existing guests, or internal only; all exclude Anyone links."
+        }
+      ],
+      "rationale": "Anonymous links weaken accountability and can be forwarded to unintended recipients.",
+      "scope": "SharePoint tenant sharing ceiling, read directly via Microsoft Graph v1.0 /admin/sharepoint/settings. Allows authenticated new guests under the common minimum.",
+      "limitation": "Does not inspect individual sites, existing links, recipient authorisation, guest lifecycle, Teams shared channels, or sensitive-data protection. CISA is stricter than this common minimum. Missing or unrecognised values are skipped, not a pass.",
+      "alternative": "For sensitive sites consider existing-guests-only or internal-only, with controlled provisioning and explicit exception paths. Review business need for anonymous publishing outside sensitive collaboration.",
+      "action": "Review SharePoint Admin Center, Policies > Sharing. Restrict the tenant ceiling and decide site-level restrictions and guest provisioning; test access and existing links before changing production.",
+      "category": "External collaboration",
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
+      "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: source lineage and predicate require review",
+      "implementation": "graph-sharing-ceiling"
+    },
+    {
+      "id": "1007",
+      "key": "OD-SHARING",
+      "fn": "OneDriveSharing",
+      "title": "Restrict OneDrive sharing to existing guests or internal users",
+      "check": "CISA.MS.SHAREPOINT.1.2",
+      "product": "sharepoint",
+      "feature": "external-sharing",
+      "area": "external-access",
+      "resource": "Tenant",
+      "service": "Graph",
+      "permission": [
+        "Graph:Scope:SharePointTenantSettings.Read.All"
+      ],
+      "license": [],
+      "impact": "High",
+      "severity": "Medium",
+      "mitre": [
+        "T1213.002",
+        "T1530"
+      ],
+      "margins": [
+        64,
+        76,
+        78
+      ],
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.SHAREPOINT.1.2v1 (June 2023)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint12v1",
+          "support": "Recommends existing guests or internal only."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §7.2.4 (L2)",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Recommends internal-only OneDrive sharing; that stronger setting also satisfies the chosen ceiling."
+        }
+      ],
+      "rationale": "Personal workspaces can expose sensitive files via uncontrolled sharing.",
+      "scope": "Upper bound on OneDrive tenant sharing, inferred from the SharePoint ceiling read through Microsoft Graph. Microsoft documents that OneDrive cannot be more permissive than SharePoint.",
+      "limitation": "The separate OneDrive configuration is not read. If SharePoint is limited to existing guests or internal users, OneDrive must be at least as restrictive under documented service semantics. If SharePoint is more permissive, the OneDrive setting remains unknown; investigate it manually, do not infer a deviation. No assertion about actual file access, existing links, guest authorisation or CIS L2 internal-only configuration. Missing or unrecognised Graph values are skipped.",
+      "alternative": "Consider internal-only OneDrive and approved SharePoint sites for external collaboration; assess exceptions for valid use cases and equivalent data controls.",
+      "action": "If the upper bound is inconclusive, read the OneDrive slider in SharePoint Admin Center > Policies > Sharing and record its value in the Workbench; do not change it solely to satisfy this check. Decide whether external collaboration belongs in managed SharePoint sites.",
+      "category": "External collaboration",
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
+      "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: source lineage and predicate require review",
+      "implementation": "graph-onedrive-bound"
+    }
+  ],
+  "held": [
+    {
+      "key": "PIM-DURATION",
+      "proposal": "Maximum PIM activation of four hours",
+      "reason": "Exact threshold not corroborated; local risk decision. No test."
+    },
+    {
+      "key": "REVIEW-INTERVAL",
+      "proposal": "Access review every 90 days",
+      "reason": "Margin 78 calls for regular review where applicable; no prescribed 90-day interval. No test."
+    },
+    {
+      "key": "CH-RESIDENCY",
+      "proposal": "Critical data must remain in Switzerland",
+      "reason": "Margin 79 addresses risk mitigation for foreign storage or access; not a blanket location prohibition. Manual review."
+    },
+    {
+      "key": "AUDIT-RETENTION",
+      "proposal": "Require 12 months of searchable logs in native Purview",
+      "reason": "CISA MS.SECURITYSUITE.5.2 requires 3 months searchable and 12 months retrievable; ASD ISM-1988 recommends 12 months searchable. Both support a 12-month retrievability ambition, not a mandatory native Purview retention setting. External archive/SIEM, per-user licensing and event types matter. Manual evidence route."
+    },
+    {
+      "key": "DLP",
+      "proposal": "Require an enabled native Purview DLP policy",
+      "reason": "CISA MS.SECURITYSUITE.3.1/3.2 supports sensitive data protection across workloads; independent Australian audit recommends DLP but explicitly relied on CISA/CIS/ASD, so does not count as independent corroboration. A native policy may be absent when equivalent third-party protection exists. No pass/fail test; hybrid review."
+    },
+    {
+      "key": "SPO-EXISTING",
+      "proposal": "Allow only existing guests throughout SharePoint",
+      "reason": "CISA recommends existing guests; CIS 7.2.3 also accepts new guests. Common minimum excludes anonymous links; tighter ceiling is a conditional architecture option."
+    },
+    {
+      "key": "OD-INTERNAL",
+      "proposal": "Require internal-only OneDrive",
+      "reason": "CIS L2 recommends internal-only; CISA allows existing guests. Stronger ambition needs local business decision and second source at that specificity."
+    },
+    {
+      "key": "DLP-US-TYPES",
+      "proposal": "Copy CISA US taxpayer and social security identifier blocking rules",
+      "reason": "US-specific data definitions not a Swiss regulatory requirement; map organisation-defined critical data and test actual flows."
+    }
+  ]
+}

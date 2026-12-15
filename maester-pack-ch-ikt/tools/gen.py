@@ -121,7 +121,7 @@ manifest = {
     "Guid": guid,
     "Name": "Swiss ICT minimum standard 2023, technical evidence",
     "Description": "Maps Maester checks to the Swiss IKT-Minimalstandard 2023: %d of 108 measures have a direct or partial test, all on the Microsoft 365 side. A result is technical evidence for the clause its test names; it never says that an organisation meets the standard, and it gives no maturity score. Not made, reviewed or endorsed by BACS or BWL." % len(covered),
-    "Version": "0.1.0",
+    "Version": "0.1.1-rc.1",
     "Publisher": "ekston",
     "License": "MIT",
     "Homepage": REPO,

@@ -1,0 +1,31 @@
+# Block legacy authentication that cannot enforce MFA
+
+**Advisory reference ambition; partial technical evidence.** Not a FINMA requirement or approved institutional policy.
+
+**Regulatory relevance:** [FINMA Circular 2023/1](https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en), margin nos. 64. FINMA 2023/1 margin 2 and 19–21; confirm institution and tenant scope. Margins 78 and 80 do not apply to category 4/5 banks and securities firms under margin 20; margin 64 remains a relevant general cyber-risk anchor for in-scope institutions.
+
+**Rationale:** An authentication route that bypasses MFA can defeat stronger sign-in controls.
+
+## Independent corroboration
+
+- [CISA MS.AAD.1.1v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md): Calls for blocking legacy authentication protocols that lack MFA support.
+- [ASD ISM-1919 rev. 1 (September 2026)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Calls for disabling protocols without MFA capability when MFA protects human access to online services.
+
+Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.
+
+**Scope:** Entra ID user sign-ins to cloud resources, within the legacy-client policy predicate of the built-in check.
+
+**Limitations:** Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions.
+
+**Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict.
+
+#### Remediation action
+
+Review the finding with the control owner before any change. Inventory legacy clients using sign-in data, migrate them to modern authentication, test a legacy-client block in report-only mode, and enforce after validating dependencies and recovery access. Review protocol-specific blocks, federation controls and approved temporary migration exceptions; validate effective protection with sign-in logs.
+
+#### Related links
+
+- Reuses the native Maester check. [Maester comparison check CISA.MS.AAD.1.1](https://maester.dev/docs/tests/CISA.MS.AAD.1.1/)
+
+<!--- Results --->
+%TestResult%
