@@ -1,0 +1,31 @@
+function Test-MtChiktPurviewDlpPresence {
+    <#
+    .SYNOPSIS
+    Runs CIS.M365.3.2.1 as indicator technical evidence for PR.DS-5 of the Swiss ICT minimum standard 2023.
+
+    .DESCRIPTION
+    At least one non-Copilot DLP policy has Mode Enable.
+    Policy presence does not demonstrate blocking rules, data coverage or effective enforcement. Indicator only; other DLP tools may be appropriate.
+
+    .LINK
+    https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf
+    #>
+    [MaesterTest(
+        Id = 'MP.CHIKT.1025',
+        Title = 'Enabled non-Copilot Purview DLP policy exists (PR.DS-5)',
+        Product = 'purview',
+        Feature = 'data-loss-prevention',
+        Area = 'data-protection',
+        ResourceType = 'Tenant',
+        Severity = 'Medium',
+        Service = 'SecurityCompliance',
+        License = 'EXCHANGE_DLP',
+        Tag = ('CHIKT', 'CHIKT-Indicator'),
+        Author = 'ekston'
+    )]
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param()
+
+    Invoke-MtChiktBuiltInCheck -Id 'CIS.M365.3.2.1' -Reading 'At least one non-Copilot DLP policy has Mode Enable. Scope: Microsoft Purview DLP policy metadata.'
+}
