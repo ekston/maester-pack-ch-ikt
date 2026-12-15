@@ -1,0 +1,15 @@
+{
+  "Id": "CHIKT",
+  "Name": "Swiss ICT minimum standard 2023, technical evidence",
+  "Upstream": {
+    "Name": "IKT-Minimalstandard 2023",
+    "Url": "https://www.bacs.admin.ch/en/ict-minimum-standard"
+  },
+  "Frameworks": [
+    {
+      "Key": "ch-ikt-2023",
+      "Version": "2023-05"
+    }
+  ],
+  "HelpUrlTemplate": "https://github.com/ekston/maester-pack-ch-ikt/blob/main/tests/Test.{Id}.md"
+}

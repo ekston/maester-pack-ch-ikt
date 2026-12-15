@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+- First release: 17 tests, 9 of 108 measures with a direct or partial test, all wrapping Maester built-in checks.
+- Framework file `ch-ikt-2023` with the 108 measure IDs of the IKT-Minimalstandard 2023, no measure text.
+- Setting `Chikt.InactiveDays`, no default.
+- Merged from the ChatGPT scaffold (15 Dec 2026): `Permission` on tests where the built-in check's calls are known; Exchange cmdlet permissions documented from Microsoft Learn; category evidence routes in `docs/evidence-routes.md`, replacing the "two thirds organisational" estimate with a category count (41 of 108).
+- Guide file, report menu and banner for the pack page. First run against a development tenant on Maester 3.0.0: all 17 tests reached a verdict or a documented skip; `RoleAssignmentSchedule.Read.Directory` dropped from `Uses.GraphScopes` as the default scopes sufficed.

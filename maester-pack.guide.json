@@ -1,0 +1,34 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
+  "Summary": "Technical evidence for the Swiss IKT-Minimalstandard 2023 (ICT minimum standard) from Microsoft 365: each test reports Maester built-in checks under the measure clause they support. It never says that an organisation meets the standard and gives no maturity score. Free community pack, MIT licence, not made, reviewed or endorsed by BACS or BWL.",
+  "Prerequisites": [
+    { "Text": "Maester 3.0 or later.", "Command": "Install-Module Maester -Scope CurrentUser" },
+    { "Text": "The Exchange Online PowerShell module, for MP.CHIKT.1011, 1012, 1014 and 1015.", "Command": "Install-Module ExchangeOnlineManagement -Scope CurrentUser" },
+    { "Text": "Licences for what the tests read: Microsoft Entra ID P1 for MP.CHIKT.1001-1003, 1007, 1008 and 1010; Entra ID P2 for 1004 and 1005; Intune for 1013 and 1017; Defender for Office 365 Plan 1 for 1015. A test whose licence is missing is skipped with the reason, never failed." }
+  ],
+  "Connect": {
+    "Steps": [
+      { "Text": "Connect Maester to Microsoft Graph and Exchange Online in the same tenant. The default read-only scopes are enough.", "Command": "Connect-Maester -Service Graph, ExchangeOnline" }
+    ],
+    "Notes": [
+      "The pack only reads. It declares no change to the tenant and no network host outside Microsoft Graph and Exchange Online.",
+      "Do not add -IncludePreview to Invoke-Maester unless you also connected with Connect-Maester -IncludePreview: Maester then requires its preview Graph scopes and stops the run."
+    ]
+  },
+  "Run": {
+    "Commands": [
+      { "Text": "This pack only", "Command": "Invoke-Maester -Pack CHIKT -SkipBuiltIn" },
+      { "Text": "With Maester's own tests", "Command": "Invoke-Maester -Pack CHIKT" }
+    ],
+    "Options": [
+      { "Name": "Chikt.InactiveDays", "Default": "none", "Text": "Days without an interactive sign-in after which your organisation disables an account, from 1 to 365. MP.CHIKT.1010 passes it to DISA.V-270204 and is skipped without it." },
+      { "Name": "EmergencyAccessAccounts", "Default": "none", "Text": "Maester's own setting. CIS.M365.5.3.1, run by MP.CHIKT.1005, accepts a permanent Global Administrator assignment for up to two accounts listed here." }
+    ],
+    "Notes": [
+      "The standard sets no numeric values, so the pack has no defaults. Declare yours in the GlobalSettings of maester-config.json: { \"GlobalSettings\": { \"Chikt.InactiveDays\": <days> } }.",
+      "A result is technical evidence for one clause of one measure, within the scope the test names. 9 of 108 measures have a direct or partial test; most measures are organisational and need evidence from outside the tenant. See docs/coverage.md and docs/evidence-routes.md in the repository.",
+      "Results hold names of accounts and policies from the tenant. Treat the report as internal."
+    ]
+  },
+  "Support": { "Pack": "https://github.com/ekston/maester-pack-ch-ikt/issues" }
+}

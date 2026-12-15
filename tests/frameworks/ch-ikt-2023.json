@@ -1,0 +1,549 @@
+{
+ "Framework": "ch-ikt-2023",
+ "Name": "IKT-Minimalstandard 2023 (Swiss ICT minimum standard)",
+ "Version": "2023-05",
+ "Url": "https://www.bacs.admin.ch/en/ict-minimum-standard",
+ "Note": "Identifiers only, from the IKT-Minimalstandard, version May 2023 (German PDF dated 16 June 2023; English PDF on the BACS page dated 20 December 2024). Published by the Federal Office for National Economic Supply (BWL/FONES); the Federal Office for Cybersecurity (BACS) has been responsible since March 2024. Licensed CC BY 4.0. The German text counts 108 measures; the English text says 106 but lists 108. Section is the NIST CSF 1.1 function the standard uses. Read each measure in the PDF.",
+ "Requirements": [
+  {
+   "Id": "ID.AM-1",
+   "Section": "Identify",
+   "Category": "ID.AM"
+  },
+  {
+   "Id": "ID.AM-2",
+   "Section": "Identify",
+   "Category": "ID.AM"
+  },
+  {
+   "Id": "ID.AM-3",
+   "Section": "Identify",
+   "Category": "ID.AM"
+  },
+  {
+   "Id": "ID.AM-4",
+   "Section": "Identify",
+   "Category": "ID.AM"
+  },
+  {
+   "Id": "ID.AM-5",
+   "Section": "Identify",
+   "Category": "ID.AM"
+  },
+  {
+   "Id": "ID.AM-6",
+   "Section": "Identify",
+   "Category": "ID.AM"
+  },
+  {
+   "Id": "ID.BE-1",
+   "Section": "Identify",
+   "Category": "ID.BE"
+  },
+  {
+   "Id": "ID.BE-2",
+   "Section": "Identify",
+   "Category": "ID.BE"
+  },
+  {
+   "Id": "ID.BE-3",
+   "Section": "Identify",
+   "Category": "ID.BE"
+  },
+  {
+   "Id": "ID.BE-4",
+   "Section": "Identify",
+   "Category": "ID.BE"
+  },
+  {
+   "Id": "ID.BE-5",
+   "Section": "Identify",
+   "Category": "ID.BE"
+  },
+  {
+   "Id": "ID.GV-1",
+   "Section": "Identify",
+   "Category": "ID.GV"
+  },
+  {
+   "Id": "ID.GV-2",
+   "Section": "Identify",
+   "Category": "ID.GV"
+  },
+  {
+   "Id": "ID.GV-3",
+   "Section": "Identify",
+   "Category": "ID.GV"
+  },
+  {
+   "Id": "ID.GV-4",
+   "Section": "Identify",
+   "Category": "ID.GV"
+  },
+  {
+   "Id": "ID.RA-1",
+   "Section": "Identify",
+   "Category": "ID.RA"
+  },
+  {
+   "Id": "ID.RA-2",
+   "Section": "Identify",
+   "Category": "ID.RA"
+  },
+  {
+   "Id": "ID.RA-3",
+   "Section": "Identify",
+   "Category": "ID.RA"
+  },
+  {
+   "Id": "ID.RA-4",
+   "Section": "Identify",
+   "Category": "ID.RA"
+  },
+  {
+   "Id": "ID.RA-5",
+   "Section": "Identify",
+   "Category": "ID.RA"
+  },
+  {
+   "Id": "ID.RA-6",
+   "Section": "Identify",
+   "Category": "ID.RA"
+  },
+  {
+   "Id": "ID.RM-1",
+   "Section": "Identify",
+   "Category": "ID.RM"
+  },
+  {
+   "Id": "ID.RM-2",
+   "Section": "Identify",
+   "Category": "ID.RM"
+  },
+  {
+   "Id": "ID.RM-3",
+   "Section": "Identify",
+   "Category": "ID.RM"
+  },
+  {
+   "Id": "ID.SC-1",
+   "Section": "Identify",
+   "Category": "ID.SC"
+  },
+  {
+   "Id": "ID.SC-2",
+   "Section": "Identify",
+   "Category": "ID.SC"
+  },
+  {
+   "Id": "ID.SC-3",
+   "Section": "Identify",
+   "Category": "ID.SC"
+  },
+  {
+   "Id": "ID.SC-4",
+   "Section": "Identify",
+   "Category": "ID.SC"
+  },
+  {
+   "Id": "ID.SC-5",
+   "Section": "Identify",
+   "Category": "ID.SC"
+  },
+  {
+   "Id": "PR.AC-1",
+   "Section": "Protect",
+   "Category": "PR.AC"
+  },
+  {
+   "Id": "PR.AC-2",
+   "Section": "Protect",
+   "Category": "PR.AC"
+  },
+  {
+   "Id": "PR.AC-3",
+   "Section": "Protect",
+   "Category": "PR.AC"
+  },
+  {
+   "Id": "PR.AC-4",
+   "Section": "Protect",
+   "Category": "PR.AC"
+  },
+  {
+   "Id": "PR.AC-5",
+   "Section": "Protect",
+   "Category": "PR.AC"
+  },
+  {
+   "Id": "PR.AC-6",
+   "Section": "Protect",
+   "Category": "PR.AC"
+  },
+  {
+   "Id": "PR.AC-7",
+   "Section": "Protect",
+   "Category": "PR.AC"
+  },
+  {
+   "Id": "PR.AT-1",
+   "Section": "Protect",
+   "Category": "PR.AT"
+  },
+  {
+   "Id": "PR.AT-2",
+   "Section": "Protect",
+   "Category": "PR.AT"
+  },
+  {
+   "Id": "PR.AT-3",
+   "Section": "Protect",
+   "Category": "PR.AT"
+  },
+  {
+   "Id": "PR.AT-4",
+   "Section": "Protect",
+   "Category": "PR.AT"
+  },
+  {
+   "Id": "PR.AT-5",
+   "Section": "Protect",
+   "Category": "PR.AT"
+  },
+  {
+   "Id": "PR.DS-1",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.DS-2",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.DS-3",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.DS-4",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.DS-5",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.DS-6",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.DS-7",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.DS-8",
+   "Section": "Protect",
+   "Category": "PR.DS"
+  },
+  {
+   "Id": "PR.IP-1",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-2",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-3",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-4",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-5",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-6",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-7",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-8",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-9",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-10",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-11",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.IP-12",
+   "Section": "Protect",
+   "Category": "PR.IP"
+  },
+  {
+   "Id": "PR.MA-1",
+   "Section": "Protect",
+   "Category": "PR.MA"
+  },
+  {
+   "Id": "PR.MA-2",
+   "Section": "Protect",
+   "Category": "PR.MA"
+  },
+  {
+   "Id": "PR.PT-1",
+   "Section": "Protect",
+   "Category": "PR.PT"
+  },
+  {
+   "Id": "PR.PT-2",
+   "Section": "Protect",
+   "Category": "PR.PT"
+  },
+  {
+   "Id": "PR.PT-3",
+   "Section": "Protect",
+   "Category": "PR.PT"
+  },
+  {
+   "Id": "PR.PT-4",
+   "Section": "Protect",
+   "Category": "PR.PT"
+  },
+  {
+   "Id": "PR.PT-5",
+   "Section": "Protect",
+   "Category": "PR.PT"
+  },
+  {
+   "Id": "DE.AE-1",
+   "Section": "Detect",
+   "Category": "DE.AE"
+  },
+  {
+   "Id": "DE.AE-2",
+   "Section": "Detect",
+   "Category": "DE.AE"
+  },
+  {
+   "Id": "DE.AE-3",
+   "Section": "Detect",
+   "Category": "DE.AE"
+  },
+  {
+   "Id": "DE.AE-4",
+   "Section": "Detect",
+   "Category": "DE.AE"
+  },
+  {
+   "Id": "DE.AE-5",
+   "Section": "Detect",
+   "Category": "DE.AE"
+  },
+  {
+   "Id": "DE.CM-1",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.CM-2",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.CM-3",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.CM-4",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.CM-5",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.CM-6",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.CM-7",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.CM-8",
+   "Section": "Detect",
+   "Category": "DE.CM"
+  },
+  {
+   "Id": "DE.DP-1",
+   "Section": "Detect",
+   "Category": "DE.DP"
+  },
+  {
+   "Id": "DE.DP-2",
+   "Section": "Detect",
+   "Category": "DE.DP"
+  },
+  {
+   "Id": "DE.DP-3",
+   "Section": "Detect",
+   "Category": "DE.DP"
+  },
+  {
+   "Id": "DE.DP-4",
+   "Section": "Detect",
+   "Category": "DE.DP"
+  },
+  {
+   "Id": "DE.DP-5",
+   "Section": "Detect",
+   "Category": "DE.DP"
+  },
+  {
+   "Id": "RS.RP-1",
+   "Section": "Respond",
+   "Category": "RS.RP"
+  },
+  {
+   "Id": "RS.CO-1",
+   "Section": "Respond",
+   "Category": "RS.CO"
+  },
+  {
+   "Id": "RS.CO-2",
+   "Section": "Respond",
+   "Category": "RS.CO"
+  },
+  {
+   "Id": "RS.CO-3",
+   "Section": "Respond",
+   "Category": "RS.CO"
+  },
+  {
+   "Id": "RS.CO-4",
+   "Section": "Respond",
+   "Category": "RS.CO"
+  },
+  {
+   "Id": "RS.CO-5",
+   "Section": "Respond",
+   "Category": "RS.CO"
+  },
+  {
+   "Id": "RS.AN-1",
+   "Section": "Respond",
+   "Category": "RS.AN"
+  },
+  {
+   "Id": "RS.AN-2",
+   "Section": "Respond",
+   "Category": "RS.AN"
+  },
+  {
+   "Id": "RS.AN-3",
+   "Section": "Respond",
+   "Category": "RS.AN"
+  },
+  {
+   "Id": "RS.AN-4",
+   "Section": "Respond",
+   "Category": "RS.AN"
+  },
+  {
+   "Id": "RS.AN-5",
+   "Section": "Respond",
+   "Category": "RS.AN"
+  },
+  {
+   "Id": "RS.MI-1",
+   "Section": "Respond",
+   "Category": "RS.MI"
+  },
+  {
+   "Id": "RS.MI-2",
+   "Section": "Respond",
+   "Category": "RS.MI"
+  },
+  {
+   "Id": "RS.MI-3",
+   "Section": "Respond",
+   "Category": "RS.MI"
+  },
+  {
+   "Id": "RS.IM-1",
+   "Section": "Respond",
+   "Category": "RS.IM"
+  },
+  {
+   "Id": "RS.IM-2",
+   "Section": "Respond",
+   "Category": "RS.IM"
+  },
+  {
+   "Id": "RC.RP-1",
+   "Section": "Recover",
+   "Category": "RC.RP"
+  },
+  {
+   "Id": "RC.IM-1",
+   "Section": "Recover",
+   "Category": "RC.IM"
+  },
+  {
+   "Id": "RC.IM-2",
+   "Section": "Recover",
+   "Category": "RC.IM"
+  },
+  {
+   "Id": "RC.CO-1",
+   "Section": "Recover",
+   "Category": "RC.CO"
+  },
+  {
+   "Id": "RC.CO-2",
+   "Section": "Recover",
+   "Category": "RC.CO"
+  },
+  {
+   "Id": "RC.CO-3",
+   "Section": "Recover",
+   "Category": "RC.CO"
+  }
+ ]
+}
