@@ -8,7 +8,7 @@
 
 ## Independent corroboration
 
-- [CISA MS.AAD.3.8v1 (June 2023)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad38v1): Recommends managed devices for MFA registration.
+- [CISA MS.AAD.3.8v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad38v1): Recommends managed devices for MFA registration.
 - [ASD ISM-1920 rev. 1 (September 2026)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Prevents self-enrolment into MFA from untrustworthy devices for systems handling sensitive data.
 
 Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.

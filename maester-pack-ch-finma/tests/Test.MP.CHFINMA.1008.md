@@ -8,7 +8,7 @@
 
 ## Independent corroboration
 
-- [CISA MS.AAD.5.2v1, restrictive option](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad52v1-instructions): Explicitly offers administrator-only user consent as the most restrictive option; permits an alternative restricted low-risk consent model.
+- [CISA MS.AAD.5.2v1, restrictive option](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad52v1-instructions): Explicitly offers administrator-only user consent as the most restrictive option; permits an alternative restricted low-risk consent model.
 - [ASD ISM-2137 rev. 0 (September 2026)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Recommends that human users cannot consent to third-party OAuth apps; an authorised administrator grants consent.
 
 Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.

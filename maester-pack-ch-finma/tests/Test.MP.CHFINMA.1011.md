@@ -8,8 +8,8 @@
 
 ## Independent corroboration
 
-- [CISA MS.EXO.3.1v1 (June 2023)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo31v1): Recommends DKIM for domains to authenticate senders and message integrity.
-- [ASD Gateway technology guides, email gateways (updated September 2026)](https://www.cyber.gov.au/publication/gateway-security-guidance-package-gateway-technology-guides): Recommends SPF, DKIM and DMARC for sending domains, including DKIM signing of authorised mail relays.
+- [CISA MS.EXO.3.1v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/exo.md#msexo31v1): Recommends DKIM for domains to authenticate senders and message integrity.
+- [ASD ISM-0861 rev. 3 (September 2022; December 2026 edition)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-email): Recommends DKIM signing for outbound email from organisational domains, including subdomains.
 
 Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.
 

@@ -157,5 +157,7 @@ manifest = {
             {"Title": "Run", "Id": "run", "View": "guide", "Page": "run"}]},
         {"Title": "About this pack", "Id": "about", "View": "about"}]}
 }
-json.dump(manifest, open(mpath, 'w', encoding='utf-8'), indent=2)
+with open(mpath, 'w', encoding='utf-8') as out:
+    json.dump(manifest, out, indent=2)
+    out.write('\n')
 print(len(rows), 'tests;', len(covered), 'measures covered;', services)

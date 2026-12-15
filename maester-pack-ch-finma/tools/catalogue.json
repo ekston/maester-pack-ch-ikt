@@ -437,7 +437,7 @@
         {
           "issuer": "CISA",
           "id": "MS.AAD.5.2v1, restrictive option",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad52v1-instructions",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad52v1-instructions",
           "support": "Explicitly offers administrator-only user consent as the most restrictive option; permits an alternative restricted low-risk consent model."
         },
         {
@@ -491,7 +491,7 @@
         {
           "issuer": "CISA",
           "id": "MS.AAD.3.9v1 (February 2025)",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad39v1",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad39v1",
           "support": "Recommends blocking device-code authentication."
         },
         {
@@ -545,7 +545,7 @@
         {
           "issuer": "CISA",
           "id": "MS.AAD.3.8v1 (June 2023)",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad38v1",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad38v1",
           "support": "Recommends managed devices for MFA registration."
         },
         {
@@ -599,14 +599,14 @@
         {
           "issuer": "CISA",
           "id": "MS.EXO.3.1v1 (June 2023)",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo31v1",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/exo.md#msexo31v1",
           "support": "Recommends DKIM for domains to authenticate senders and message integrity."
         },
         {
           "issuer": "ASD",
-          "id": "Gateway technology guides, email gateways (updated September 2026)",
-          "url": "https://www.cyber.gov.au/publication/gateway-security-guidance-package-gateway-technology-guides",
-          "support": "Recommends SPF, DKIM and DMARC for sending domains, including DKIM signing of authorised mail relays."
+          "id": "ISM-0861 rev. 3 (September 2022; December 2026 edition)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-email",
+          "support": "Recommends DKIM signing for outbound email from organisational domains, including subdomains."
         }
       ],
       "rationale": "Domain-aligned email authentication reduces sender impersonation risk.",

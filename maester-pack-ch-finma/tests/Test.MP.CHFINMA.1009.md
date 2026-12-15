@@ -8,7 +8,7 @@
 
 ## Independent corroboration
 
-- [CISA MS.AAD.3.9v1 (February 2025)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad39v1): Recommends blocking device-code authentication.
+- [CISA MS.AAD.3.9v1 (February 2025)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad39v1): Recommends blocking device-code authentication.
 - [ASD ISM-2140 rev. 0 (September 2026)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Recommends disabling device-code flow unless required, with authorised user and managed device restrictions for exceptions.
 
 Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.
