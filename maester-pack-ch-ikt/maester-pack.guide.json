@@ -1,6 +1,6 @@
 {
   "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
-  "Summary": "Technical evidence for the Swiss IKT-Minimalstandard 2023 (ICT minimum standard) from Microsoft 365: each test reports Maester built-in checks under the measure clause they support. It never says that an organisation meets the standard and gives no maturity score. Free community pack, MIT licence, not made, reviewed or endorsed by BACS or BWL.",
+  "Summary": "Microsoft 365 technical evidence for the Swiss ICT minimum standard 2023. Each test supports a scoped measure clause or indicator; no compliance verdict or maturity score. Independent MIT-licensed community pack, not endorsed by BACS or BWL.",
   "Prerequisites": [
     {
       "Text": "Maester 3.0.0 (pinned).",
