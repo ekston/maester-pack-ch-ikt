@@ -1,6 +1,6 @@
 # Reference profile coverage
 
-7 provisional reference objectives; no claim of circular coverage.
+11 provisional reference objectives; no claim of circular coverage.
 
 | Test | Ambition | Related margin nos. | Corroboration | Underlying test | Evidence |
 |---|---|---|---|---|---|
@@ -11,3 +11,7 @@
 | MP.CHFINMA.1005 | Disable automatic forwarding at the remote-domain boundary | 64, 76 | CISA MS.EXO.1.1v2 (March 2025) + CIS M365 Foundations v7.0.0 §6.2.1 | CISA.MS.EXO.1.1 (comparison; local read or inference) | Partial |
 | MP.CHFINMA.1006 | Disable anonymous SharePoint sharing at tenant level | 64, 76, 78 | CISA MS.SHAREPOINT.1.1v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.3 | CIS.M365.7.2.3 (comparison; local read or inference) | Partial |
 | MP.CHFINMA.1007 | Restrict OneDrive sharing to existing guests or internal users | 64, 76, 78 | CISA MS.SHAREPOINT.1.2v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.4 (L2) | CISA.MS.SHAREPOINT.1.2 (comparison; local read or inference) | Partial |
+| MP.CHFINMA.1008 | Require authorised approval for ordinary user consent to third-party applications | 64 | CISA MS.AAD.5.2v1, restrictive option + ASD ISM-2137 rev. 0 (September 2026) | CIS.M365.5.1.5.1 (comparison; local read or inference) | Partial |
+| MP.CHFINMA.1009 | Block device-code authentication by default | 64 | CISA MS.AAD.3.9v1 (February 2025) + ASD ISM-2140 rev. 0 (September 2026) | CIS.M365.5.2.2.12 | Partial |
+| MP.CHFINMA.1010 | Require trusted devices when registering security information | 64 | CISA MS.AAD.3.8v1 (June 2023) + ASD ISM-1920 rev. 1 (September 2026) | CIS.M365.5.2.2.10 | Partial |
+| MP.CHFINMA.1011 | Configure DKIM signing for applicable Exchange sending domains | 64 | CISA MS.EXO.3.1v1 (June 2023) + ASD Gateway technology guides, email gateways (updated September 2026) | CIS.M365.2.1.9 (comparison; local read or inference) | Partial |

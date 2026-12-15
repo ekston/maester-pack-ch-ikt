@@ -6,7 +6,7 @@ A community project for Swiss Microsoft 365 architects and security teams. Indep
 | --- | --- | --- | --- | ---: |
 | [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.1 | 26 |
 | [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.1 | 7 |
-| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.1-rc.2 | 7 |
+| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.1 | 11 |
 
 **Release candidate, not a stable public release.** The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.
 
@@ -33,4 +33,6 @@ Open [workbench/index.html](workbench/index.html) locally in a browser and impor
 
 See [APPROACH.md](APPROACH.md) for assessment semantics, [validation/README.md](validation/README.md) for release gates, and the individual pack documentation for precise scope. The source-aligned and advisory modes deliberately differ. CH-IKT retains all original IDs; 1016 is now an indicator, and nine new wrappers expand technical evidence. No customer or development tenant raw reports should be committed.
 
-Expansion RC: 40 Swiss test rows (26 CH-IKT, 7 CH-BUND, 7 CH-FINMA). The two new DLP indicators may skip without the optional SecurityCompliance connection. See [coverage](coverage/) and the CH-IKT expansion review for source and predicate limits.
+Expansion RC: 44 Swiss test rows (26 CH-IKT, 7 CH-BUND, 11 CH-FINMA). The two new DLP indicators may skip without the optional SecurityCompliance connection. See [coverage](coverage/) and the CH-IKT expansion review for source and predicate limits.
+
+CH-FINMA RC adds four reference checks, including two guarded local reads. No additional Graph scopes or DNS/network access; Exchange read roles for the DKIM inventory are needed. Independent review and runtime gates remain.

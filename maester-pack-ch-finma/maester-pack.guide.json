@@ -7,7 +7,7 @@
       "Command": "Install-Module Maester -RequiredVersion 3.0.0 -Scope CurrentUser"
     },
     {
-      "Text": "Install Exchange Online PowerShell for audit and forwarding checks.",
+      "Text": "Install Exchange Online PowerShell for audit, forwarding and DKIM configuration checks.",
       "Command": "Install-Module ExchangeOnlineManagement -Scope CurrentUser"
     }
   ],
@@ -32,7 +32,9 @@
     "Notes": [
       "An Investigate finding is an architectural review prompt. A pass is a match to the reference predicate, not a regulatory conclusion. Reports may contain internal tenant data.",
       "The guarded forwarding check treats all enabled remote domains as review prompts. Approved exceptions are evaluated in the Workbench, not a regulatory failure.",
-      "OneDrive uses a documented SharePoint ceiling as an upper bound. Where the bound is inconclusive, review the separate OneDrive setting manually."
+      "OneDrive uses a documented SharePoint ceiling as an upper bound. Where the bound is inconclusive, review the separate OneDrive setting manually.",
+      "New consent check reads the explicit default-role grant policy collection; review custom policies and existing grants separately.",
+      "DKIM checks Exchange configuration only; verify DNS, external gateways and message alignment separately. Get-AcceptedDomain and Get-DkimSigningConfig read permissions are needed."
     ]
   }
 }

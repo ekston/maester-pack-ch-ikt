@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "reviewed": "2026-12-15",
   "regulatory_source": {
     "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
@@ -399,6 +399,221 @@
       "policy": "Reference ambition only; no local policy assumed.",
       "corroboration_status": "provisional: source lineage and predicate require review",
       "implementation": "graph-onedrive-bound"
+    },
+    {
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "id": "1008",
+      "key": "APP-CONSENT",
+      "fn": "RestrictUserConsent",
+      "title": "Require authorised approval for ordinary user consent to third-party applications",
+      "check": "CIS.M365.5.1.5.1",
+      "implementation": "guarded-app-consent",
+      "product": "entra",
+      "feature": "app-consent",
+      "area": "applications",
+      "resource": "Tenant",
+      "service": "Graph",
+      "permission": [
+        "Graph:Scope:Policy.Read.All"
+      ],
+      "license": [],
+      "impact": "Medium",
+      "severity": "High",
+      "mitre": [
+        "T1528",
+        "T1566.002"
+      ],
+      "margins": [
+        64
+      ],
+      "category": "Workload identities",
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.5.2v1, restrictive option",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad52v1-instructions",
+          "support": "Explicitly offers administrator-only user consent as the most restrictive option; permits an alternative restricted low-risk consent model."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-2137 rev. 0 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Recommends that human users cannot consent to third-party OAuth apps; an authorised administrator grants consent."
+        }
+      ],
+      "rationale": "A malicious delegated consent grant can persist beyond the original user authentication event and expose data.",
+      "scope": "Graph authorizationPolicy.defaultUserRolePermissions.permissionGrantPoliciesAssigned. A conservative match is an explicit empty collection or only the documented owned-resource DeveloperConsent policy; no other default-user grant policy is accepted.",
+      "limitation": "Does not inspect existing grants, assigned/custom roles, application-only permissions, permission-grant policy definitions or effective exceptions; owned-resource developer consent is distinct from ordinary third-party self-consent. Native CIS only checks two known permissive entries and may pass missing data; it is comparison only. Unknown entries trigger review.",
+      "alternative": "Where justified, consider limited low-risk verified-publisher consent with permission classification, approval and monitoring. Review existing grants, revoke excess privileges and investigate anomalous token use.",
+      "action": "Review default-user consent settings and establish accountable administrator approval. Verify existing grants and review privileged or developer-specific exceptions."
+    },
+    {
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "id": "1009",
+      "key": "DEVICE-CODE",
+      "fn": "BlockDeviceCode",
+      "title": "Block device-code authentication by default",
+      "check": "CIS.M365.5.2.2.12",
+      "product": "entra",
+      "feature": "conditional-access",
+      "area": "authentication",
+      "resource": "Tenant",
+      "service": "Graph",
+      "permission": [
+        "Graph:Scope:Policy.Read.All"
+      ],
+      "license": [
+        "AAD_PREMIUM"
+      ],
+      "impact": "Medium",
+      "severity": "High",
+      "mitre": [
+        "T1078.004",
+        "T1528"
+      ],
+      "margins": [
+        64
+      ],
+      "category": "Identity and access",
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.3.9v1 (February 2025)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad39v1",
+          "support": "Recommends blocking device-code authentication."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-2140 rev. 0 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Recommends disabling device-code flow unless required, with authorised user and managed device restrictions for exceptions."
+        }
+      ],
+      "rationale": "Device-code phishing can induce a user to authorise an attacker-controlled session.",
+      "scope": "Native CIS predicate requires at least one enabled Conditional Access policy covering the evaluated user/resource scope, targeting device-code flow and blocking access.",
+      "limitation": "A match is configuration evidence, not proof of effective enforcement or no device-code sign-ins. The native predicate is more restrictive than scoped exception approaches. Review exclusions, actual sign-in events and policy evaluation; no assertion about workload identities.",
+      "alternative": "Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring.",
+      "action": "Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change."
+    },
+    {
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "id": "1010",
+      "key": "MFA-REG-TRUST",
+      "fn": "TrustedRegistration",
+      "title": "Require trusted devices when registering security information",
+      "check": "CIS.M365.5.2.2.10",
+      "product": "entra",
+      "feature": "conditional-access",
+      "area": "authentication",
+      "resource": "Tenant",
+      "service": "Graph",
+      "permission": [
+        "Graph:Scope:Policy.Read.All"
+      ],
+      "license": [
+        "AAD_PREMIUM"
+      ],
+      "impact": "Medium",
+      "severity": "Medium",
+      "mitre": [
+        "T1078.004",
+        "T1098.005"
+      ],
+      "margins": [
+        64
+      ],
+      "category": "Identity and access",
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.3.8v1 (June 2023)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html#msaad38v1",
+          "support": "Recommends managed devices for MFA registration."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1920 rev. 1 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Prevents self-enrolment into MFA from untrustworthy devices for systems handling sensitive data."
+        }
+      ],
+      "rationale": "An adversary with stolen credentials may attempt to register an attacker-controlled authentication method.",
+      "scope": "Native CIS predicate checks an enabled all-users security-information registration CA policy with compliant device grant, optionally hybrid joined, OR combination and no other built-in grants.",
+      "limitation": "Does not prove actual enrolment coverage, device trustworthiness, no alternative grant or excluded condition, helpdesk enrolment, or the absence of malicious registrations. Other valid grant combinations may not match. ASD scope is sensitive data; all-user setting is a conservative reference.",
+      "alternative": "Consider supervised identity proofing, verified bootstrap devices and temporary access credentials with narrowly controlled issuance. Review equivalent trusted enrolment flows and recovery.",
+      "action": "Map enrolment and recovery journeys; review CA user-action policy and exclusions; pilot trusted device enrolment, then check actual registration events."
+    },
+    {
+      "origin": "derived-reference-ambition",
+      "evidence": "partial",
+      "admission": "provisional",
+      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
+      "policy": "Reference ambition only; no local policy assumed.",
+      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "id": "1011",
+      "key": "MAIL-DKIM",
+      "fn": "DkimSigning",
+      "title": "Configure DKIM signing for applicable Exchange sending domains",
+      "check": "CIS.M365.2.1.9",
+      "implementation": "guarded-dkim-config",
+      "product": "defender",
+      "feature": "email-authentication",
+      "area": "email-protection",
+      "resource": "Domain",
+      "service": "ExchangeOnline",
+      "permission": [
+        "ExchangeOnline:Cmdlet:Get-AcceptedDomain",
+        "ExchangeOnline:Cmdlet:Get-DkimSigningConfig"
+      ],
+      "license": [],
+      "impact": "Low",
+      "severity": "Medium",
+      "mitre": [
+        "T1566",
+        "T1684.002"
+      ],
+      "margins": [
+        64
+      ],
+      "category": "Email protection",
+      "sources": [
+        {
+          "issuer": "CISA",
+          "id": "MS.EXO.3.1v1 (June 2023)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo31v1",
+          "support": "Recommends DKIM for domains to authenticate senders and message integrity."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Gateway technology guides, email gateways (updated September 2026)",
+          "url": "https://www.cyber.gov.au/publication/gateway-security-guidance-package-gateway-technology-guides",
+          "support": "Recommends SPF, DKIM and DMARC for sending domains, including DKIM signing of authorised mail relays."
+        }
+      ],
+      "rationale": "Domain-aligned email authentication reduces sender impersonation risk.",
+      "scope": "Exchange Online accepted-domain inventory and DKIM signing configuration; initial Microsoft and coexistence domains and explicitly sending-disabled domains are excluded. Checks only that the returned applicable domain configuration is enabled and reports Valid.",
+      "limitation": "No external DNS query, DKIM record/key inspection, message signature or DMARC alignment testing. Does not prove every organisational sending domain is in Exchange or that an external gateway signs messages. Missing or ambiguous domain metadata requires review; absence of applicable domains is skipped.",
+      "alternative": "An approved external signing gateway may provide equivalent protection. Review domain ownership, parked domains, DNS records and sample delivered-message authentication results alongside SPF and DMARC policy.",
+      "action": "Inventory all sending domains and gateways. Review DKIM signing status, verify actual DNS and aligned authentication on representative outbound messages, and stage changes with the messaging owner."
     }
   ],
   "held": [
@@ -441,6 +656,16 @@
       "key": "DLP-US-TYPES",
       "proposal": "Copy CISA US taxpayer and social security identifier blocking rules",
       "reason": "US-specific data definitions not a Swiss regulatory requirement; map organisation-defined critical data and test actual flows."
+    },
+    {
+      "key": "CONSENT-WORKFLOW",
+      "proposal": "Require the native admin consent request workflow",
+      "reason": "CISA recommends the native workflow; ASD requires authorised approval, not a specific workflow implementation. Retain as manual approval route; an equivalent ticketing/approval service may be adequate."
+    },
+    {
+      "key": "EMAIL-DNS",
+      "proposal": "Assert SPF and DMARC enforcement automatically",
+      "reason": "Requires verified sending-domain scope, DNS query/network declaration and reviewed native predicate. A DKIM configuration match does not establish DNS or DMARC alignment. Review manually until admission and collection are validated."
     }
   ]
 }

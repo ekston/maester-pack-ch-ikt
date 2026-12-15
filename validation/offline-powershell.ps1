@@ -15,6 +15,8 @@ foreach ($file in $files) {
 . "$root/maester-pack-ch-finma/helpers/Invoke-MtChfinmaReferenceCheck.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaRemoteDomainForwarding.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaSharingCeiling.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaConsentRestriction.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaDkimConfiguration.ps1"
 function Invoke-MtTest { [CmdletBinding()]param([string]$Id); $script:rows }
 function Add-MtTestResultDetail { [CmdletBinding()]param([string]$Result,[switch]$Investigate,[string]$SkippedBecause,[string]$SkippedCustomReason); $script:detail = @{Result=$Result;Investigate=[bool]$Investigate;SkippedBecause=$SkippedBecause;Reason=$SkippedCustomReason} }
 function Invoke-MgGraphRequest { [CmdletBinding()]param([string]$Method,[string]$Uri,[string]$OutputType); if ($Method -ne 'GET') {throw 'Unexpected method'}; if ($script:graphError) {throw 'Synthetic permission denied'}; $script:graph }
@@ -92,4 +94,29 @@ foreach($direction in @('Inbound','Outbound')){
     Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $null 'Default allowed'
     $script:responses[$defaultUri]['b2bDirectConnect'+$direction]=$blocked
 }
+# Guarded consent and DKIM configuration cases; no tenant calls.
+$consentUri='/v1.0/policies/authorizationPolicy'
+$script:responses[$consentUri]=@{defaultUserRolePermissions=@{permissionGrantPoliciesAssigned=@()}}
+Assert-Equal (Test-MtChfinmaConsentRestriction) $true 'Consent empty explicit collection'
+$script:responses[$consentUri].defaultUserRolePermissions.permissionGrantPoliciesAssigned=@('ManagePermissionGrantsForOwnedResource.DeveloperConsent')
+Assert-Equal (Test-MtChfinmaConsentRestriction) $true 'Owned resource only'
+foreach($entry in @('ManagePermissionGrantsForSelf.microsoft-user-default-low','ManagePermissionGrantsForSelf.custom','unknown.policy')){
+    $script:responses[$consentUri].defaultUserRolePermissions.permissionGrantPoliciesAssigned=@($entry)
+    Assert-Equal (Test-MtChfinmaConsentRestriction) $null 'Consent review';Assert-Equal $script:detail.Investigate $true 'Consent flag'
+}
+$script:responses[$consentUri]=@{defaultUserRolePermissions=@{}}
+Assert-Throws {Test-MtChfinmaConsentRestriction} 'Consent missing'
+$script:responses[$consentUri]=@{defaultUserRolePermissions=@{permissionGrantPoliciesAssigned=$null}}
+Assert-Throws {Test-MtChfinmaConsentRestriction} 'Consent null'
+function Get-AcceptedDomain { [CmdletBinding()]param([string]$ResultSize); if($script:dkimError){throw 'Inventory denied'}; if($ResultSize -ne 'Unlimited'){throw 'Unexpected limit'}; $script:accepted }
+function Get-DkimSigningConfig { [CmdletBinding()]param(); $script:dkim }
+$script:dkimError=$false
+$script:accepted=@([pscustomobject]@{DomainName='example.invalid';InitialDomain=$false;IsCoExistenceDomain=$false;SendingFromDomainDisabled=$false})
+$script:dkim=@([pscustomobject]@{Domain='example.invalid';Enabled=$true;Status='Valid'})
+Assert-Equal (Test-MtChfinmaDkimConfiguration) $true 'DKIM enabled valid'
+$script:dkim[0].Enabled=$false;Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM disabled';Assert-Equal $script:detail.Investigate $true 'DKIM flag'
+$script:dkim=@();Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM missing'
+$script:accepted[0].SendingFromDomainDisabled=$true;Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM no applicable domains';Assert-Equal $script:detail.SkippedBecause 'Custom' 'DKIM skip'
+$script:accepted=@();Assert-Throws {Test-MtChfinmaDkimConfiguration} 'Empty domain inventory'
+$script:dkimError=$true;Assert-Throws {Test-MtChfinmaDkimConfiguration} 'Inventory error'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."

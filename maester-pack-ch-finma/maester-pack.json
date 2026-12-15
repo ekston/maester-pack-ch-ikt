@@ -4,7 +4,7 @@
   "Guid": "efc66031-3b5a-4bda-a830-e6cac792cf1a",
   "Name": "Swiss financial-sector M365 reference hardening (development)",
   "Description": "Advisory profile informed by FINMA Circular 2023/1 and independent security guidance. Not a FINMA compliance benchmark or endorsement.",
-  "Version": "0.2.1-rc.2",
+  "Version": "0.2.2-rc.1",
   "Publisher": "ekston",
   "License": "MIT",
   "RequiresMaester": "=3.0.0",
