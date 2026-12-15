@@ -11,6 +11,7 @@ foreach ($file in $files) {
 # Load only helper functions; no module is needed for mocks.
 . "$root/maester-pack-ch-bund/helpers/Invoke-MtChbundBuiltIn.ps1"
 . "$root/maester-pack-ch-bund/helpers/Test-MtChbundGraphValue.ps1"
+. "$root/maester-pack-ch-bund/helpers/Test-MtChbundDirectConnectBlock.ps1"
 . "$root/maester-pack-ch-finma/helpers/Invoke-MtChfinmaReferenceCheck.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaRemoteDomainForwarding.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaSharingCeiling.ps1"
@@ -67,4 +68,28 @@ foreach ($case in @(@{},@{sharingCapability=$null},@{sharingCapability='unknownF
 $script:graphError=$true
 Assert-Throws {Test-MtChfinmaSharingCeiling -Workload SharePoint} 'Sharing Graph access error'
 Assert-Throws {Test-MtChfinmaSharingCeiling -Workload OneDrive} 'OneDrive Graph access error'
+# Mock Direct Connect API separately, including inherited partner policy, explicit override and pagination.
+function Invoke-MgGraphRequest { [CmdletBinding()]param([string]$Method,[string]$Uri,[string]$OutputType); if($Method -ne 'GET'){throw 'Unexpected method'}; if(-not $script:responses.ContainsKey($Uri)){throw 'Unexpected URI'}; $script:responses[$Uri] }
+$blocked = @{usersAndGroups=@{accessType='blocked';targets=@(@{target='AllUsers';targetType='user'})};applications=@{accessType='blocked';targets=@(@{target='AllApplications';targetType='application'})}}
+$allowed = @{usersAndGroups=@{accessType='allowed';targets=@(@{target='AllUsers';targetType='user'})};applications=@{accessType='allowed';targets=@(@{target='AllApplications';targetType='application'})}}
+$defaultUri='/v1.0/policies/crossTenantAccessPolicy/default';$partnersUri='/v1.0/policies/crossTenantAccessPolicy/partners';$nextUri='https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/partners?$skiptoken=next'
+$script:responses=@{};$script:responses[$defaultUri]=@{b2bDirectConnectInbound=$blocked;b2bDirectConnectOutbound=$blocked};$script:responses[$partnersUri]=@{value=@()}
+foreach($direction in @('Inbound','Outbound')){
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $true 'Default block; no partners'
+    $script:responses[$partnersUri]=@{value=@(@{tenantId='synthetic-1';b2bDirectConnectInbound=$null;b2bDirectConnectOutbound=$null});'@odata.nextLink'=$nextUri}
+    $script:responses[$nextUri]=@{value=@(@{tenantId='synthetic-2';b2bDirectConnectInbound=$blocked;b2bDirectConnectOutbound=$blocked})}
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $true 'Inherited and explicit block across pages'
+    $script:responses[$nextUri].value[0]['b2bDirectConnect'+$direction]=$allowed
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $null 'Partner override on second page';Assert-Equal $script:detail.Investigate $true 'Partner override flag'
+    $script:responses[$nextUri]=@{value=@(@{tenantId='synthetic-1';b2bDirectConnectInbound=$blocked;b2bDirectConnectOutbound=$blocked})}
+    Assert-Throws {Test-MtChbundDirectConnectBlock -Direction $direction} 'Duplicate partner'
+    $script:responses[$partnersUri]=@{value=@();'@odata.nextLink'='https://example.invalid/v1.0/policies/crossTenantAccessPolicy/partners'}
+    Assert-Throws {Test-MtChbundDirectConnectBlock -Direction $direction} 'Unexpected pagination host'
+    $script:responses[$partnersUri]=@{}
+    Assert-Throws {Test-MtChbundDirectConnectBlock -Direction $direction} 'Incomplete collection'
+    $script:responses[$partnersUri]=@{value=@()}
+    $script:responses[$defaultUri]['b2bDirectConnect'+$direction]=$allowed
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $null 'Default allowed'
+    $script:responses[$defaultUri]['b2bDirectConnect'+$direction]=$blocked
+}
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."

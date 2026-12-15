@@ -1,5 +1,5 @@
 {
-  "scope": "Initial subset only; no full-document denominator.",
+  "scope": "Selected subset only; no full-document denominator.",
   "sources": {
     "AR009": {
       "version": "1.1",
@@ -134,6 +134,48 @@
       "field": "state",
       "expected": "disabled",
       "api": "https://learn.microsoft.com/en-us/graph/api/softwareoathauthenticationmethodconfiguration-get?view=graph-rest-1.0"
+    },
+    {
+      "id": "1006",
+      "slug": "B2BDirectConnectInbound",
+      "source": "AR009-A1",
+      "clause": "1.5",
+      "page": 16,
+      "title": "B2B Direct Connect inbound is blocked by default and for every configured partner",
+      "strength": "Partial",
+      "scope": "Entra ID cross-tenant access policy, inbound B2B Direct Connect only",
+      "rule": "AR009 Annex 1 section 1.5, table 11, disallows B2B Direct Connect for the federal office automation target architecture.",
+      "passmsg": "The inbound default and each enumerated partner effective setting explicitly block AllUsers and AllApplications (a conservative sufficient condition).",
+      "limit": "Does not establish actual traffic, reciprocal tenant configuration, or the complete collaboration architecture. A narrower block, approved exception, incomplete data or different policy requires review; B2B collaboration, cross-tenant sync and anonymous meetings are distinct.",
+      "remedy": "Review Entra external identities > cross-tenant access settings. Confirm default and partner B2B Direct Connect settings and documented exceptions before changing access.",
+      "service": "Graph",
+      "product": "entra",
+      "feature": "external-identities",
+      "area": "external-access",
+      "permission": "Graph:Scope:Policy.Read.All",
+      "direction": "Inbound",
+      "api": "https://learn.microsoft.com/en-us/graph/api/resources/crosstenantaccesspolicy-overview?view=graph-rest-1.0"
+    },
+    {
+      "id": "1007",
+      "slug": "B2BDirectConnectOutbound",
+      "source": "AR009-A1",
+      "clause": "1.5",
+      "page": 16,
+      "title": "B2B Direct Connect outbound is blocked by default and for every configured partner",
+      "strength": "Partial",
+      "scope": "Entra ID cross-tenant access policy, outbound B2B Direct Connect only",
+      "rule": "AR009 Annex 1 section 1.5, table 11, disallows B2B Direct Connect for the federal office automation target architecture.",
+      "passmsg": "The outbound default and each enumerated partner effective setting explicitly block AllUsers and AllApplications (a conservative sufficient condition).",
+      "limit": "Does not establish actual traffic, reciprocal tenant configuration, or the complete collaboration architecture. A narrower block, approved exception, incomplete data or different policy requires review; B2B collaboration, cross-tenant sync and anonymous meetings are distinct.",
+      "remedy": "Review Entra external identities > cross-tenant access settings. Confirm default and partner B2B Direct Connect settings and documented exceptions before changing access.",
+      "service": "Graph",
+      "product": "entra",
+      "feature": "external-identities",
+      "area": "external-access",
+      "permission": "Graph:Scope:Policy.Read.All",
+      "direction": "Outbound",
+      "api": "https://learn.microsoft.com/en-us/graph/api/resources/crosstenantaccesspolicy-overview?view=graph-rest-1.0"
     }
   ]
 }

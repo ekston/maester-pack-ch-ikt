@@ -28,7 +28,7 @@
     ],
     "Notes": [
       "Install the local directory first with Install-MtPack ./maester-pack-ch-bund. Review permissions and code.",
-      "No tenant run or Maester installation validation has been completed."
+      "Initial five tests were live validated; the expanded B2B checks require offline and installed-pack validation."
     ]
   }
 }

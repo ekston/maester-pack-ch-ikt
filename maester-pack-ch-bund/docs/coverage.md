@@ -1,6 +1,6 @@
-# Initial evidence crosswalk
+# Selected evidence crosswalk
 
-Five tests map to three selected source clauses; none establishes the entire clause. This is not a document coverage metric.
+Seven tests map to four selected source clauses; none establishes the entire clause. This is not a document coverage metric.
 
 | ID | Source | Clause | Page | Evidence | Scope |
 |---|---|---|---|---|---|
@@ -9,3 +9,5 @@ Five tests map to three selected source clauses; none establishes the entire cla
 | MP.CHBUND.1003 | AR009-A1 | 1.4.3.3 | 11 | Partial | Tenant authentication methods policy; federal employee population is a subset |
 | MP.CHBUND.1004 | AR009-A1 | 1.4.3.3 | 11 | Partial | Tenant authentication methods policy; federal employee population is a subset |
 | MP.CHBUND.1005 | AR009-A1 | 1.4.3.3 | 11 | Partial | Tenant authentication methods policy; federal employee population is a subset |
+| MP.CHBUND.1006 | AR009-A1 | 1.5 | 16 | Partial | Entra ID cross-tenant access policy, inbound B2B Direct Connect only |
+| MP.CHBUND.1007 | AR009-A1 | 1.5 | 16 | Partial | Entra ID cross-tenant access policy, outbound B2B Direct Connect only |
