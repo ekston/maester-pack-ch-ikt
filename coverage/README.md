@@ -2,7 +2,7 @@
 
 15 December 2026 · Maester 3.0.0 · **Research queue; selected candidates implemented in CH-IKT RC, not independently accepted.**
 
-This is a source-led work queue, not a benchmark, control verdict or maturity score. It is deliberately separate from released pack manifests and the Workbench assessment catalogue. The three packs now contain 38 test IDs. The BACS ledger enumerates all 108 measures; 9 currently have scoped mapped tests (21 test IDs), 5 tests are indicators. A candidate or an existing mapping is not evidence that a measure is satisfied. All ledger assessments default to not-assessed.
+This is a source-led work queue, not a benchmark, control verdict or maturity score. It is deliberately separate from released pack manifests and the Workbench assessment catalogue. The three packs now contain 44 test IDs. The BACS ledger enumerates all 108 measures; 9 currently have scoped mapped tests (21 test IDs), 5 tests are indicators. A candidate or an existing mapping is not evidence that a measure is satisfied. All ledger assessments default to not-assessed.
 
 ## Admission process
 
@@ -14,7 +14,7 @@ This is a source-led work queue, not a benchmark, control verdict or maturity sc
 
 ## Files
 
-- `candidates.json`: 27 provisional evidence routes; IDs are work queue IDs, not runnable Maester tests. Five routes now link to nine implemented RC checks; the remaining research and independent review gates are retained. Source links and candidate-specific gaps are provided. BACS pages 21, 23, 24, 26, 28 refer to printed pages of the May 2023 English standard. German authoritative text and the exact cited predicate require review. For Annex 2, extracted text was available but page-image verification failed; verify the current approved edition before admission. FINMA margin references and source independence are unverified candidates, not findings.
+- `candidates.json`: 27 provisional evidence routes; IDs are work queue IDs, not runnable Maester tests. Seven research routes now link to eleven implemented RC checks; the remaining research and independent review gates are retained. Source links and candidate-specific gaps are provided. BACS pages 21, 23, 24, 26, 28 refer to printed pages of the May 2023 English standard. German authoritative text and the exact cited predicate require review. For Annex 2, extracted text was available but page-image verification failed; verify the current approved edition before admission. FINMA margin references and source independence are unverified candidates, not findings.
 - `ch-ikt-ledger.json`: all 108 measure IDs, existing mappings and candidate links. No inference that a measure without a mapping is out of scope. A full clause-by-clause review remains outstanding.
 
 ## Suggested first tranche
@@ -26,3 +26,5 @@ Prioritise DLP and mobile data boundaries, endpoint and mobile malware, applicat
 `Invoke-Maester -Pack CHIKT, CHBUND, CHFINMA -OutputFolder ./full-assessment -PassThru`
 
 No requirement to connect additional services merely to make the run green. Inspect permissions and approval before connecting Teams, Purview, Fabric, or SharePoint; use Graph read-only alternatives where possible. Reports are internal; never commit a tenant report or raw findings to this repository. Only public check IDs and provisional mappings appear here.
+
+The B2B Direct Connect checks (CHBUND.1006/1007), device-code block (CHFINMA.1009), and trusted registration (CHFINMA.1010) extend the baseline beyond the original 27 candidate routes. No additional Graph scopes are required for the new FINMA or BUND checks. The Defender policy checks require both device inventory and configuration read scopes. Native Defender device-count helper can turn a collection problem into a skipped check; inspect the reason and validate connectivity.

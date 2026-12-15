@@ -142,7 +142,7 @@ manifest = {
     },
     "Uses": {
         "Services": services,
-        "GraphScopes": ["AuditLog.Read.All", "DeviceManagementApps.Read.All", "DeviceManagementConfiguration.Read.All", "Directory.Read.All", "Policy.Read.All", "RoleManagement.Read.Directory"],
+        "GraphScopes": ["AuditLog.Read.All", "DeviceManagementApps.Read.All", "DeviceManagementConfiguration.Read.All", "DeviceManagementManagedDevices.Read.All", "Directory.Read.All", "Policy.Read.All", "RoleManagement.Read.Directory"],
         "TenantWrites": [], "Network": [], "Modules": []
     },
     "Report": {"Navigation": [

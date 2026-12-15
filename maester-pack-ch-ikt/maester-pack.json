@@ -35,6 +35,7 @@
       "AuditLog.Read.All",
       "DeviceManagementApps.Read.All",
       "DeviceManagementConfiguration.Read.All",
+      "DeviceManagementManagedDevices.Read.All",
       "Directory.Read.All",
       "Policy.Read.All",
       "RoleManagement.Read.Directory"

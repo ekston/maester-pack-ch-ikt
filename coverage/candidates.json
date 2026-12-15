@@ -440,7 +440,11 @@
       "scope": "Consider limiting consent and requiring accountable approval workflow.",
       "review": "Corroborate independently (ASD system access guidance is a lead); assess delegated grants, permissions and existing consent.",
       "status": "candidate",
-      "countsAsCoverage": false
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHFINMA.1008"
+      ],
+      "implementationStatus": "Guarded default-user consent RC; separate workflow remains manual; independent review and runtime pending."
     },
     {
       "id": "CAND.device-trust",
@@ -482,7 +486,11 @@
       "scope": "Consider aligned SPF, DKIM, DMARC enforcement for applicable sending domains.",
       "review": "Independent corroboration; verify DNS, alignment, domain roles and phased enforcement; no blanket p=reject before validation.",
       "status": "candidate",
-      "countsAsCoverage": false
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHFINMA.1011"
+      ],
+      "implementationStatus": "DKIM configuration RC only; SPF, DMARC, DNS and actual signing remain manual; independent review and runtime pending."
     },
     {
       "id": "CAND.mail-link-protection",

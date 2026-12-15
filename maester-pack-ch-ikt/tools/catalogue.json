@@ -382,7 +382,8 @@
       "reading": "With native default EffectivePolicy and OnlyAssigned options, at least one evaluated policy enables real-time monitoring and none explicitly disables it.",
       "notshown": "Native settings can change the predicate. Does not prove effective coverage, exclusions or sensor state. Native check skips without applicable devices or policies.",
       "perm": [
-        "Graph:Scope:DeviceManagementConfiguration.Read.All"
+        "Graph:Scope:DeviceManagementConfiguration.Read.All",
+        "Graph:Scope:DeviceManagementManagedDevices.Read.All"
       ]
     },
     {
@@ -399,7 +400,8 @@
       "reading": "With native default EffectivePolicy and OnlyAssigned options, at least one evaluated policy enables script scanning and none explicitly disables it.",
       "notshown": "Native settings can change the predicate. Does not prove effective coverage, exclusions or detection outcomes. Native check skips without applicable devices or policies.",
       "perm": [
-        "Graph:Scope:DeviceManagementConfiguration.Read.All"
+        "Graph:Scope:DeviceManagementConfiguration.Read.All",
+        "Graph:Scope:DeviceManagementManagedDevices.Read.All"
       ]
     },
     {

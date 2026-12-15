@@ -20,7 +20,7 @@ function Test-MtChiktEndpointScriptScanning {
         Severity = 'High',
         Control = 'ch-ikt-2023:DE.CM-4',
         Service = 'Graph',
-        Permission = ('Graph:Scope:DeviceManagementConfiguration.Read.All'),
+        Permission = ('Graph:Scope:DeviceManagementConfiguration.Read.All', 'Graph:Scope:DeviceManagementManagedDevices.Read.All'),
         Tag = ('CHIKT', 'CHIKT-Partial'),
         Author = 'ekston'
     )]

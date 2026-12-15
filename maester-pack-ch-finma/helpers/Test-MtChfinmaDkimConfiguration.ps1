@@ -10,7 +10,8 @@ function Test-MtChfinmaDkimConfiguration {
     foreach ($domain in $domains) {
         $name = [string]$domain.DomainName
         if ([string]::IsNullOrWhiteSpace($name) -or -not $seen.Add($name)) { throw 'Missing or duplicate accepted domain.' }
-        if ($domain.InitialDomain -eq $true -or $domain.IsCoExistenceDomain -eq $true -or $domain.SendingFromDomainDisabled -eq $true) { continue }
+        # Only a typed true can justify excluding a domain; ambiguous flags require review.
+        if (($domain.InitialDomain -is [bool] -and $domain.InitialDomain) -or ($domain.IsCoExistenceDomain -is [bool] -and $domain.IsCoExistenceDomain) -or ($domain.SendingFromDomainDisabled -is [bool] -and $domain.SendingFromDomainDisabled)) { continue }
         if ($domain.InitialDomain -isnot [bool] -or $domain.IsCoExistenceDomain -isnot [bool] -or $domain.SendingFromDomainDisabled -isnot [bool]) { $unknown++; continue }
         $applicable.Add($name)
     }
