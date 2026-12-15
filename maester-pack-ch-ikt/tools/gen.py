@@ -52,6 +52,8 @@ for t in cat['tests']:
     a['License'] = merge(attrs[c]['License'] for c in t['checks'])
     lines = ["        Id = '%s'" % tid, "        Title = '%s (%s)'" % (ps(t['title']), t['m'])]
     for k in ('Product', 'Feature', 'Area', 'ResourceType', 'Severity', 'UserImpact', 'ImplementationCost', 'Mitre'):
+        if t['n'] >= 1018 and k in ('UserImpact', 'ImplementationCost', 'Mitre'):
+            continue
         if a[k]:
             lines.append('        %s = %s' % (k, a[k]))
     if t['s'] != 'indicator':
@@ -80,10 +82,11 @@ for t in cat['tests']:
         param = '    param()\n\n'
         call = "    Invoke-MtChiktBuiltInCheck -Id %s -Reading '%s'\n" % (checks, reading)
     fn = 'Test-MtChikt' + t['fn']
+    source = 'https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf' if t['n'] >= 1018 else PDF_EN
     ps1 = ("function %s {\n    <#\n    .SYNOPSIS\n    Runs %s as %s technical evidence for %s of the Swiss ICT minimum standard 2023.\n\n"
            "    .DESCRIPTION\n    %s\n    %s\n\n    .LINK\n    %s\n    #>\n    [MaesterTest(\n%s\n    )]\n"
            "    [CmdletBinding()]\n    [OutputType([bool])]\n%s%s}\n") % (
-        fn, ', '.join(t['checks']), t['s'], t['m'], t['reading'], t['notshown'], PDF_EN, ',\n'.join(lines), param, call)
+        fn, ', '.join(t['checks']), t['s'], t['m'], t['reading'], t['notshown'], source, ',\n'.join(lines), param, call)
     open(os.path.join(tdir, 'Test.%s.ps1' % tid), 'w', encoding='utf-8').write(ps1)
     links = ', '.join('[%s](https://maester.dev/docs/tests/%s)' % (c, c) for c in t['checks'])
     md = ("%s of the Swiss ICT minimum standard 2023 reads: \"%s\"\n\n"
@@ -95,6 +98,8 @@ for t in cat['tests']:
           "<!--- Results --->\n%%TestResult%%\n") % (
         t['m'], cat['measures'][t['m']], 'check' if len(t['checks']) == 1 else 'checks', links, t['m'], t['s'], t['scope'],
         t['reading'], t['notshown'], links, PDF_EN)
+    if t['n'] >= 1018:
+        md = md.replace('and reports the verdict', 'and reports its verdict').replace('At least one built-in check failed. Read its own result under **What Maester found**.', 'The native reference predicate was not met. This is not a finding against the whole Swiss measure. Review applicability, actual configuration and alternative controls with the owner.').replace('Follow the remediation of %s.' % links, "Review %s and the organisation's policy before changing settings." % links).replace(PDF_EN, source)
     open(os.path.join(tdir, 'Test.%s.md' % tid), 'w', encoding='utf-8').write(md)
     rows.append((t['m'], tid, t['title'], t['s'], t['scope'], ', '.join(t['checks'])))
 
@@ -121,14 +126,14 @@ manifest = {
     "Guid": guid,
     "Name": "Swiss ICT minimum standard 2023, technical evidence",
     "Description": "Maps Maester checks to the Swiss IKT-Minimalstandard 2023: %d of 108 measures have a direct or partial test, all on the Microsoft 365 side. A result is technical evidence for the clause its test names; it never says that an organisation meets the standard, and it gives no maturity score. Not made, reviewed or endorsed by BACS or BWL." % len(covered),
-    "Version": "0.1.1-rc.1",
+    "Version": "0.1.2-rc.1",
     "Publisher": "ekston",
     "License": "MIT",
     "Homepage": REPO,
     "Support": REPO + "/issues",
     "Guide": "maester-pack.guide.json",
     "Banner": "assets/banner.png",
-    "RequiresMaester": ">=3.0",
+    "RequiresMaester": "=3.0.0",
     "Code": "CHIKT",
     "Suites": ["tests"],
     "Helpers": ["helpers"],
@@ -137,7 +142,7 @@ manifest = {
     },
     "Uses": {
         "Services": services,
-        "GraphScopes": ["AuditLog.Read.All", "DeviceManagementConfiguration.Read.All", "Directory.Read.All", "Policy.Read.All", "RoleManagement.Read.Directory"],
+        "GraphScopes": ["AuditLog.Read.All", "DeviceManagementApps.Read.All", "DeviceManagementConfiguration.Read.All", "Directory.Read.All", "Policy.Read.All", "RoleManagement.Read.Directory"],
         "TenantWrites": [], "Network": [], "Modules": []
     },
     "Report": {"Navigation": [

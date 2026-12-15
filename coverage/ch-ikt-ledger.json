@@ -399,7 +399,9 @@
       "section": "Protect",
       "category": "PR.DS",
       "existingTests": [
-        "MP.CHIKT.1013"
+        "MP.CHIKT.1013",
+        "MP.CHIKT.1020",
+        "MP.CHIKT.1021"
       ],
       "indicators": [],
       "candidates": [
@@ -438,8 +440,14 @@
       "id": "PR.DS-5",
       "section": "Protect",
       "category": "PR.DS",
-      "existingTests": [],
-      "indicators": [],
+      "existingTests": [
+        "MP.CHIKT.1018",
+        "MP.CHIKT.1019"
+      ],
+      "indicators": [
+        "MP.CHIKT.1025",
+        "MP.CHIKT.1026"
+      ],
       "candidates": [
         "CAND.data-dlp",
         "CAND.mobile-data-boundary",
@@ -737,7 +745,10 @@
       "category": "DE.CM",
       "existingTests": [
         "MP.CHIKT.1014",
-        "MP.CHIKT.1015"
+        "MP.CHIKT.1015",
+        "MP.CHIKT.1022",
+        "MP.CHIKT.1023",
+        "MP.CHIKT.1024"
       ],
       "indicators": [],
       "candidates": [
@@ -770,10 +781,10 @@
       "id": "DE.CM-7",
       "section": "Detect",
       "category": "DE.CM",
-      "existingTests": [
+      "existingTests": [],
+      "indicators": [
         "MP.CHIKT.1016"
       ],
-      "indicators": [],
       "candidates": [],
       "assessment": "not-assessed"
     },

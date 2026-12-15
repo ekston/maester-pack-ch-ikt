@@ -4,7 +4,7 @@ A community project for Swiss Microsoft 365 architects and security teams. Indep
 
 | Pack | Code | Assessment mode | Current version | Tests |
 | --- | --- | --- | --- | ---: |
-| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.1-rc.1 (repository relocation only) | 17 |
+| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.1 | 26 |
 | [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.1-rc.1 | 5 |
 | [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.1-rc.2 | 7 |
 
@@ -27,8 +27,10 @@ Review each manifest and Maester approval prompt; verify the same authorised ten
 
 ## Follow up
 
-Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence, assign actions, and save a project file in an approved location. The Workbench has 59 starter prompts, including 26 CH-IKT prompts. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
+Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence, assign actions, and save a project file in an approved location. The Workbench still has 59 starter prompts, including 26 CH-IKT prompts; links to the new IDs are pending the companion update. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
 
 ## Development and review
 
-See [APPROACH.md](APPROACH.md) for assessment semantics, [validation/README.md](validation/README.md) for release gates, and the individual pack documentation for precise scope. The source-aligned and advisory modes deliberately differ. The existing CH-IKT test bodies and IDs were preserved; repository metadata is adjusted for the subfolder layout. No customer or development tenant raw reports should be committed.
+See [APPROACH.md](APPROACH.md) for assessment semantics, [validation/README.md](validation/README.md) for release gates, and the individual pack documentation for precise scope. The source-aligned and advisory modes deliberately differ. CH-IKT retains all original IDs; 1016 is now an indicator, and nine new wrappers expand technical evidence. No customer or development tenant raw reports should be committed.
+
+Expansion RC: 38 Swiss test rows (26 CH-IKT, 5 CH-BUND, 7 CH-FINMA). The two new DLP indicators may skip without the optional SecurityCompliance connection. See [coverage](coverage/) and the CH-IKT expansion review for source and predicate limits.

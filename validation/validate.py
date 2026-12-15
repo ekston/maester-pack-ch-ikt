@@ -26,9 +26,9 @@ for pack in sorted(root.glob('maester-pack-*')):
         assert '%TestResult%' in f.with_suffix('.md').read_text()
         assert not re.search(r'\b(?:Set|New|Remove|Update|Add)-Mg\w+|Invoke-MgGraphRequest\s+-Method\s+(?:POST|PATCH|DELETE|PUT)',body,re.I)
     if m['Code']=='CHIKT':
-        assert len(tests)==17 and len(controls)==108
-        assert {i for i in ids if i.startswith('MP.CHIKT.')}=={f'MP.CHIKT.{n}' for n in range(1001,1018)}
-        print('PASS CHIKT: schema, 17 paired tests, indicator boundaries and 108 measure IDs; original source retained, not regenerated.')
+        assert len(tests)==26 and len(controls)==108
+        assert {i for i in ids if i.startswith('MP.CHIKT.')}=={f'MP.CHIKT.{n}' for n in range(1001,1027)}
+        print('PASS CHIKT: schema, 26 paired tests, indicator boundaries and 108 measure IDs; generator not rerun.')
         continue
     with tempfile.TemporaryDirectory() as tmp:
         copy=Path(tmp)/pack.name;shutil.copytree(pack,copy);subprocess.run([sys.executable,str(copy/'tools/generate.py')],check=True,capture_output=True)

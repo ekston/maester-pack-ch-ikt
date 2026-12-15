@@ -6,7 +6,7 @@ Maps Maester checks to the Swiss [IKT-Minimalstandard 2023](https://www.bacs.adm
 
 ## What it covers
 
-9 of the standard's 108 measures have at least one direct or partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.PT-1, DE.CM-4 and DE.CM-7. Two more tests are indicators and count as no coverage. See [docs/coverage.md](docs/coverage.md) for every test, the clause it answers, its strength and its scope.
+9 of the standard's 108 measures have at least one direct or partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.DS-5, PR.PT-1, DE.CM-4. Five tests are indicators and count as no coverage. See [docs/coverage.md](docs/coverage.md) for every test, the clause it answers, its strength and its scope.
 
 **A measure with a test is not a measure that is covered.** Most measures are processes: a tenant setting shows that a control exists, not that the process behind it works.
 
@@ -30,7 +30,7 @@ Related packs that go deeper on single measures: [EntraOps](https://packs.maeste
 
 ## Permissions
 
-Read-only. The pack writes nothing to the tenant and calls no host outside Microsoft Graph and Exchange Online.
+Read-only. The pack writes nothing to the tenant. Graph and Exchange Online are the primary connections; the two DLP indicators additionally use optional Security & Compliance PowerShell.
 
 - Microsoft Graph: the scopes in `maester-pack.json` under `Uses.GraphScopes`. Maester's default `Connect-Maester` scopes cover them; confirmed in a run against a development tenant on Maester 3.0.0 (15 Dec 2026). Do not run with `-IncludePreview` unless you connected with `Connect-Maester -IncludePreview`: Maester then demands its preview scopes.
 - Exchange Online: MP.CHIKT.1012 runs `Get-AdminAuditLogConfig` and `Get-OrganizationConfig`. Microsoft documents the Audit Logs or View-Only Audit Logs role for audit cmdlets. Ran without error in the same development-tenant run.
@@ -52,3 +52,7 @@ The IKT-Minimalstandard 2023 (version May 2023) was published by the Federal Off
 The German PDF counts 108 measures; the English PDF says 106 but lists 108. This pack uses 108.
 
 Pack code: MIT. `helpers/Invoke-MtChiktBuiltInCheck.ps1` is adapted from the [NIS2 pack](https://github.com/julien-ly/maester-pack-nis2) by Julien Ly, MIT (see `NOTICE-nis2-helper.txt`).
+
+## Expansion RC 0.1.2-rc.1
+
+Nine additional wrappers cover mobile data transfer, app encryption, collaboration malware, Windows antivirus and optional Purview DLP indicators. MP.CHIKT.1016 now indicates prevention rather than providing mapped detection evidence. All prior IDs are retained. Seven new checks are partial evidence; two are indicators. See [expansion review](docs/expansion-review.md) for the precise predicates and limitations. The Workbench catalogue is frozen until the pack baseline is reviewed. Live validation and independent review are outstanding.

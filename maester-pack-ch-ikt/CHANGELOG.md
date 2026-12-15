@@ -1,3 +1,10 @@
+## 0.1.2-rc.1 (2026-12-15)
+
+- Add 1018–1026 (seven partial evidence checks and two indicators), preserve earlier IDs.
+- Reclassify 1016 as indicator: prevention does not establish detection.
+- Pin Maester 3.0.0 and declare app policy read scope and optional SecurityCompliance.
+- Runtime validation and independent review pending.
+
 # Changelog
 
 ## 0.1.0 (unreleased)
