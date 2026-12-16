@@ -19,8 +19,8 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Original combined 44-ID installed run (15 Dec): zero execution errors; six skipped; not all predicates exercised.
 - [x] Consent correction passed structure, generation and offline mocks (run 5); documentation checkpoint passed run 7.
 - [x] Native `Test-MtPack` scan at code checkpoint 321e3ee: all three packs valid, Low risk, zero errors, warnings and findings; all four CI jobs passed ([run 11](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49803867771)). Re-run on final publication commit.
-- [ ] Targeted installed-pack retest of CH-IKT 1016 and CH-BUND 1006/1007 after corrections. Compare with CH-FINMA 1008, not a forced green verdict.
-- [ ] Document six unexercised predicates with reason, synthetic/native or suitable lab exercise, or explicitly retain the limitation for preview; no tenant changes solely for validation.
+- [x] Combined installed-pack retest of corrected CH-IKT 1016 and CH-BUND 1006/1007: 44 unique IDs, all three expected versions and digests, no execution errors. See [runtime acceptance](validation/runtime-acceptance-2026-12-16.md).
+- [x] Six unexercised predicates documented and explicitly retained as preview limitations; no tenant changes solely for validation. Full predicate coverage remains a separate gate.
 - [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record.
 - [ ] Check the authoritative German federal source clauses, applicability and version. No implied general Swiss obligation.
 - [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.

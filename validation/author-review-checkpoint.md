@@ -22,3 +22,5 @@ Maester 3.0.0 resolves the repository release before reading the selected subfol
 Sources: [source syntax](https://github.com/maester365/maester/blob/3.0.0/powershell/internal/packs/ConvertFrom-MtPackSource.ps1), [release resolver](https://github.com/maester365/maester/blob/3.0.0/powershell/internal/packs/Resolve-MtPackGitHubSource.ps1).
 
 The [44-row review register](review-register.json) is prepopulated from the exact source catalogues. Every reviewer decision is pending; the author review does not substitute for independent acceptance. No tenant report is included.
+
+The corrected baseline subsequently passed combined installed-pack execution; see [runtime acceptance](runtime-acceptance-2026-12-16.md).

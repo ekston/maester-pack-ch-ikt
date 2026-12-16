@@ -55,3 +55,7 @@ Consent RC2 passed all three offline acceptance jobs ([run 5](https://github.com
 Run 9 validated all three manifests and 44 IDs with no errors or warnings. CH-IKT and CH-FINMA were Low risk, no findings. CH-BUND was Medium due to two DynamicCode findings (invoking a locally defined script block). RC2 replaces those calls with a named function without changing the predicate. Native scan, offline tests and targeted installed-pack B2B checks remain required for RC2. No tenant writes or new permissions.
 
 16 December follow-up: code checkpoint 321e3ee passed all four jobs, including native scan Low risk and no findings for all packs. See [author review checkpoint](author-review-checkpoint.md) and [44-row register](review-register.json). Targeted installed-pack retests of CHIKT.1016 and CHBUND.1006/1007, independent review and release selection remain open.
+
+## Final combined runtime checkpoint — 16 December
+
+The corrected 44-ID baseline at 04190ed completed without execution errors; the three installed content digests match the native scan. See [runtime acceptance](runtime-acceptance-2026-12-16.md). This supersedes earlier runtime instructions and closes the targeted retest gate; six unexercised predicates are explicit preview limitations. Independent source review, companion and publication remain outstanding.
