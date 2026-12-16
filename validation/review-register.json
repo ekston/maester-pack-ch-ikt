@@ -1,0 +1,1483 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "321e3eed87a1c05ed8118330d33840905282d5dd",
+  "date": "2026-12-16",
+  "status": "prepared by author; no independent approval",
+  "instructions": "Review against the commit-pinned tests and original sources. Record a reasoned decision for every ID. Null means unreviewed. Do not infer regulatory compliance from a pass.",
+  "rows": [
+    {
+      "id": "MP.CHIKT.1001",
+      "title": "Conditional Access requires MFA for all users",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-7",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.2.2.2"
+      ],
+      "passMeaning": "A pass supports the multi-factor part of PR.AC-7 for sign-ins to cloud apps through Microsoft Entra ID: an enabled Conditional Access policy requires MFA for all users.",
+      "limitations": "It does not show that the strength of authentication was set against a risk assessment, which is what PR.AC-7 asks for, nor anything outside Entra ID.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1002",
+      "title": "Highly privileged roles must use phishing-resistant MFA",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-7",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID highly privileged roles",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CISA.MS.AAD.3.6"
+      ],
+      "passMeaning": "A pass supports PR.AC-7 for the accounts with the highest risk in Microsoft Entra ID: Conditional Access requires a phishing-resistant authentication strength for highly privileged roles.",
+      "limitations": "It does not show that the organisation classified these roles as high risk, and it covers only directory roles in Entra ID.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1003",
+      "title": "Legacy authentication is blocked",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-7",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CISA.MS.AAD.1.1"
+      ],
+      "passMeaning": "A pass supports PR.AC-7 in that sign-ins cannot fall back to legacy protocols that skip multi-factor authentication: a Conditional Access policy blocks legacy authentication.",
+      "limitations": "It does not show the risk assessment behind the authentication requirements.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1004",
+      "title": "Sign-in risk and user risk policies are enabled",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-7",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID accounts with Identity Protection",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.2.2.6",
+        "CIS.M365.5.2.2.7"
+      ],
+      "passMeaning": "A pass supports the risk-based part of PR.AC-7 for Microsoft Entra ID: Conditional Access acts on user risk and sign-in risk from Identity Protection.",
+      "limitations": "It does not show that the risk levels chosen match the organisation's own risk assessment. Needs Entra ID P2; skipped without it.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1005",
+      "title": "Privileged directory roles are activated when needed, not assigned permanently",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-4",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID privileged directory roles",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.3.1"
+      ],
+      "passMeaning": "A pass supports the least-privilege part of PR.AC-4 for Microsoft Entra directory roles: privileged roles are held through Privileged Identity Management activation, apart from up to two emergency access accounts listed in EmergencyAccessAccounts.",
+      "limitations": "It does not show separation of functions, that permission levels were defined, or anything about application or Azure resource roles. Needs Entra ID P2 or ID Governance; skipped without it.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1006",
+      "title": "Privileged users hold finer-grained roles instead of Global Administrator",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-4",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID directory roles",
+      "evidence": "indicator",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CISA.MS.AAD.7.2"
+      ],
+      "passMeaning": "A pass indicates that administrators mostly hold roles narrower than Global Administrator in Microsoft Entra ID.",
+      "limitations": "Indicator only, not counted as coverage. The CISA check passes when Global Administrators are no more numerous than holders of other highly privileged roles; that ratio is CISA's, and the Swiss standard sets none. It does not show separation of functions.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1007",
+      "title": "Conditional Access requires a managed device for access",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-3",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps from outside the network",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.2.2.9"
+      ],
+      "passMeaning": "A pass supports PR.AC-3 for access to cloud apps: Conditional Access requires a compliant or Entra hybrid joined device, which limits remote access to managed devices.",
+      "limitations": "It does not show the procedures PR.AC-3 asks for, and it does not cover VPN, remote desktop or on-premises remote access.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1008",
+      "title": "The device code sign-in flow is blocked",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-3",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.2.2.12"
+      ],
+      "passMeaning": "A pass supports PR.AC-3 in that a remote party cannot get a user's session through the device code flow: Conditional Access blocks it.",
+      "limitations": "It does not show the procedures PR.AC-3 asks for.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1009",
+      "title": "Weak authentication methods are disabled",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-1",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID authentication methods policy",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.2.3.5"
+      ],
+      "passMeaning": "A pass supports the access-data part of PR.AC-1 for Microsoft Entra ID: SMS, voice call and email one-time passcode are disabled in the authentication methods policy.",
+      "limitations": "It does not show the procedure for granting and managing permissions that PR.AC-1 asks for.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1010",
+      "title": "No enabled account has gone longer without sign-in than the organisation allows",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-1",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID user accounts, members and guests",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "DISA.V-270204"
+      ],
+      "passMeaning": "A pass supports the lifecycle part of PR.AC-1 for Microsoft Entra ID user accounts: no enabled account has gone longer than the organisation's own period without an interactive sign-in.",
+      "limitations": "It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1011",
+      "title": "Sign-in to shared mailboxes is blocked",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.AC-6",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Exchange Online shared mailboxes and their Entra ID accounts",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.1.2.2"
+      ],
+      "passMeaning": "A pass supports PR.AC-6 for Exchange Online: the accounts behind shared mailboxes cannot sign in, so they cannot become identities shared by several people.",
+      "limitations": "It does not show that every other identity belongs to one authenticated individual or process.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1012",
+      "title": "Unified audit logging and mailbox auditing are on",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.PT-1",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft 365 unified audit log and Exchange Online mailboxes",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.3.1.1",
+        "CISA.MS.EXO.13.1"
+      ],
+      "passMeaning": "A pass supports the producing-logs part of PR.PT-1 for Microsoft 365: the unified audit log records activity and mailbox auditing is enabled.",
+      "limitations": "It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1013",
+      "title": "BitLocker full disk encryption is configured in Intune",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.DS-1",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Windows devices managed by Intune",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1123"
+      ],
+      "passMeaning": "A pass supports the confidentiality part of PR.DS-1 for Windows devices managed by Intune: a policy configures BitLocker full disk encryption.",
+      "limitations": "A policy is not the outcome: it does not show that each device is encrypted. It covers neither integrity nor availability of stored data, nor servers or cloud storage.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1014",
+      "title": "Mail is scanned for malware and malware is quarantined",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "DE.CM-4",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Exchange Online mail flow",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CISA.MS.EXO.10.1",
+        "CISA.MS.EXO.10.2"
+      ],
+      "passMeaning": "A pass supports DE.CM-4 for Exchange Online mail: messages are scanned for malware and those that contain it are quarantined or dropped.",
+      "limitations": "It covers mail only, not endpoints, file storage or other channels.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1015",
+      "title": "The highest-priority Safe Attachments policy is enabled",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "DE.CM-4",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Exchange Online mail with Defender for Office 365",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.2.1.4"
+      ],
+      "passMeaning": "A pass supports DE.CM-4 for Exchange Online mail: attachments are detonated in Safe Attachments, which detects malware that signatures miss.",
+      "limitations": "It covers mail only. Needs Defender for Office 365 Plan 1 or higher; skipped without it.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1016",
+      "title": "Default-user app consent restriction (indicator)",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "DE.CM-7",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Entra ID applications",
+      "evidence": "indicator",
+      "implementation": "guarded-app-consent",
+      "comparisonChecks": [
+        "CIS.M365.5.1.5.1"
+      ],
+      "passMeaning": "The explicit default-user permission-grant policy collection is empty or contains only the documented owned-resource DeveloperConsent policy.",
+      "limitations": "This does not inspect existing grants, other role assignments or effective exceptions. Prevention is not continuous monitoring; indicator only, with no Control mapping or measure coverage.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1017",
+      "title": "Windows feature update policies do not target end-of-support builds",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.IP-12",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Windows devices managed by Intune feature update policies",
+      "evidence": "indicator",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1102"
+      ],
+      "passMeaning": "A pass indicates that Windows devices under Intune feature update policies are kept on builds that still receive security updates.",
+      "limitations": "Indicator only, not counted as coverage: PR.IP-12 asks for a vulnerability handling procedure, which no tenant setting shows.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1018",
+      "title": "iOS managed app data transfer is restricted",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.DS-5",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Intune iOS app protection policies",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1239"
+      ],
+      "passMeaning": "At least one assigned iOS policy restricts outbound transfer and clipboard sharing, blocks Save As and app backup.",
+      "limitations": "Does not establish all users, apps, exclusions, assignments or effective protection. Validate approved transfers and alternative controls.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1019",
+      "title": "Android managed app data transfer is restricted",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.DS-5",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Intune Android app protection policies",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1245"
+      ],
+      "passMeaning": "At least one assigned Android policy restricts outbound transfer and clipboard sharing, blocks Save As and app backup.",
+      "limitations": "Does not establish all users, apps, exclusions, assignments or effective protection. Validate approved transfers and alternative controls.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1020",
+      "title": "iOS managed app data encryption is configured",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.DS-1",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Intune iOS app protection policies",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1240"
+      ],
+      "passMeaning": "At least one assigned iOS policy configures an accepted app-data encryption mode.",
+      "limitations": "Does not prove effective encryption on all devices or protection while unlocked; accepted modes differ and require risk review.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1021",
+      "title": "Android managed app data encryption is configured",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.DS-1",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Intune Android app protection policies",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1246"
+      ],
+      "passMeaning": "At least one assigned Android policy requires app-data encryption without waiving it when the device reports encryption.",
+      "limitations": "Does not prove encryption on all devices or effective app coverage; device encryption or other architecture may be an accepted alternative.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1022",
+      "title": "Safe Attachments and Safe Documents configuration matches reference",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "DE.CM-4",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft 365 ATP policy for SharePoint, OneDrive and Teams",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.2.1.5"
+      ],
+      "passMeaning": "The single returned ATP policy matches collaboration Safe Attachments and two additional Safe Documents settings.",
+      "limitations": "Failure may be due only to Safe Documents. Inspect individual fields. Does not prove actual scanning, coverage or detection effectiveness.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1023",
+      "title": "Defender Antivirus real-time monitoring policy is configured",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "DE.CM-4",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Intune-managed Defender Antivirus policies for MDE-managed Windows devices",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1153"
+      ],
+      "passMeaning": "With native default EffectivePolicy and OnlyAssigned options, at least one evaluated policy enables real-time monitoring and none explicitly disables it.",
+      "limitations": "Native settings can change the predicate. Does not prove effective coverage, exclusions or sensor state. Native check skips without applicable devices or policies.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1024",
+      "title": "Defender Antivirus script scanning policy is configured",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "DE.CM-4",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Intune-managed Defender Antivirus policies for MDE-managed Windows devices",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "MT.1152"
+      ],
+      "passMeaning": "With native default EffectivePolicy and OnlyAssigned options, at least one evaluated policy enables script scanning and none explicitly disables it.",
+      "limitations": "Native settings can change the predicate. Does not prove effective coverage, exclusions or detection outcomes. Native check skips without applicable devices or policies.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1025",
+      "title": "Enabled non-Copilot Purview DLP policy exists",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.DS-5",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Purview DLP policy metadata",
+      "evidence": "indicator",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.3.2.1"
+      ],
+      "passMeaning": "At least one non-Copilot DLP policy has Mode Enable.",
+      "limitations": "Policy presence does not demonstrate blocking rules, data coverage or effective enforcement. Indicator only; other DLP tools may be appropriate.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHIKT.1026",
+      "title": "Enabled Teams DLP policy covers all accounts in policy metadata",
+      "source": {
+        "name": "ICT minimum standard 2023",
+        "clause": "PR.DS-5",
+        "edition": "May 2023"
+      },
+      "normativeForce": "general recommended standard; confirm institutional applicability",
+      "scope": "Microsoft Purview DLP policy metadata for Teams",
+      "evidence": "indicator",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.3.2.2"
+      ],
+      "passMeaning": "At least one enabled non-Copilot policy includes Teams, specifies All accounts without Teams location exceptions and is not administrative-unit scoped.",
+      "limitations": "Does not prove restrictive rule actions or enforcement. Indicator only. Scoped policies or other controls may be appropriate.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHBUND.1001",
+      "title": "Customer Lockbox is enabled",
+      "source": {
+        "name": "AR009",
+        "clause": "2.11.1",
+        "page": 11,
+        "version": "1.1",
+        "effective": "2026-03-01",
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/rPZgMlJ8QDdE/ar009-microsoft365-1-1.pdf"
+      },
+      "normativeForce": "binding within federal SD/BA scope, subject to documented exceptions",
+      "scope": "M365 organisation configuration exposed through Exchange Online",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.1.3.6"
+      ],
+      "passMeaning": "Customer Lockbox is enabled in the organisation configuration.",
+      "limitations": "Does not establish that approvals are appropriately authorised, that all applicable requests are logged, or that quarterly reporting occurs. Microsoft access outside Lockbox scope is not assessed.",
+      "authorSourceReview": "German official extracted text corroborates selected source clause; page-image retrieval failed. Independent review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHBUND.1002",
+      "title": "Default guest directory access is restricted to own objects",
+      "source": {
+        "name": "AR009-A1",
+        "clause": "1.5.1.3.e",
+        "page": 18,
+        "version": "2025-05-07",
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/EAY6h53l1OGJ/ar009-microsoft365-beilage1.pdf"
+      },
+      "normativeForce": "binding within federal SD/BA scope, subject to documented exceptions",
+      "scope": "Entra ID default guest role; type-1/type-4 B2B collaboration",
+      "evidence": "partial",
+      "implementation": "local Graph read",
+      "comparisonChecks": [],
+      "passMeaning": "The default guest role is Restricted Guest User.",
+      "limitations": "Does not inspect guest-specific directory role assignments, application permissions, resource sharing, or whether an external tenant is type 4. A different default requires review of the actual in-scope guests.",
+      "authorSourceReview": "German official extracted text corroborates selected source clause; page-image retrieval failed. Independent review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHBUND.1003",
+      "title": "SMS is disabled in the tenant authentication methods policy",
+      "source": {
+        "name": "AR009-A1",
+        "clause": "1.4.3.3",
+        "page": 11,
+        "version": "2025-05-07",
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/EAY6h53l1OGJ/ar009-microsoft365-beilage1.pdf"
+      },
+      "normativeForce": "binding within federal SD/BA scope, subject to documented exceptions",
+      "scope": "Tenant authentication methods policy; federal employee population is a subset",
+      "evidence": "partial",
+      "implementation": "local Graph read",
+      "comparisonChecks": [],
+      "passMeaning": "SMS is disabled in the tenant authentication methods policy.",
+      "limitations": "Does not establish actual authentication events, legacy or federated authentication, or policy applicability to individual employees. If enabled, it may be limited to out-of-scope identities: investigate rather than fail the federal clause.",
+      "authorSourceReview": "German official extracted text corroborates selected source clause; page-image retrieval failed. Independent review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHBUND.1004",
+      "title": "Voice call is disabled in the tenant authentication methods policy",
+      "source": {
+        "name": "AR009-A1",
+        "clause": "1.4.3.3",
+        "page": 11,
+        "version": "2025-05-07",
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/EAY6h53l1OGJ/ar009-microsoft365-beilage1.pdf"
+      },
+      "normativeForce": "binding within federal SD/BA scope, subject to documented exceptions",
+      "scope": "Tenant authentication methods policy; federal employee population is a subset",
+      "evidence": "partial",
+      "implementation": "local Graph read",
+      "comparisonChecks": [],
+      "passMeaning": "Voice call is disabled in the tenant authentication methods policy.",
+      "limitations": "Does not establish actual authentication events, legacy or federated authentication, or policy applicability to individual employees. If enabled, it may be limited to out-of-scope identities: investigate rather than fail the federal clause.",
+      "authorSourceReview": "German official extracted text corroborates selected source clause; page-image retrieval failed. Independent review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHBUND.1005",
+      "title": "Software OATH is disabled in the tenant authentication methods policy",
+      "source": {
+        "name": "AR009-A1",
+        "clause": "1.4.3.3",
+        "page": 11,
+        "version": "2025-05-07",
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/EAY6h53l1OGJ/ar009-microsoft365-beilage1.pdf"
+      },
+      "normativeForce": "binding within federal SD/BA scope, subject to documented exceptions",
+      "scope": "Tenant authentication methods policy; federal employee population is a subset",
+      "evidence": "partial",
+      "implementation": "local Graph read",
+      "comparisonChecks": [],
+      "passMeaning": "Software OATH is disabled in the tenant authentication methods policy.",
+      "limitations": "Does not establish actual authentication events, legacy or federated authentication, or policy applicability to individual employees. If enabled, it may be limited to out-of-scope identities: investigate rather than fail the federal clause.",
+      "authorSourceReview": "German official extracted text corroborates selected source clause; page-image retrieval failed. Independent review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHBUND.1006",
+      "title": "B2B Direct Connect inbound is blocked by default and for every configured partner",
+      "source": {
+        "name": "AR009-A1",
+        "clause": "1.5",
+        "page": 16,
+        "version": "2025-05-07",
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/EAY6h53l1OGJ/ar009-microsoft365-beilage1.pdf"
+      },
+      "normativeForce": "binding within federal SD/BA scope, subject to documented exceptions",
+      "scope": "Entra ID cross-tenant access policy, inbound B2B Direct Connect only",
+      "evidence": "partial",
+      "implementation": "local Graph read",
+      "comparisonChecks": [],
+      "passMeaning": "The inbound default and each enumerated partner effective setting explicitly block AllUsers and AllApplications (a conservative sufficient condition).",
+      "limitations": "Does not establish actual traffic, reciprocal tenant configuration, or the complete collaboration architecture. A narrower block, approved exception, incomplete data or different policy requires review; B2B collaboration, cross-tenant sync and anonymous meetings are distinct.",
+      "authorSourceReview": "German official extracted text corroborates selected source clause; page-image retrieval failed. Independent review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHBUND.1007",
+      "title": "B2B Direct Connect outbound is blocked by default and for every configured partner",
+      "source": {
+        "name": "AR009-A1",
+        "clause": "1.5",
+        "page": 16,
+        "version": "2025-05-07",
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/EAY6h53l1OGJ/ar009-microsoft365-beilage1.pdf"
+      },
+      "normativeForce": "binding within federal SD/BA scope, subject to documented exceptions",
+      "scope": "Entra ID cross-tenant access policy, outbound B2B Direct Connect only",
+      "evidence": "partial",
+      "implementation": "local Graph read",
+      "comparisonChecks": [],
+      "passMeaning": "The outbound default and each enumerated partner effective setting explicitly block AllUsers and AllApplications (a conservative sufficient condition).",
+      "limitations": "Does not establish actual traffic, reciprocal tenant configuration, or the complete collaboration architecture. A narrower block, approved exception, incomplete data or different policy requires review; B2B collaboration, cross-tenant sync and anonymous meetings are distinct.",
+      "authorSourceReview": "German official extracted text corroborates selected source clause; page-image retrieval failed. Independent review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1001",
+      "title": "Require phishing-resistant MFA for highly privileged roles",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64,
+          78,
+          80
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Entra ID highly privileged roles and Conditional Access policy as evaluated by the underlying CISA check.",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CISA.MS.AAD.3.6"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.3.6v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "support": "Requires phishing-resistant MFA for its defined highly privileged role population."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1872 rev. 2 and ISM-1682 rev. 4 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Requires phishing-resistant MFA for human users of online services and systems; the administrator subset is within that objective."
+        }
+      ],
+      "passMeaning": "Entra ID highly privileged roles and Conditional Access policy as evaluated by the underlying CISA check.",
+      "limitations": "Does not establish complete effective policy coverage, actual authentication events, workload identity protection, the complete privileged population, or protection of critical data outside the tenant.",
+      "alternative": "Evaluate equivalent phishing-resistant controls, emergency-access arrangements and federated authentication assurance; verify sign-in outcomes and exclusions.",
+      "authorSourceReview": "Independent recommendation-level review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1002",
+      "title": "Block legacy authentication that cannot enforce MFA",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Entra ID user sign-ins to cloud resources, within the legacy-client policy predicate of the built-in check.",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CISA.MS.AAD.1.1"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.1.1v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "support": "Calls for blocking legacy authentication protocols that lack MFA support."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1919 rev. 1 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services."
+        }
+      ],
+      "passMeaning": "Entra ID user sign-ins to cloud resources, within the legacy-client policy predicate of the built-in check.",
+      "limitations": "Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions.",
+      "alternative": "Review protocol-specific blocks, federation controls and approved temporary migration exceptions; validate effective protection with sign-in logs.",
+      "authorSourceReview": "Independent recommendation-level review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1003",
+      "title": "Prefer just-in-time privileged directory access over standing assignments",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64,
+          78,
+          80
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Entra directory role assignments read by the CIS Maester check; native PIM reference implementation, not a test of all PAM approaches.",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.3.1"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.7.4v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "support": "Discourages permanent active assignments for highly privileged roles, with stated emergency, service account and group-PIM exceptions."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1649 rev. 1 (June 2025)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Calls for just-in-time administration of systems and resources."
+        }
+      ],
+      "passMeaning": "Entra directory role assignments read by the CIS Maester check; native PIM reference implementation, not a test of all PAM approaches.",
+      "limitations": "The CIS predicate may be more restrictive than CISA exceptions. It does not verify approval quality, activation duration, application or Azure resource roles, group-PIM paths or external PAM effectiveness. Native 3.0.0 iterates returned assignments and can match an empty evaluated set; confirm collection completeness and actual privileged role population manually before relying on a pass.",
+      "alternative": "Review third-party PAM, group-based just-in-time activation and documented emergency/service access. Verify time-bound access and compensating controls outside this test.",
+      "authorSourceReview": "Independent recommendation-level review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1004",
+      "title": "Enable Microsoft 365 unified audit ingestion",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          65
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Tenant-level unified audit ingestion flag via Exchange Online.",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.3.1.1"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.SECURITYSUITE.5.1v1 (March 2026)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/securitysuite.html#mssecuritysuite51v1",
+          "support": "Specifically recommends enabling unified audit logging (supersedes MS.EXO.17.1)."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §3.1.1",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Requires the Microsoft 365 audit log search to be enabled; the associated native check reads unified audit ingestion."
+        }
+      ],
+      "passMeaning": "Tenant-level unified audit ingestion flag via Exchange Online.",
+      "limitations": "Does not prove event completeness, actual event arrival, SIEM forwarding, retention, monitoring, or timely detection. See manual logging worksheet.",
+      "alternative": "Where an external SIEM is used, verify equivalent activity sources and end-to-end collection; do not assume it replaces all native audit events.",
+      "authorSourceReview": "Licensed CIS edition and recommendation-level lineage unresolved; withhold stable admission until resolved.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1005",
+      "title": "Disable automatic forwarding at the remote-domain boundary",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64,
+          76
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Exchange Online remote-domain settings. The reference ambition is all domains disabled; any enabled domain prompts review, including an approved exception.",
+      "evidence": "partial",
+      "implementation": "guarded-remote-domain",
+      "comparisonChecks": [
+        "CISA.MS.EXO.1.1"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.EXO.1.1v2 (March 2025)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo11v2",
+          "support": "Disables automatic external forwarding, with specifically approved domains permitted."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §6.2.1",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Recommends blocking external forwarding mechanisms; broader than the selected remote-domain predicate."
+        }
+      ],
+      "passMeaning": "Exchange Online remote-domain settings. The reference ambition is all domains disabled; any enabled domain prompts review, including an approved exception.",
+      "limitations": "Does not inspect mailbox forwarding, inbox rules, transport rules, outbound spam policies, connectors or other systems. A documented approved domain may be appropriate. No data is returned as a pass without a usable default remote domain.",
+      "alternative": "Allow documented operational exceptions only after validating domain ownership, business need and equivalent monitoring; examine other forwarding mechanisms separately.",
+      "authorSourceReview": "Licensed CIS edition and recommendation-level lineage unresolved; withhold stable admission until resolved.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1006",
+      "title": "Disable anonymous SharePoint sharing at tenant level",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64,
+          76,
+          78
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "SharePoint tenant sharing ceiling, read directly via Microsoft Graph v1.0 /admin/sharepoint/settings. Allows authenticated new guests under the common minimum.",
+      "evidence": "partial",
+      "implementation": "graph-sharing-ceiling",
+      "comparisonChecks": [
+        "CIS.M365.7.2.3"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.SHAREPOINT.1.1v1 (June 2023)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint11v1",
+          "support": "Recommends existing guests or internal only; both exclude anonymous Anyone links."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §7.2.3",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Allows new and existing guests, existing guests, or internal only; all exclude Anyone links."
+        }
+      ],
+      "passMeaning": "SharePoint tenant sharing ceiling, read directly via Microsoft Graph v1.0 /admin/sharepoint/settings. Allows authenticated new guests under the common minimum.",
+      "limitations": "Does not inspect individual sites, existing links, recipient authorisation, guest lifecycle, Teams shared channels, or sensitive-data protection. CISA is stricter than this common minimum. Missing or unrecognised values are skipped, not a pass.",
+      "alternative": "For sensitive sites consider existing-guests-only or internal-only, with controlled provisioning and explicit exception paths. Review business need for anonymous publishing outside sensitive collaboration.",
+      "authorSourceReview": "Licensed CIS edition and recommendation-level lineage unresolved; withhold stable admission until resolved.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1007",
+      "title": "Restrict OneDrive sharing to existing guests or internal users",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64,
+          76,
+          78
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Upper bound on OneDrive tenant sharing, inferred from the SharePoint ceiling read through Microsoft Graph. Microsoft documents that OneDrive cannot be more permissive than SharePoint.",
+      "evidence": "partial",
+      "implementation": "graph-onedrive-bound",
+      "comparisonChecks": [
+        "CISA.MS.SHAREPOINT.1.2"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.SHAREPOINT.1.2v1 (June 2023)",
+          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint12v1",
+          "support": "Recommends existing guests or internal only."
+        },
+        {
+          "issuer": "CIS",
+          "id": "M365 Foundations v7.0.0 §7.2.4 (L2)",
+          "url": "https://www.cisecurity.org/benchmark/microsoft_365",
+          "support": "Recommends internal-only OneDrive sharing; that stronger setting also satisfies the chosen ceiling."
+        }
+      ],
+      "passMeaning": "Upper bound on OneDrive tenant sharing, inferred from the SharePoint ceiling read through Microsoft Graph. Microsoft documents that OneDrive cannot be more permissive than SharePoint.",
+      "limitations": "The separate OneDrive configuration is not read. If SharePoint is limited to existing guests or internal users, OneDrive must be at least as restrictive under documented service semantics. If SharePoint is more permissive, the OneDrive setting remains unknown; investigate it manually, do not infer a deviation. No assertion about actual file access, existing links, guest authorisation or CIS L2 internal-only configuration. Missing or unrecognised Graph values are skipped.",
+      "alternative": "Consider internal-only OneDrive and approved SharePoint sites for external collaboration; assess exceptions for valid use cases and equivalent data controls.",
+      "authorSourceReview": "Licensed CIS edition and recommendation-level lineage unresolved; withhold stable admission until resolved.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1008",
+      "title": "Require authorised approval for ordinary user consent to third-party applications",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Graph authorizationPolicy.defaultUserRolePermissions.permissionGrantPoliciesAssigned. A conservative match is an explicit empty collection or only the documented owned-resource DeveloperConsent policy; no other default-user grant policy is accepted.",
+      "evidence": "partial",
+      "implementation": "guarded-app-consent",
+      "comparisonChecks": [
+        "CIS.M365.5.1.5.1"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.5.2v1, restrictive option",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad52v1-instructions",
+          "support": "Explicitly offers administrator-only user consent as the most restrictive option; permits an alternative restricted low-risk consent model."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-2137 rev. 0 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Recommends that human users cannot consent to third-party OAuth apps; an authorised administrator grants consent."
+        }
+      ],
+      "passMeaning": "Graph authorizationPolicy.defaultUserRolePermissions.permissionGrantPoliciesAssigned. A conservative match is an explicit empty collection or only the documented owned-resource DeveloperConsent policy; no other default-user grant policy is accepted.",
+      "limitations": "Does not inspect existing grants, assigned/custom roles, application-only permissions, permission-grant policy definitions or effective exceptions; owned-resource developer consent is distinct from ordinary third-party self-consent. Native CIS only checks two known permissive entries and may pass missing data; it is comparison only. Unknown entries trigger review.",
+      "alternative": "Where justified, consider limited low-risk verified-publisher consent with permission classification, approval and monitoring. Review existing grants, revoke excess privileges and investigate anomalous token use.",
+      "authorSourceReview": "Independent recommendation-level review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1009",
+      "title": "Block device-code authentication by default",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Native CIS predicate requires at least one enabled Conditional Access policy covering the evaluated user/resource scope, targeting device-code flow and blocking access.",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.2.2.12"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.3.9v1 (February 2025)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad39v1",
+          "support": "Recommends blocking device-code authentication."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-2140 rev. 0 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Recommends disabling device-code flow unless required, with authorised user and managed device restrictions for exceptions."
+        }
+      ],
+      "passMeaning": "Native CIS predicate requires at least one enabled Conditional Access policy covering the evaluated user/resource scope, targeting device-code flow and blocking access.",
+      "limitations": "A match is configuration evidence, not proof of effective enforcement or no device-code sign-ins. The native predicate is more restrictive than scoped exception approaches. Review exclusions, actual sign-in events and policy evaluation; no assertion about workload identities.",
+      "alternative": "Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring.",
+      "authorSourceReview": "Independent recommendation-level review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1010",
+      "title": "Require trusted devices when registering security information",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Native CIS predicate checks an enabled all-users security-information registration CA policy with compliant device grant, optionally hybrid joined, OR combination and no other built-in grants.",
+      "evidence": "partial",
+      "implementation": "native wrapper",
+      "comparisonChecks": [
+        "CIS.M365.5.2.2.10"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.AAD.3.8v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad38v1",
+          "support": "Recommends managed devices for MFA registration."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1920 rev. 1 (September 2026)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
+          "support": "Prevents self-enrolment into MFA from untrustworthy devices for systems handling sensitive data."
+        }
+      ],
+      "passMeaning": "Native CIS predicate checks an enabled all-users security-information registration CA policy with compliant device grant, optionally hybrid joined, OR combination and no other built-in grants.",
+      "limitations": "Does not prove actual enrolment coverage, device trustworthiness, no alternative grant or excluded condition, helpdesk enrolment, or the absence of malicious registrations. Other valid grant combinations may not match. ASD scope is sensitive data; all-user setting is a conservative reference.",
+      "alternative": "Consider supervised identity proofing, verified bootstrap devices and temporary access credentials with narrowly controlled issuance. Review equivalent trusted enrolment flows and recovery.",
+      "authorSourceReview": "Independent recommendation-level review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "MP.CHFINMA.1011",
+      "title": "Configure DKIM signing for applicable Exchange sending domains",
+      "source": {
+        "name": "FINMA Circular 2023/1 Operational risks and resilience – banks",
+        "date": "2022-12-07",
+        "effective": "2024-01-01",
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "margins": [
+          64
+        ]
+      },
+      "normativeForce": "derived advisory reference ambition, not FINMA prescription",
+      "scope": "Exchange Online accepted-domain inventory and DKIM signing configuration; initial Microsoft and coexistence domains and explicitly sending-disabled domains are excluded. Checks only that the returned applicable domain configuration is enabled and reports Valid.",
+      "evidence": "partial",
+      "implementation": "guarded-dkim-config",
+      "comparisonChecks": [
+        "CIS.M365.2.1.9"
+      ],
+      "corroboration": [
+        {
+          "issuer": "CISA",
+          "id": "MS.EXO.3.1v1 (June 2023)",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/exo.md#msexo31v1",
+          "support": "Recommends DKIM for domains to authenticate senders and message integrity."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-0861 rev. 3 (September 2022; December 2026 edition)",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-email",
+          "support": "Recommends DKIM signing for outbound email from organisational domains, including subdomains."
+        }
+      ],
+      "passMeaning": "Exchange Online accepted-domain inventory and DKIM signing configuration; initial Microsoft and coexistence domains and explicitly sending-disabled domains are excluded. Checks only that the returned applicable domain configuration is enabled and reports Valid.",
+      "limitations": "No external DNS query, DKIM record/key inspection, message signature or DMARC alignment testing. Does not prove every organisational sending domain is in Exchange or that an external gateway signs messages. Missing or ambiguous domain metadata requires review; absence of applicable domains is skipped.",
+      "alternative": "An approved external signing gateway may provide equivalent protection. Review domain ownership, parked domains, DNS records and sample delivered-message authentication results alongside SPF and DMARC policy.",
+      "authorSourceReview": "Independent recommendation-level review pending.",
+      "review": {
+        "decision": "pending",
+        "reviewer": null,
+        "date": null,
+        "sourceEditionVerified": null,
+        "scopeVerified": null,
+        "independenceVerified": null,
+        "predicateVerified": null,
+        "notes": null
+      }
+    }
+  ]
+}

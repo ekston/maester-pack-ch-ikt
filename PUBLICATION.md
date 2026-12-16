@@ -18,7 +18,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 
 - [x] Original combined 44-ID installed run (15 Dec): zero execution errors; six skipped; not all predicates exercised.
 - [x] Consent correction passed structure, generation and offline mocks (run 5); documentation checkpoint passed run 7.
-- [ ] Native `Test-MtPack` scan for all three directories at the candidate commit; inspect findings, risk, warnings and digest. Run 9 passed at 9fe5f5c; CH-IKT and CH-FINMA Low with no findings, CH-BUND Medium with two DynamicCode findings. RC2 replaces dynamic script blocks with named helper; repeat scan.
+- [x] Native `Test-MtPack` scan at code checkpoint 321e3ee: all three packs valid, Low risk, zero errors, warnings and findings; all four CI jobs passed ([run 11](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49803867771)). Re-run on final publication commit.
 - [ ] Targeted installed-pack retest of CH-IKT 1016 and CH-BUND 1006/1007 after corrections. Compare with CH-FINMA 1008, not a forced green verdict.
 - [ ] Document six unexercised predicates with reason, synthetic/native or suitable lab exercise, or explicitly retain the limitation for preview; no tenant changes solely for validation.
 - [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record.
@@ -30,8 +30,10 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 
 1. Freeze a specific commit, not a moving branch. Share its source archive with reviewers; include limitations. Keep the draft PR open during review.
 2. Once gates are satisfied, merge reviewed changes. Create a uniquely named immutable GitHub release/tag (suggested monorepo tag `swiss-maester-v0.9.0-rc.1` for a preview only; verify actual prerelease versions and registry selection first). Do not move historical tags. The connector does not provide release creation; use GitHub UI or gh CLI after approval.
-3. Verify local install and documented repository/folder install paths against Maester 3.0.0. Pack manifests are at the roots of their respective directories. The tag/release selector must be tested: do not assume a repository-level release name equals each manifest version. Maester enforces a cooldown for new remote releases; do not instruct users to bypass it.
+3. Verify local install and documented repository/folder install paths against Maester 3.0.0. Pack manifests are at the roots of their respective directories. The tag/release selector is repository-wide, not per folder. Default resolution ignores GitHub prereleases; use an explicit preview tag and test all three remote installations after the cooldown. Do not assume the release tag equals the individual manifest version. Maester enforces a cooldown for new remote releases; do not instruct users to bypass it.
 4. On [Maester Packs](https://packs.maester.cloud/publish), sign in as repository administrator. Select the repository and then the specific pack folder, Check, inspect findings, and Publish. Repeat for all three directories. The index is optional and separate from installing from GitHub. Do not list an unreviewed stable release.
 5. Publish the article and companion links when approved. Preview and stable labels must be explicit.
 
 Upstream reference: [Maester 3.0.0 writing a pack](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/writing-a-pack.md#publishing-your-pack), [pack installation](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/index.md), [native validation command](https://github.com/maester365/maester/blob/3.0.0/powershell/public/packs/Test-MtPack.ps1).
+
+See [author review checkpoint](validation/author-review-checkpoint.md) and [44-row reviewer register](validation/review-register.json). Independent reviewer decisions remain pending.

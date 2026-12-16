@@ -11,3 +11,5 @@ For CH-IKT, inspect the 108-measure ledger and check that indicators are exclude
 Test the evidence predicate against omitted, unknown, empty, malformed, duplicated, excluded, and alternate-policy scenarios. Verify no tenant writes, no unlisted network calls, correct permissions and service applicability. Check overlap between packs and that 1016/1008 share identical collection semantics. Confirm technical evidence, reference ambition, local policy and reviewer decision remain distinct.
 
 Return a prioritised blocker list with precise proposed changes; separate publication blockers, limitations acceptable in a labelled preview, and optional improvements. Record reviewer and date. Do not publish or modify the tenant.
+
+Use [review-register.json](review-register.json) for the prepopulated 44 records and record decisions without changing the underlying evidence claims. See the [author review checkpoint](author-review-checkpoint.md) for the code/source freeze and limitations.
