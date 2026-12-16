@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     def button(name):
         page.get_by_role('button',name=name,exact=True).click()
     def queue(name):
-        page.locator('.workline').filter(has_text=name).click()
+        page.locator('.workline').filter(has=page.get_by_text(name,exact=True)).click()
     def shot(name):
         page.screenshot(path=str(root/(name+'.png')),full_page=True)
     shot('overview')

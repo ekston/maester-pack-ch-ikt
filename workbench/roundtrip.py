@@ -37,7 +37,7 @@ with TemporaryDirectory() as temp,sync_playwright() as pw:
         page.close()
         page=open_page()
         page.click('#demo')
-        page.locator('.workline').filter(has_text='Evidence to revisit').click()
+        page.locator('.workline').filter(has=page.get_by_text('Evidence to revisit',exact=True)).click()
         page.get_by_role('button',name='Edit review',exact=True).click()
         values={'scope':'Zürich, Genève','decision':'Review "A"\nSecond line — evidence','owner':'Quality, Operations','next':'Follow up'}
         for key,value in values.items():
@@ -59,7 +59,7 @@ with TemporaryDirectory() as temp,sync_playwright() as pw:
         page=open_page()
         page.set_input_files('#projectFile',str(project))
         page.get_by_text('Project restored.',exact=True).wait_for()
-        page.locator('.workline').filter(has_text='Evidence to revisit').click()
+        page.locator('.workline').filter(has=page.get_by_text('Evidence to revisit',exact=True)).click()
         assert page.locator('.entry').count()==1
         page.get_by_role('button',name='Edit review',exact=True).click()
         assert page.locator('[name=acknowledge]').is_visible()
