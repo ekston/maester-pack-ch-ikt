@@ -55,7 +55,7 @@ try:
         page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Newer tab' in page.locator('tbody').inner_text()
         other.close()
         # A quota error never produces a saved indication.
-        page.evaluate("Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError')}")
+        page.evaluate("() => { Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError')}; }")
         edit(page,'Unsaved quota');page.get_by_text('Could not save locally',exact=False).wait_for()
         with page.expect_download() as d:page.get_by_role('button',name='Export project').click()
         assert json.loads(Path(d.value.path()).read_text())['records']['CHIKT.REV.07']['owner']=='Unsaved quota'
