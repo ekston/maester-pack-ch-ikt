@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  upload('reportFile',report);assert 'Failed' in page.locator('tbody').inner_text();assert 'Security team' in page.locator('tbody').inner_text();
  page.get_by_role('button',name='Technical findings').click();assert 'Not observed (last:' in page.locator('tbody').inner_text();
  upload('reportFile',{**report,'TenantId':'other-tenant'});assert 'Different tenant' in page.locator('#notice').inner_text();
- with page.expect_download() as d:page.get_by_role('button',name='Save project',exact=True).click()
+ with page.expect_download() as d:page.get_by_role('button',name='Export project',exact=True).click()
  saved=json.loads(Path(d.value.path()).read_text());assert saved['records']['CHFINMA.LOG.04']['owner']=='Security team';assert len(saved['runs'])==2
  page.get_by_role('button',name='New',exact=True).click();upload('projectFile',saved);assert 'Fictional demo' in page.locator('#projectTitle').inner_text();page.get_by_role('button',name='Evidence & decisions').click();assert 'Security team' in page.locator('tbody').inner_text();
  with page.expect_download() as d:page.get_by_role('button',name='Export CSV').click()

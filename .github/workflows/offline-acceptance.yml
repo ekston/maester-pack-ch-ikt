@@ -70,7 +70,9 @@ jobs:
       - name: File URL and migration regression
         env:
           BROWSER_ENGINE: ${{ matrix.browser }}
-        run: .venv/bin/python workbench/rc5-browser-test.py
+        run: |
+          .venv/bin/python workbench/rc5-browser-test.py
+          .venv/bin/python workbench/storage-test.py
       - name: Existing Chromium regressions
         if: matrix.browser == 'chromium'
         run: |

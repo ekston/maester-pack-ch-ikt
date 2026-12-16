@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  def upload(id,obj):
   page.locator('#'+id).set_input_files({'name':'test.json','mimeType':'application/json','buffer':json.dumps(obj).encode()});page.wait_for_timeout(120)
  def save():
-  with page.expect_download() as d:page.get_by_role('button',name='Save project',exact=True).click()
+  with page.expect_download() as d:page.get_by_role('button',name='Export project',exact=True).click()
   return json.loads(Path(d.value.path()).read_text())
  for n,count in [('2x',12),('3x',13)]:
   page.get_by_role('button',name='New',exact=True).click();report=json.loads((p/f'fixtures/projected-result-{n}.json').read_text());upload('reportFile',report);assert '3 ambiguous rows' in page.locator('#notice').inner_text();state=save();run=state['runs'][0];assert len(run['tests'])==count-3 and len(run['ambiguous'])==3;assert not any(t['id']=='CT.0001' for t in run['tests']);assert [t['result'] for t in run['ambiguous']]==['Passed','Failed','Passed'];page.get_by_role('button',name='Technical findings').click();page.get_by_text('3 ambiguous rows — no stable tracking ID',exact=True).click();assert 'Second custom check sharing an ID' in page.locator('#content').inner_text();page.get_by_role('button',name='New',exact=True).click();upload('projectFile',state);assert len(save()['runs'][0]['ambiguous'])==3

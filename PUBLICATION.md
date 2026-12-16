@@ -27,8 +27,8 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Author-side verification of the seven federal source clauses, applicability and edition relationship against German PDF page images. [Federal source check](validation/federal-source-verification-2026-12-16.md). Independent review and broader manual routes remain open. No general Swiss obligation.
 - [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.
 - [x] Workbench catalogue 0.4.0 links all 44 IDs, classifies indicators/evidence leads and preserves 59 review IDs; adds six prompts.
-- [x] Workbench browser CI: Chromium, Firefox and WebKit passed actual file-URL import, migration and export; existing Chromium regressions and all four pack jobs passed. [Run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162), a99c8c8.
-- [ ] Local desktop verification with a real report and saved project, kept private. See [local Workbench acceptance](validation/workbench-local-acceptance.md). Update draft article only once baseline and source caveats are reconciled.
+- [x] Workbench 0.5 browser CI: Chromium, Firefox and WebKit passed actual file-URL import, migration and export; existing Chromium regressions and all four pack jobs passed. [Run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162), a99c8c8.
+- [ ] Workbench 0.6 local autosave and redesigned workflow browser regression; local desktop verification with a real report and saved project, kept private. See [local Workbench acceptance](validation/workbench-local-acceptance.md). Update draft article only once baseline and source caveats are reconciled.
 
 ## Review / distribution sequence
 

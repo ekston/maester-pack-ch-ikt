@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     page.locator('#reportFile').set_input_files({'name':'synthetic.json','mimeType':'application/json','buffer':json.dumps(report).encode()});page.get_by_text('Imported 44 uniquely identifiable test rows.',exact=False).wait_for()
     assert page.locator('#profiles input:checked').count()==3;assert page.locator('tbody tr').count()==65
     page.get_by_role('textbox',name='Search').fill('actual encryption');page.get_by_role('button',name='Review',exact=True).click();page.locator('[name=owner]').fill('Endpoint security');page.get_by_role('button',name='Apply changes').click()
-    with page.expect_download() as d:page.get_by_role('button',name='Save project',exact=True).click()
+    with page.expect_download() as d:page.get_by_role('button',name='Export project',exact=True).click()
     state=json.loads(Path(d.value.path()).read_text());assert len(state['runs'][0]['tests'])==44;assert state['records']['CHIKT.REV.07']['owner']=='Endpoint security';assert state['catalogueVersion']=='0.4.0';assert len(state['runs'][0]['packs'])==3
     assert not errs,errs;assert not req,req;b.close()
 print('PASS synthetic 44-row combined import, all three profiles auto-selected, 65 prompts, CH-IKT decision saved, no network/JS errors.')

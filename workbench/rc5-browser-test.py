@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     def upload(id,obj):
         page.locator('#'+id).set_input_files({'name':'synthetic.json','mimeType':'application/json','buffer':json.dumps(obj).encode()})
     def save():
-        with page.expect_download() as d:page.get_by_role('button',name='Save project',exact=True).click()
+        with page.expect_download() as d:page.get_by_role('button',name='Export project',exact=True).click()
         return json.loads(Path(d.value.path()).read_text())
     rows=[]
     for tid,m in c['testMetadata'].items():

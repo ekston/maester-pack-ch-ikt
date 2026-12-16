@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  def upload(id,obj):
   page.locator('#'+id).set_input_files({'name':'input.json','mimeType':'application/json','buffer':json.dumps(obj).encode()});page.wait_for_timeout(130)
  def save():
-  with page.expect_download() as d:page.get_by_role('button',name='Save project',exact=True).click()
+  with page.expect_download() as d:page.get_by_role('button',name='Export project',exact=True).click()
   return json.loads(Path(d.value.path()).read_text())
  bad='<img src="https://example.invalid/leak" onerror="window.pwned=1"><script>window.pwned=1</script>'
  report={'TenantId':'tenant-a','TenantName':bad,'ExecutedAt':'2026-12-01T10:00:00Z','Tests':[{'Id':'MP.CHFINMA.1001','Title':bad,'Result':'Passed','Control':'test-framework:1'},{'Id':'CT.9999','Title':'=HYPERLINK("https://example.invalid","x")','Result':'Failed'}], 'Account':'secret.account@example.invalid','ResultDetail':{'raw':'sensitive-marker'}}
