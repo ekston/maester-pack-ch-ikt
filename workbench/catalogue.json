@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "items": [
     {
       "id": "CHFINMA.LOG.01",
@@ -19,7 +19,7 @@
       "topic": "Logging and monitoring",
       "title": "Is unified audit ingestion on?",
       "source": "FINMA 2023/1 mn. 65 — confirm applicability",
-      "evidence": "MP.CHFINMA.1004",
+      "evidence": "Unified audit ingestion setting is an unadmitted evidence lead, not a FINMA requirement. Verify workload event ingestion and retention independently.",
       "ownerHint": "M365 platform",
       "tests": [
         "MP.CHFINMA.1004"
@@ -32,7 +32,7 @@
       "topic": "Logging and monitoring",
       "title": "Are all required logs received?",
       "source": "FINMA 2023/1 mn. 65 — confirm applicability",
-      "evidence": "End-to-end samples from Entra sign-ins, directory audit, Exchange, SharePoint, OneDrive and other relevant workloads; record timestamps and gaps",
+      "evidence": "End-to-end samples from Entra sign-ins, directory audit, Exchange, SharePoint, OneDrive and other relevant workloads; record timestamps and gaps Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
       "ownerHint": "SOC",
       "tests": [
         "MP.CHFINMA.1004"
@@ -45,7 +45,7 @@
       "topic": "Logging and monitoring",
       "title": "Can historical events be retrieved for the approved period?",
       "source": "FINMA 2023/1 mn. 65 — confirm applicability",
-      "evidence": "Licence and retention policies per population/event type; SIEM/archive retention and a sample search/restore at the boundary",
+      "evidence": "Licence and retention policies per population/event type; SIEM/archive retention and a sample search/restore at the boundary Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
       "ownerHint": "SOC / records management",
       "tests": [
         "MP.CHFINMA.1004"
@@ -135,7 +135,7 @@
       "topic": "External collaboration",
       "title": "Who may invite external identities and share sensitive information?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability",
+      "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
       "ownerHint": "IAM / business",
       "tests": [
         "MP.CHFINMA.1005",
@@ -150,7 +150,7 @@
       "topic": "External collaboration",
       "title": "Are external collaborators confined to the intended resources?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review",
+      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
       "ownerHint": "M365 platform",
       "tests": [
         "MP.CHFINMA.1005",
@@ -165,7 +165,7 @@
       "topic": "External collaboration",
       "title": "Are legitimate exceptions governed?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation",
+      "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
       "ownerHint": "Control owner",
       "tests": [
         "MP.CHFINMA.1005",
@@ -180,7 +180,7 @@
       "topic": "External collaboration",
       "title": "Are historic links and unowned external accounts addressed?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Inventory, access review evidence and revocation samples",
+      "evidence": "Inventory, access review evidence and revocation samples Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
       "ownerHint": "M365 platform / IAM",
       "tests": [
         "MP.CHFINMA.1005",
@@ -329,7 +329,7 @@
       "topic": "Federal directives",
       "title": "AR009 Annex 1 §1.4.3",
       "source": "AR009 Annex 1 §1.4.3",
-      "evidence": "Employee group membership, sign-in methods, CBA, exceptions. Next: Add explicit population inputs and test effective policy; no global mandatory CBA rule",
+      "evidence": "Employee group membership, applicable authentication methods, migration state, CBA, exceptions and effective policy. Software OATH and Authenticator OTP are separate settings; verify authoritative German clause and applicability.",
       "ownerHint": "Control owner",
       "tests": [
         "MP.CHBUND.1003",
@@ -401,11 +401,10 @@
       "topic": "ICT minimum standard",
       "title": "Validate access lifecycle and approvals",
       "source": "IKT-Minimalstandard 2023: PR.AC-1, PR.AC-4",
-      "evidence": "Approved access process, request and revocation samples, review records",
+      "evidence": "Approved access process, request and revocation samples, privileged-role lifecycle and review records.",
       "ownerHint": "Control owner",
       "tests": [
         "MP.CHIKT.1005",
-        "MP.CHIKT.1009",
         "MP.CHIKT.1010"
       ]
     },
@@ -416,7 +415,7 @@
       "topic": "ICT minimum standard",
       "title": "Validate risk-based authentication and remote access",
       "source": "IKT-Minimalstandard 2023: PR.AC-3, PR.AC-7",
-      "evidence": "Approved authentication design, population and exclusion review, sign-in samples",
+      "evidence": "Approved risk-based authentication design, population and exclusion review, sign-in samples, modern/legacy authentication method migration and recovery routes.",
       "ownerHint": "Control owner",
       "tests": [
         "MP.CHIKT.1001",
@@ -424,7 +423,8 @@
         "MP.CHIKT.1003",
         "MP.CHIKT.1004",
         "MP.CHIKT.1007",
-        "MP.CHIKT.1008"
+        "MP.CHIKT.1008",
+        "MP.CHIKT.1009"
       ]
     },
     {
@@ -482,10 +482,12 @@
       "topic": "ICT minimum standard",
       "title": "Verify actual encryption of stored data",
       "source": "IKT-Minimalstandard 2023: PR.DS-1",
-      "evidence": "Intune encryption status and representative device samples; data classification, server/storage protection, integrity and availability.",
+      "evidence": "Intune encryption status and representative device/app samples; effective MAM scope, data classification, server/storage protection, integrity and availability. Existence of a targeted policy does not establish effective encryption.",
       "ownerHint": "Endpoint / data security",
       "tests": [
-        "MP.CHIKT.1013"
+        "MP.CHIKT.1013",
+        "MP.CHIKT.1020",
+        "MP.CHIKT.1021"
       ]
     },
     {
@@ -495,11 +497,14 @@
       "topic": "ICT minimum standard",
       "title": "Validate malware detection across relevant channels",
       "source": "IKT-Minimalstandard 2023: DE.CM-4",
-      "evidence": "Mail policy evidence, endpoint and file storage detection coverage, representative detection tests and alert handling.",
+      "evidence": "Mail, collaboration storage and endpoint policy scope; representative detection tests and alert handling. The attachment-filter/quarantine indicator and Safe Attachments setting do not establish detection effectiveness.",
       "ownerHint": "SOC / messaging",
       "tests": [
         "MP.CHIKT.1014",
-        "MP.CHIKT.1015"
+        "MP.CHIKT.1015",
+        "MP.CHIKT.1022",
+        "MP.CHIKT.1023",
+        "MP.CHIKT.1024"
       ]
     },
     {
@@ -705,6 +710,278 @@
       "evidence": "Recovery status communication and stakeholder coordination evidence. Confirm scope and applicability; review individual measures in the official assessment.",
       "ownerHint": "Control owner",
       "tests": []
+    },
+    {
+      "id": "CHIKT.REV.12",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Validate data leakage protection and managed app transfer",
+      "source": "IKT-Minimalstandard 2023: PR.DS-5",
+      "evidence": "Approved data classification and transfer routes, DLP policy scope and actions, representative leakage tests and exceptions. MAM checks establish existence only; Purview configuration indicators do not count as measure coverage.",
+      "ownerHint": "Data protection / endpoint security",
+      "tests": [
+        "MP.CHIKT.1018",
+        "MP.CHIKT.1019",
+        "MP.CHIKT.1025",
+        "MP.CHIKT.1026"
+      ]
+    },
+    {
+      "id": "CHBUND.REV.10",
+      "pack": "CH-BUND",
+      "mode": "Hybrid",
+      "topic": "Federal directives",
+      "title": "Review B2B Direct Connect trust and exceptions",
+      "source": "AR009 Annex 1 §1.5 — authoritative German source and applicability pending independent verification",
+      "evidence": "Default and partner-specific policies, direction, intended collaboration population, justified exceptions and effective Teams shared-channel access. A complete block is a sufficient reference predicate, not proof of clause fulfilment.",
+      "ownerHint": "Identity / collaboration",
+      "tests": [
+        "MP.CHBUND.1006",
+        "MP.CHBUND.1007"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.01",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review privileged authentication and standing access",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Privileged role population, approved MFA strength, emergency access, activation and assignment design, review records and alternatives. Reference ambitions remain provisional.",
+      "ownerHint": "IAM / privileged access",
+      "tests": [
+        "MP.CHFINMA.1001",
+        "MP.CHFINMA.1003"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.02",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review legacy, device-code and registration authentication paths",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Effective Conditional Access and user/app scope, exclusions, device-code use cases, security-information registration flows and alternative controls.",
+      "ownerHint": "Identity security",
+      "tests": [
+        "MP.CHFINMA.1002",
+        "MP.CHFINMA.1009",
+        "MP.CHFINMA.1010"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.03",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review application consent and authorised approvals",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Default-user and administrative permission-grant policies, approvals, existing grants and app inventory; review approved alternatives.",
+      "ownerHint": "Identity governance",
+      "tests": [
+        "MP.CHFINMA.1008"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.04",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review email authentication and applicable sending domains",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Applicable sending domains, DKIM configuration and actual message authentication evidence; review third-party senders, SPF and DMARC. The technical predicate does not test DNS or end-to-end mail delivery.",
+      "ownerHint": "Messaging security",
+      "tests": [
+        "MP.CHFINMA.1011"
+      ]
     }
-  ]
+  ],
+  "baseline": {
+    "maester": "3.0.0",
+    "commit": "e403c971f5ff7eea59d3b0cec92d7981a8d421d0",
+    "packs": {
+      "CHIKT": "0.1.2-rc.5",
+      "CHBUND": "0.1.2-rc.3",
+      "CHFINMA": "0.2.2-rc.2"
+    }
+  },
+  "testMetadata": {
+    "MP.CHIKT.1001": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1002": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1003": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1004": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1005": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1006": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1007": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1008": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1009": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1010": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1011": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1012": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1013": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1014": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1015": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1016": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1017": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1018": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1019": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1020": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1021": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1022": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1023": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1024": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1025": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1026": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHBUND.1001": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1002": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1003": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1004": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1005": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1006": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1007": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHFINMA.1001": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1002": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1003": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1004": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1005": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1006": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1007": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1008": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1009": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1010": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1011": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    }
+  }
 }

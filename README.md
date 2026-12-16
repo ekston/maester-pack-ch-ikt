@@ -27,7 +27,7 @@ Review each manifest and Maester approval prompt; verify the same authorised ten
 
 ## Follow up
 
-Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence, assign actions, and save a project file in an approved location. The Workbench still has 59 starter prompts, including 26 CH-IKT prompts; links to the new IDs are pending the companion update. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
+Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence, assign actions, and save a project file in an approved location. Workbench catalogue 0.4.0 has 65 starter prompts and links all 44 tested IDs, with explicit indicator and evidence-lead classifications. Older project versions migrate without changing saved decisions. Browser acceptance pending. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
 
 ## Development and review
 
@@ -47,4 +47,4 @@ Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication che
 
 CH-FINMA RC2 contains seven provisional ambitions and four explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.
 
-CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; [Combined installed runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md) passed with 44 unique IDs, all three digests matching and zero execution errors. Independent source review and companion synchronisation remain.
+CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; [Combined installed runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md) passed with 44 unique IDs, all three digests matching and zero execution errors. Independent source review and companion browser acceptance remain.

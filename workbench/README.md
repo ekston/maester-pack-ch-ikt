@@ -1,4 +1,4 @@
-# Maester Assurance Workbench — release candidate 0.3-rc.1
+# Maester Assurance Workbench — release candidate 0.5-rc.1
 
 A standalone, offline companion to the Swiss Maester packs. The workbench records the human side of assurance separately from automated evidence. Not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
@@ -6,7 +6,7 @@ A standalone, offline companion to the Swiss Maester packs. The workbench record
 
 1. Save `index.html` and open it in a browser. No server or installation is required. Choose **Demo** for fictional data; start a new assessment before using real data.
 2. Produce a Maester JSON result, e.g. `Invoke-Maester -OutputFolder ./test-results` (or `-OutputJsonFile ./test-results/latest.json`). Import the corresponding result JSON, not the HTML or affected-objects export.
-3. Select the assessment profiles explicitly; this is not a legal applicability determination. The 38 starter prompts are derived from the v0.3 federal and FINMA evidence routes plus five CH-IKT review prompts. They are not an exhaustive requirements catalogue. Some links are contextual rather than direct evidence.
+3. Select the assessment profiles explicitly; this is not a legal applicability determination. The 65 starter prompts link all 44 RC5 technical IDs to manual or hybrid evidence routes. They are not an exhaustive requirements catalogue. Some links are contextual rather than direct evidence.
 4. Review an item; enter scope, local policy, evidence references, owner, dates, disposition, alternatives, and next action. Do not attach customer data or secrets. The evidence outcome and action status are independent. A passed linked check does not close the action.
 5. Save the project JSON in an approved location. Reopen it before importing later Maester results. Reports from a different tenant or conflicting runs with the same timestamp are rejected. Imports retain manual records and prior snapshots; older runs do not replace newer ones. Export filtered rows as CSV for further work or handover.
 
@@ -41,3 +41,9 @@ Added normalised timestamp checks, scalar control mapping support, reason-code d
 ## 0.4-rc.1 — shared repository integration
 
 The catalogue is 0.3.0: 59 prompts, including 26 CH-IKT prompts (existing five retained, six measure/indicator follow-ups and 15 additional category prompts). All 17 CH-IKT test IDs now have a review link; indicators are explicitly contextual, never coverage. Earlier 0.1.0/0.2.0 projects retain their IDs and decisions. On first report import into an empty project, profiles are selected from recognised test IDs; these selections are editable and not an applicability assessment. No subsequent import overrides them. Category prompts are not an exhaustive measure-by-measure assessment.
+
+## 0.5-rc.1 — RC5 catalogue sync
+
+Catalogue 0.4.0 pins the installed-accepted pack baseline e403c97 (Maester 3.0.0). 65 prompts: 27 CH-IKT, 10 CH-BUND, 28 CH-FINMA. All 59 pre-existing review IDs remain; six new prompts cover data leakage, Direct Connect and provisional FINMA architecture ambitions. SMS/voice evidence belongs to risk-based authentication, not account lifecycle. Current catalogue classifications distinguish partial technical evidence, six CH-IKT indicators, seven provisional FINMA reference ambitions and four unadmitted FINMA evidence leads. No regulatory coverage or compliance scoring. Recognised report tags are retained separately, not inferred from a newer catalogue. Source and applicability remain provisional where noted. Projects from 0.1.0–0.3.0 migrate with stable IDs, actions, notes and run history; changed linked evidence is flagged for re-review, never auto-closed. Save a new project copy. Unknown future versions rejected.
+
+Build now verifies the exact linked inventory and classification against the three pack source directories. CI adds synthetic file-URL tests for Chromium, Firefox and WebKit. No real tenant report is committed or sent to CI. Actual Safari desktop and local user workflow still need manual verification; passing WebKit is not a Safari certification.

@@ -26,7 +26,8 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record.
 - [ ] Check the authoritative German federal source clauses, applicability and version. No implied general Swiss obligation.
 - [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.
-- [ ] Update companion catalogue with all new IDs and indicator labels; test actual desktop browsers and saved-project migration. Update draft article only once the baseline is accepted.
+- [x] Workbench catalogue 0.4.0 links all 44 IDs, classifies indicators/evidence leads and preserves 59 review IDs; adds six prompts.
+- [ ] Workbench browser CI and local desktop verification, including saved-project migration. Update draft article only once baseline and source caveats are reconciled.
 
 ## Review / distribution sequence
 
