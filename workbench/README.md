@@ -1,4 +1,4 @@
-# Maester Assurance Workbench — release candidate 0.6-rc.1
+# Maester Assurance Workbench — release candidate 0.6-rc.2
 
 A standalone, offline companion to the Swiss Maester packs. The workbench records the human side of assurance separately from automated evidence. Not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
@@ -55,6 +55,10 @@ Build now verifies the exact linked inventory and classification against the thr
 WebKit first run identified a real pointer interception defect: an absolutely positioned transparent file input overlapped Save project. Corrected clipping, input box geometry and pointer hit-testing, keeping the visible label and keyboard focus path. New regression clicks the visible Import label to trigger the file chooser, rather than relying solely on direct automation of the input. Re-run all engines.
 
 **Final browser CI checkpoint:** [run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162), a99c8c8: all seven jobs passed, including Chromium, Firefox and WebKit actual-file-URL regressions with visible file-chooser activation, save/export and migration. Existing Chromium regressions also passed. All four unchanged pack gates passed. Headless WebKit on Linux is not proof of Safari on macOS; local real-report verification remains separate. See [local acceptance](../validation/workbench-local-acceptance.md).
+
+## 0.6-rc.2 — import hardening
+
+Report parsing only; catalogue 0.4.0, project format and storage are unchanged. Text fields take the first non-empty string, so a stored run reads back unchanged after project reload; a non-string `SchemaVersion` or `Title` previously flagged acknowledged evidence as changed and blocked re-import of the same report. `ExecutedAt` must carry `Z` or a UTC offset; offset-less values were read in the browser's time zone. Code checkpoint ea74c74 passed all seven jobs in [run 49926483017](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49926483017).
 
 ## 0.6-rc.1 — everyday workflow
 

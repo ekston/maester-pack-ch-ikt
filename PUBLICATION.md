@@ -29,6 +29,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Workbench catalogue 0.4.0 links all 44 IDs, classifies indicators/evidence leads and preserves 59 review IDs; adds six prompts.
 - [x] Workbench 0.5 browser CI: Chromium, Firefox and WebKit passed actual file-URL import, migration and export; existing Chromium regressions and all four pack jobs passed. [Run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162), a99c8c8.
 - [x] Workbench 0.6 redesigned workflow and persistence regression passed all seven jobs ([run 53](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49889252070), b85f4fd). All pack code unchanged.
+- [x] Workbench 0.6-rc.2 import hardening: stable stored runs across reload and timestamps require an offset; regressions added. ea74c74 passed all seven jobs ([run 49926483017](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49926483017)). Catalogue, project format and pack code unchanged.
 - [ ] Actual local desktop verification with a real report and saved project, kept private. See [local Workbench acceptance](validation/workbench-local-acceptance.md). Update draft article only once baseline and source caveats are reconciled.
 
 ## Review / distribution sequence
