@@ -95,6 +95,11 @@ foreach($direction in @('Inbound','Outbound')){
     $script:responses[$defaultUri]['b2bDirectConnect'+$direction]=$blocked
 }
 # Guarded consent and DKIM configuration cases; no tenant calls.
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktConsentRestriction.ps1"
+# Independent pack installation requires local copies. Keep their evidence predicate identical.
+$iktConsent = (Get-Content "$root/maester-pack-ch-ikt/helpers/Test-MtChiktConsentRestriction.ps1" -Raw).Replace('Test-MtChiktConsentRestriction','Test-MtChfinmaConsentRestriction')
+$finmaConsent = Get-Content "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaConsentRestriction.ps1" -Raw
+Assert-Equal $iktConsent $finmaConsent 'Consent implementation parity'
 $consentUri='/v1.0/policies/authorizationPolicy'
 $script:responses[$consentUri]=@{defaultUserRolePermissions=@{permissionGrantPoliciesAssigned=@()}}
 Assert-Equal (Test-MtChfinmaConsentRestriction) $true 'Consent empty explicit collection'

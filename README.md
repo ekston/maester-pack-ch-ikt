@@ -4,7 +4,7 @@ A community project for Swiss Microsoft 365 architects and security teams. Indep
 
 | Pack | Code | Assessment mode | Current version | Tests |
 | --- | --- | --- | --- | ---: |
-| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.1 | 26 |
+| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.2 | 26 |
 | [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.1 | 7 |
 | [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.1 | 11 |
 
@@ -36,3 +36,5 @@ See [APPROACH.md](APPROACH.md) for assessment semantics, [validation/README.md](
 Expansion RC: 44 Swiss test rows (26 CH-IKT, 7 CH-BUND, 11 CH-FINMA). The two new DLP indicators may skip without the optional SecurityCompliance connection. See [coverage](coverage/) and the CH-IKT expansion review for source and predicate limits.
 
 CH-FINMA RC adds four reference checks, including two guarded local reads. No additional Graph scopes or DNS/network access; Exchange read roles for the DKIM inventory are needed. Independent review and runtime gates remain.
+
+CH-IKT RC2 aligns the consent indicator with the guarded FINMA default-role predicate. No ID or coverage-count changes; targeted live retest required.

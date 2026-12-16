@@ -1,18 +1,18 @@
 function Test-MtChiktUserConsentRestricted {
     <#
     .SYNOPSIS
-    Runs CIS.M365.5.1.5.1 as indicator technical evidence for DE.CM-7 of the Swiss ICT minimum standard 2023.
+    Reads the default-user consent policy as an indicator associated with DE.CM-7 of the Swiss ICT minimum standard 2023.
 
     .DESCRIPTION
-    A pass indicates that ordinary user consent to third-party apps is restricted in Microsoft Entra ID.
-    Prevention is not continuous monitoring: this does not demonstrate detection of unauthorised activity or access. Indicator only; no Control mapping or measure coverage.
+    The explicit default-user permission-grant policy collection is empty or contains only the documented owned-resource DeveloperConsent policy.
+    This does not inspect existing grants, other role assignments or effective exceptions. Prevention is not continuous monitoring; indicator only, with no Control mapping or measure coverage.
 
     .LINK
     https://www.bacs.admin.ch/dam/en/sd-web/dJRSfIeFXoTP/ikt-minimalstandard-2023-en.pdf
     #>
     [MaesterTest(
         Id = 'MP.CHIKT.1016',
-        Title = 'Users cannot consent to apps accessing company data (DE.CM-7)',
+        Title = 'Default-user app consent restriction (indicator)',
         Product = 'entra',
         Feature = 'app-consent',
         Area = 'applications',
@@ -30,5 +30,5 @@ function Test-MtChiktUserConsentRestricted {
     [OutputType([bool])]
     param()
 
-    Invoke-MtChiktBuiltInCheck -Id 'CIS.M365.5.1.5.1' -Reading 'A pass indicates that ordinary user consent to third-party apps is restricted in Microsoft Entra ID. Scope: Microsoft Entra ID applications.'
+    Test-MtChiktConsentRestriction
 }

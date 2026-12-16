@@ -56,3 +56,7 @@ Pack code: MIT. `helpers/Invoke-MtChiktBuiltInCheck.ps1` is adapted from the [NI
 ## Expansion RC 0.1.2-rc.1
 
 Nine additional wrappers cover mobile data transfer, app encryption, collaboration malware, Windows antivirus and optional Purview DLP indicators. MP.CHIKT.1016 now indicates prevention rather than providing mapped detection evidence. All prior IDs are retained. Seven new checks are partial evidence; two are indicators. See [expansion review](docs/expansion-review.md) for the precise predicates and limitations. The Workbench catalogue is frozen until the pack baseline is reviewed. Live validation and independent review are outstanding.
+
+### Consent indicator correction (0.1.2-rc.2)
+
+MP.CHIKT.1016 now uses the same guarded default-role consent predicate as CH-FINMA.1008, with a separate local helper so either pack installs independently. It remains an indicator only. The narrower native CIS predicate is retained as a comparison. No new permissions or tenant writes. See validation gates before release.

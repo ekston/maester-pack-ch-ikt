@@ -1,16 +1,16 @@
 DE.CM-7 of the Swiss ICT minimum standard 2023 reads: "Monitor your system continuously to ensure that activities or access by unauthorised persons, devices and software are detected."
 
-This test runs the built-in check [CIS.M365.5.1.5.1](https://maester.dev/docs/tests/CIS.M365.5.1.5.1) and reports the verdict under DE.CM-7. Link strength: **indicator**. Scope: Microsoft Entra ID applications.
+This indicator reads the explicit default-user permission-grant policy collection through Microsoft Graph. The native [CIS.M365.5.1.5.1](https://maester.dev/docs/tests/CIS.M365.5.1.5.1) is a comparison only; its predicate excludes two named policies but does not establish the absence of other self-consent policies. Link strength: **indicator**. Scope: Microsoft Entra ID applications.
 
-**What a pass supports.** A pass indicates that ordinary user consent to third-party apps is restricted in Microsoft Entra ID.
+**What a pass supports.** The explicit default-user permission-grant policy collection is empty or contains only the documented owned-resource DeveloperConsent policy.
 
-**What it does not show.** Prevention is not continuous monitoring: this does not demonstrate detection of unauthorised activity or access. Indicator only; no Control mapping or measure coverage.
+**What it does not show.** This does not inspect existing grants, other role assignments or effective exceptions. Prevention is not continuous monitoring; indicator only, with no Control mapping or measure coverage.
 
-**What a fail means.** At least one built-in check failed. Read its own result under **What Maester found**.
+**Non-pass.** Investigate means the collection contains another policy requiring review; it is not proof of unrestricted self-consent. Incomplete or malformed collection data and retrieval failures are errors, not passes.
 
 #### Remediation action
 
-Follow the remediation of [CIS.M365.5.1.5.1](https://maester.dev/docs/tests/CIS.M365.5.1.5.1).
+Review the actual permission-grant policy definitions, default-user consent setting, existing grants and approved alternatives. Do not change settings merely to obtain a pass.
 
 #### Related links
 

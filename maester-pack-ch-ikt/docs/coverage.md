@@ -33,4 +33,4 @@ Generated from `tools/catalogue.json`. Do not edit by hand.
 | DE.CM-4 | MP.CHIKT.1022 Safe Attachments and Safe Documents configuration matches reference | CIS.M365.2.1.5 | partial | Microsoft 365 ATP policy for SharePoint, OneDrive and Teams |
 | DE.CM-4 | MP.CHIKT.1023 Defender Antivirus real-time monitoring policy is configured | MT.1153 | partial | Intune-managed Defender Antivirus policies for MDE-managed Windows devices |
 | DE.CM-4 | MP.CHIKT.1024 Defender Antivirus script scanning policy is configured | MT.1152 | partial | Intune-managed Defender Antivirus policies for MDE-managed Windows devices |
-| DE.CM-7 | MP.CHIKT.1016 Users cannot consent to apps accessing company data | CIS.M365.5.1.5.1 | indicator | Microsoft Entra ID applications |
+| DE.CM-7 | MP.CHIKT.1016 Default-user app consent restriction (indicator) | CIS.M365.5.1.5.1 (comparison only; guarded Graph read) | indicator | Microsoft Entra ID applications |
