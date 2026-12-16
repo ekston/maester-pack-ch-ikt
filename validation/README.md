@@ -45,3 +45,7 @@ The pinned upstream Maester commit is `c176c6631ed37fcd3bfbc8ae2182d45a05888a3c`
 ## Expanded baseline live acceptance and follow-up
 
 The 44-ID installed-pack baseline at commit `da1c7ac` was executed in a development tenant, with no execution errors. Six tests lacked a verdict (local inactivity threshold, absent applicable update/antivirus policies or optional Security & Compliance connection). This is runtime validation of the run, not full predicate coverage. A discrepancy between the old CH-IKT consent indicator and the guarded CH-FINMA predicate motivated RC2: the old native predicate tests only two named assignments. The corrected indicator shares the guarded predicate and remains unmapped; the exact local consent policy definitions must still be reviewed. CI and a targeted live retest of CH-IKT.1016 are required for the changed code. No raw tenant data or identities are recorded here.
+
+## 16 December acceptance checkpoint
+
+Consent RC2 passed all three offline acceptance jobs ([run 5](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49792781166)). See [FINMA source acceptance ledger](../maester-pack-ch-finma/docs/source-acceptance.md) for the outstanding recommendation-level review and six unexercised predicates. No stable admission or publication yet.
