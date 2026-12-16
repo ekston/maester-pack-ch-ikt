@@ -24,10 +24,11 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] RC5 code checkpoint `e403c97`: structure, deterministic generation, offline PowerShell mocks and native pack scan jobs passed ([run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005)).
 - [x] Fresh installed 44-ID runtime acceptance of all three corrected packs; all three installed digests match run 33, zero errors. [RC5 runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md). Positive targeted MAM and several positive CA/PIM branches remain synthetic only.
 - [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record.
-- [ ] Check the authoritative German federal source clauses, applicability and version. No implied general Swiss obligation.
+- [x] Author-side verification of the seven federal source clauses, applicability and edition relationship against German PDF page images. [Federal source check](validation/federal-source-verification-2026-12-16.md). Independent review and broader manual routes remain open. No general Swiss obligation.
 - [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.
 - [x] Workbench catalogue 0.4.0 links all 44 IDs, classifies indicators/evidence leads and preserves 59 review IDs; adds six prompts.
-- [ ] Workbench browser CI and local desktop verification, including saved-project migration. Update draft article only once baseline and source caveats are reconciled.
+- [ ] Workbench browser CI: Chromium and Firefox passed the new actual-file-URL regression; WebKit has not yet been confirmed. [Run 37](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49883769790).
+- [ ] Local desktop verification with a real report and saved project, kept private. Update draft article only once baseline and source caveats are reconciled.
 
 ## Review / distribution sequence
 
