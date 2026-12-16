@@ -58,7 +58,7 @@
     ],
     "Notes": [
       "The standard sets no numeric values, so the pack has no defaults. Declare yours in the GlobalSettings of maester-config.json: { \"GlobalSettings\": { \"Chikt.InactiveDays\": <days> } }.",
-      "A result is technical evidence for one clause of one measure within its named scope. Nine of 108 measures have a direct or partial test; 5 tests are indicators only. See docs/coverage.md and docs/evidence-routes.md.",
+      "A result is technical evidence for one clause of one measure within its named scope. Nine of 108 measures have a direct or partial test; 6 tests are indicators only. See docs/coverage.md and docs/evidence-routes.md.",
       "Results hold names of accounts and policies from the tenant. Treat the report as internal."
     ]
   },

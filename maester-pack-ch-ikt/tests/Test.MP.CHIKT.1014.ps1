@@ -1,18 +1,18 @@
 function Test-MtChiktMailMalwareScanned {
     <#
     .SYNOPSIS
-    Runs CISA.MS.EXO.10.1, CISA.MS.EXO.10.2 as partial technical evidence for DE.CM-4 of the Swiss ICT minimum standard 2023.
+    Runs CISA.MS.EXO.10.1, CISA.MS.EXO.10.2 as indicator technical evidence for DE.CM-4 of the Swiss ICT minimum standard 2023.
 
     .DESCRIPTION
-    A pass supports DE.CM-4 for Exchange Online mail: messages are scanned for malware and those that contain it are quarantined or dropped.
-    It covers mail only, not endpoints, file storage or other channels.
+    The returned malware-policy inventory includes an enabled default policy, and every policy identified as enabled by the Maester inventory helper has attachment file filtering enabled and the AdminOnlyAccessPolicy quarantine tag.
+    This is configuration metadata only, not proof that malware is detected, every recipient is covered, or messages are actually quarantined. The Maester helper infers enabled state from policy and rule metadata. No Control mapping or measure coverage.
 
     .LINK
     https://www.bacs.admin.ch/dam/en/sd-web/dJRSfIeFXoTP/ikt-minimalstandard-2023-en.pdf
     #>
     [MaesterTest(
         Id = 'MP.CHIKT.1014',
-        Title = 'Mail is scanned for malware and malware is quarantined (DE.CM-4)',
+        Title = 'Exchange malware-policy attachment filter and quarantine configuration (indicator) (DE.CM-4)',
         Product = 'exchange',
         Feature = 'anti-malware',
         Area = 'email-protection',
@@ -21,14 +21,13 @@ function Test-MtChiktMailMalwareScanned {
         UserImpact = 'Low',
         ImplementationCost = 'Low',
         Mitre = ('T1566.001', 'T1204.002'),
-        Control = 'ch-ikt-2023:DE.CM-4',
         Service = ('ExchangeOnline', 'Graph'),
-        Tag = ('CHIKT', 'CHIKT-Partial'),
+        Tag = ('CHIKT', 'CHIKT-Indicator'),
         Author = 'ekston'
     )]
     [CmdletBinding()]
     [OutputType([bool])]
     param()
 
-    Invoke-MtChiktBuiltInCheck -Id 'CISA.MS.EXO.10.1', 'CISA.MS.EXO.10.2' -Reading 'A pass supports DE.CM-4 for Exchange Online mail: messages are scanned for malware and those that contain it are quarantined or dropped. Scope: Exchange Online mail flow.'
+    Test-MtChiktMalwarePolicyMetadata
 }

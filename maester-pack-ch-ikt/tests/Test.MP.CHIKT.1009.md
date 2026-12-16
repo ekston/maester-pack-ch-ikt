@@ -1,16 +1,16 @@
-PR.AC-1 of the Swiss ICT minimum standard 2023 reads: "Establish a clearly defined procedure for granting and managing permissions and access data for users, devices and processes."
+PR.AC-7 of the Swiss ICT minimum standard 2023 reads: "Users, devices, and other assets are authenticated (e.g., single-factor, multi-factor) commensurate with the risk of the transaction (e.g., individuals' security and privacy risks and other organizational risks)."
 
-This test runs the built-in check [CIS.M365.5.2.3.5](https://maester.dev/docs/tests/CIS.M365.5.2.3.5) and reports the verdict under PR.AC-1. Link strength: **partial**. Scope: Microsoft Entra ID authentication methods policy.
+Reads the Graph authentication methods policy migration state and SMS/voice method configurations. CIS.M365.5.2.3.5 is a comparison only; it does not test email OTP or migration state. Link strength: **partial**. Scope: Microsoft Entra ID authentication methods policy.
 
-**What a pass supports.** A pass supports the access-data part of PR.AC-1 for Microsoft Entra ID: SMS, voice call and email one-time passcode are disabled in the authentication methods policy.
+**What a pass supports.** The tenant authentication methods policy reports migrationComplete, and its SMS and voice call configurations explicitly report disabled.
 
-**What it does not show.** It does not show the procedure for granting and managing permissions that PR.AC-1 asks for.
+**What it does not show.** Does not inspect email OTP, other authentication methods, actual sign-ins, external identity providers, or whether the institution's chosen authentication strength is proportionate to risk.
 
-**What a fail means.** At least one built-in check failed. Read its own result under **What Maester found**.
+**Non-pass.** Investigate means the migration state or one method does not match the reference predicate. Missing or malformed data is an error. Review the actual applicable authentication paths; not a finding against the entire measure.
 
 #### Remediation action
 
-Follow the remediation of [CIS.M365.5.2.3.5](https://maester.dev/docs/tests/CIS.M365.5.2.3.5).
+Review the modern and legacy authentication policy migration, affected populations, recovery, and alternative controls before changing settings.
 
 #### Related links
 

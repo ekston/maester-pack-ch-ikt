@@ -269,7 +269,6 @@
       "section": "Protect",
       "category": "PR.AC",
       "existingTests": [
-        "MP.CHIKT.1009",
         "MP.CHIKT.1010"
       ],
       "indicators": [],
@@ -343,7 +342,8 @@
         "MP.CHIKT.1001",
         "MP.CHIKT.1002",
         "MP.CHIKT.1003",
-        "MP.CHIKT.1004"
+        "MP.CHIKT.1004",
+        "MP.CHIKT.1009"
       ],
       "indicators": [],
       "candidates": [],
@@ -744,13 +744,14 @@
       "section": "Detect",
       "category": "DE.CM",
       "existingTests": [
-        "MP.CHIKT.1014",
         "MP.CHIKT.1015",
         "MP.CHIKT.1022",
         "MP.CHIKT.1023",
         "MP.CHIKT.1024"
       ],
-      "indicators": [],
+      "indicators": [
+        "MP.CHIKT.1014"
+      ],
       "candidates": [
         "CAND.endpoint-malware",
         "CAND.collaboration-malware"

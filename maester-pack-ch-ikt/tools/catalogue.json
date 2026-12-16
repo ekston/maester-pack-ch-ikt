@@ -144,19 +144,20 @@
     {
       "n": 1009,
       "fn": "WeakAuthMethodsDisabled",
-      "m": "PR.AC-1",
+      "m": "PR.AC-7",
       "s": "partial",
       "checks": [
         "CIS.M365.5.2.3.5"
       ],
       "scope": "Microsoft Entra ID authentication methods policy",
-      "title": "Weak authentication methods are disabled",
-      "clause": "management of access data",
-      "reading": "A pass supports the access-data part of PR.AC-1 for Microsoft Entra ID: SMS, voice call and email one-time passcode are disabled in the authentication methods policy.",
-      "notshown": "It does not show the procedure for granting and managing permissions that PR.AC-1 asks for.",
+      "title": "SMS and voice call disabled in migrated authentication methods policy",
+      "clause": "authentication commensurate with risk",
+      "reading": "The tenant authentication methods policy reports migrationComplete, and its SMS and voice call configurations explicitly report disabled.",
+      "notshown": "Does not inspect email OTP, other authentication methods, actual sign-ins, external identity providers, or whether the institution's chosen authentication strength is proportionate to risk.",
       "perm": [
         "Graph:Scope:Policy.Read.All"
-      ]
+      ],
+      "implementation": "guarded-auth-methods"
     },
     {
       "n": 1010,
@@ -230,16 +231,17 @@
       "n": 1014,
       "fn": "MailMalwareScanned",
       "m": "DE.CM-4",
-      "s": "partial",
+      "s": "indicator",
       "checks": [
         "CISA.MS.EXO.10.1",
         "CISA.MS.EXO.10.2"
       ],
       "scope": "Exchange Online mail flow",
-      "title": "Mail is scanned for malware and malware is quarantined",
-      "clause": "malware can be detected",
-      "reading": "A pass supports DE.CM-4 for Exchange Online mail: messages are scanned for malware and those that contain it are quarantined or dropped.",
-      "notshown": "It covers mail only, not endpoints, file storage or other channels."
+      "title": "Exchange malware-policy attachment filter and quarantine configuration (indicator)",
+      "clause": "mail protection configuration indicator",
+      "reading": "The returned malware-policy inventory includes an enabled default policy, and every policy identified as enabled by the Maester inventory helper has attachment file filtering enabled and the AdminOnlyAccessPolicy quarantine tag.",
+      "notshown": "This is configuration metadata only, not proof that malware is detected, every recipient is covered, or messages are actually quarantined. The Maester helper infers enabled state from policy and rule metadata. No Control mapping or measure coverage.",
+      "implementation": "guarded-malware-metadata"
     },
     {
       "n": 1015,

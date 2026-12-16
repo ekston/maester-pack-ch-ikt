@@ -43,6 +43,7 @@ def ps(s):
 tdir = os.path.join(pack, 'tests')
 os.makedirs(tdir, exist_ok=True)
 rows = []
+local_reviews = json.loads("{\"guarded-auth-methods\":{\"body\":\"Test-MtChiktMigratedSmsVoicePolicy\",\"sourceNote\":\"Reads the Graph authentication methods policy migration state and SMS/voice method configurations. CIS.M365.5.2.3.5 is a comparison only; it does not test email OTP or migration state.\",\"nonpass\":\"Investigate means the migration state or one method does not match the reference predicate. Missing or malformed data is an error. Review the actual applicable authentication paths; not a finding against the entire measure.\",\"remedy\":\"Review the modern and legacy authentication policy migration, affected populations, recovery, and alternative controls before changing settings.\"},\"guarded-malware-metadata\":{\"body\":\"Test-MtChiktMalwarePolicyMetadata\",\"sourceNote\":\"Reads the pinned Maester Get-MtExoThreatPolicyMalware inventory. CISA.MS.EXO.10.1 and .10.2 are comparison checks only: they evaluate EnableFileFilter and QuarantineTag, not observed detection.\",\"nonpass\":\"Investigate means the returned enabled policy metadata does not match the reference predicate. Missing default or malformed inventory is an error, never a pass. No regulatory non-conformity is inferred.\",\"remedy\":\"Review mail protection policies, recipient scope, external gateways and actual malware detection evidence with the messaging owner.\"}}")
 for t in cat['tests']:
     tid = 'MP.CHIKT.%d' % t['n']
     first = attrs[t['checks'][0]]
@@ -85,6 +86,8 @@ for t in cat['tests']:
         call = "    Invoke-MtChiktBuiltInCheck -Id %s -Reading '%s'\n" % (checks, reading)
     if t.get("implementation") == "guarded-app-consent":
         call = "    Test-MtChiktConsentRestriction\n"
+    if t.get('implementation') in local_reviews:
+        call = '    ' + local_reviews[t['implementation']]['body'] + '\n'
     fn = 'Test-MtChikt' + t['fn']
     source = 'https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf' if t['n'] >= 1018 else PDF_EN
     ps1 = ("function %s {\n    <#\n    .SYNOPSIS\n    Runs %s as %s technical evidence for %s of the Swiss ICT minimum standard 2023.\n\n"
@@ -109,8 +112,13 @@ for t in cat['tests']:
     if t.get("implementation") == "guarded-app-consent":
         md = re.sub(r"This test runs the built-in check[^\n]+", "This indicator reads the explicit default-user permission-grant policy collection through Microsoft Graph. The native [CIS.M365.5.1.5.1](https://maester.dev/docs/tests/CIS.M365.5.1.5.1) is a comparison only; its predicate excludes two named policies but does not establish the absence of other self-consent policies. Link strength: **indicator**. Scope: Microsoft Entra ID applications.", md)
         md = md.replace("At least one built-in check failed. Read its own result under **What Maester found**.", "Investigate means the collection contains another policy requiring review; it is not proof of unrestricted self-consent. Incomplete or malformed collection data and retrieval failures are errors, not passes.").replace("**What a fail means.**", "**Non-pass.**").replace("Follow the remediation of %s." % links, "Review the actual permission-grant policy definitions, default-user consent setting, existing grants and approved alternatives. Do not change settings merely to obtain a pass.")
+    if t.get('implementation') in local_reviews:
+        review = local_reviews[t['implementation']]
+        md = re.sub(r"This test runs the built-in check[^\n]+", review['sourceNote'] + ' Link strength: **%s**. Scope: %s.' % (t['s'], t['scope']), md)
+        md = re.sub(r"\*\*What a fail means\.\*\*[^\n]+", '**Non-pass.** ' + review['nonpass'], md)
+        md = re.sub(r"Follow the remediation of [^\n]+", review['remedy'], md)
     open(os.path.join(tdir, 'Test.%s.md' % tid), 'w', encoding='utf-8').write(md)
-    rows.append((t['m'], tid, t['title'], t['s'], t['scope'], ', '.join(t['checks']) + (' (comparison only; guarded Graph read)' if t.get('implementation') else '')))
+    rows.append((t['m'], tid, t['title'], t['s'], t['scope'], ', '.join(t['checks']) + (' (comparison only; guarded local read)' if t.get('implementation') in local_reviews else ' (comparison only; guarded Graph read)' if t.get('implementation') else '')))
 
 # coverage doc
 fw = json.load(open(os.path.join(tdir, 'frameworks', KEY + '.json'), encoding='utf-8'))
@@ -135,7 +143,7 @@ manifest = {
     "Guid": guid,
     "Name": "Swiss ICT minimum standard 2023, technical evidence",
     "Description": "Maps Maester checks to the Swiss IKT-Minimalstandard 2023: %d of 108 measures have a direct or partial test, all on the Microsoft 365 side. A result is technical evidence for the clause its test names; it never says that an organisation meets the standard, and it gives no maturity score. Not made, reviewed or endorsed by BACS or BWL." % len(covered),
-    "Version": "0.1.2-rc.2",
+    "Version": "0.1.2-rc.3",
     "Publisher": "ekston",
     "License": "MIT",
     "Homepage": REPO,

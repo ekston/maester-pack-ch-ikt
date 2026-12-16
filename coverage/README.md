@@ -2,7 +2,7 @@
 
 15 December 2026 · Maester 3.0.0 · **Research queue; selected candidates implemented in CH-IKT RC, not independently accepted.**
 
-This is a source-led work queue, not a benchmark, control verdict or maturity score. It is deliberately separate from released pack manifests and the Workbench assessment catalogue. The three packs now contain 44 test IDs. The BACS ledger enumerates all 108 measures; 9 currently have scoped mapped tests (21 test IDs), 5 tests are indicators. A candidate or an existing mapping is not evidence that a measure is satisfied. All ledger assessments default to not-assessed.
+This is a source-led work queue, not a benchmark, control verdict or maturity score. It is deliberately separate from released pack manifests and the Workbench assessment catalogue. The three packs now contain 44 test IDs. The BACS ledger enumerates all 108 measures; 9 currently have scoped mapped tests (20 test IDs), 6 tests are indicators. A candidate or an existing mapping is not evidence that a measure is satisfied. All ledger assessments default to not-assessed.
 
 ## Admission process
 
@@ -28,3 +28,5 @@ Prioritise DLP and mobile data boundaries, endpoint and mobile malware, applicat
 No requirement to connect additional services merely to make the run green. Inspect permissions and approval before connecting Teams, Purview, Fabric, or SharePoint; use Graph read-only alternatives where possible. Reports are internal; never commit a tenant report or raw findings to this repository. Only public check IDs and provisional mappings appear here.
 
 The B2B Direct Connect checks (CHBUND.1006/1007), device-code block (CHFINMA.1009), and trusted registration (CHFINMA.1010) extend the baseline beyond the original 27 candidate routes. No additional Graph scopes are required for the new FINMA or BUND checks. The Defender policy checks require both device inventory and configuration read scopes. Native Defender device-count helper can turn a collection problem into a skipped check; inspect the reason and validate connectivity.
+
+Independent review correction: 1014 now indicator; 1009 remapped to PR.AC-7. 44 total IDs unchanged. See validation/review-reconciliation.md.

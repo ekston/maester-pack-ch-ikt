@@ -8,7 +8,7 @@ This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It 
 
 | Pack directory | Code | Candidate version | Test IDs |
 |---|---|---|---:|
-| maester-pack-ch-ikt | CHIKT | 0.1.2-rc.2 | 26 |
+| maester-pack-ch-ikt | CHIKT | 0.1.2-rc.3 | 26 |
 | maester-pack-ch-bund | CHBUND | 0.1.2-rc.2 | 7 |
 | maester-pack-ch-finma | CHFINMA | 0.2.2-rc.1 | 11 |
 
@@ -37,3 +37,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 Upstream reference: [Maester 3.0.0 writing a pack](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/writing-a-pack.md#publishing-your-pack), [pack installation](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/index.md), [native validation command](https://github.com/maester365/maester/blob/3.0.0/powershell/public/packs/Test-MtPack.ps1).
 
 See [author review checkpoint](validation/author-review-checkpoint.md) and [44-row reviewer register](validation/review-register.json). Independent reviewer decisions remain pending.
+
+## Independent review follow-up
+
+The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No publication until blockers are resolved.

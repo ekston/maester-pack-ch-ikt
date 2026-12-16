@@ -6,7 +6,7 @@ Maps Maester checks to the Swiss [IKT-Minimalstandard 2023](https://www.bacs.adm
 
 ## What it covers
 
-9 of the standard's 108 measures have at least one direct or partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.DS-5, PR.PT-1, DE.CM-4. Five tests are indicators and count as no coverage. See [docs/coverage.md](docs/coverage.md) for every test, the clause it answers, its strength and its scope.
+9 of the standard's 108 measures have at least one direct or partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.DS-5, PR.PT-1, DE.CM-4. Six tests are indicators and count as no coverage. See [docs/coverage.md](docs/coverage.md) for every test, the clause it answers, its strength and its scope.
 
 **A measure with a test is not a measure that is covered.** Most measures are processes: a tenant setting shows that a control exists, not that the process behind it works.
 
@@ -16,7 +16,7 @@ Link strength, copied from the [NSM GP-IKT pack](https://github.com/alventech/ma
 - **Partial**: evidence for part of the clause, or a policy without its outcome on devices or accounts.
 - **Indicator**: points in a direction. No `Control`, tag `CHIKT-Indicator`, not counted.
 
-Every test runs existing Maester built-in checks through `Invoke-MtTest -Id` and reports their verdict under the Swiss measure, so the pack does not re-implement CIS, CISA or DISA logic. A test is skipped, not failed, when a built-in check is skipped for a missing licence or connection.
+Most tests reuse native Maester checks through `Invoke-MtTest -Id`; guarded local checks are used where the native predicate is insufficient. A native Failed is a failure of the specific benchmark predicate, not a finding against the Swiss measure. A test is skipped, not failed, when a built-in check is skipped for a missing licence or connection.
 
 ## What it does not cover
 
@@ -60,3 +60,7 @@ Nine additional wrappers cover mobile data transfer, app encryption, collaborati
 ### Consent indicator correction (0.1.2-rc.2)
 
 MP.CHIKT.1016 now uses the same guarded default-role consent predicate as CH-FINMA.1008, with a separate local helper so either pack installs independently. It remains an indicator only. The narrower native CIS predicate is retained as a comparison. No new permissions or tenant writes. See validation gates before release.
+
+### Source-review correction (0.1.2-rc.3)
+
+1019–1026 and other existing IDs unchanged. MP.CHIKT.1009 now checks migration state and SMS/voice only, mapped to PR.AC-7; email OTP is explicitly out of scope. 1014 is an unmapped indicator of attachment-filter/quarantine metadata with an empty/default-policy guard. No new scopes. Six indicators and 20 partial tests; nine measures remain mapped. Code changes reopen targeted live acceptance. See the review reconciliation.
