@@ -38,3 +38,5 @@ Expansion RC: 44 Swiss test rows (26 CH-IKT, 7 CH-BUND, 11 CH-FINMA). The two ne
 CH-FINMA RC adds four reference checks, including two guarded local reads. No additional Graph scopes or DNS/network access; Exchange read roles for the DKIM inventory are needed. Independent review and runtime gates remain.
 
 CH-IKT RC2 aligns the consent indicator with the guarded FINMA default-role predicate. No ID or coverage-count changes; targeted live retest required.
+
+For release preparation and review, see [publication checklist](PUBLICATION.md) and [independent reviewer brief](validation/independent-review.md). The current source is a development candidate, not a published stable release.

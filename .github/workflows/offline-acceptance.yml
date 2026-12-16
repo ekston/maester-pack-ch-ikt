@@ -38,3 +38,17 @@ jobs:
         with:
           persist-credentials: false
       - run: pwsh -NoProfile -File validation/offline-powershell.ps1
+
+  native-pack-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Maester module
+        shell: pwsh
+        run: Install-Module Maester -RequiredVersion 3.0.0 -Repository PSGallery -Scope CurrentUser -Force -ErrorAction Stop
+      - name: Validate with the native pack scanner (no tenant)
+        shell: pwsh
+        run: ./validation/native-pack-scan.ps1

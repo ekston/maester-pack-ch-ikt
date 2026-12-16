@@ -1,0 +1,37 @@
+# Publication candidate — Swiss Maester
+
+16 December 2026 · development branch `consolidate/swiss-maester` · draft PR #1
+
+This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It is not a compliance assessment. The first publication should be an explicitly labelled preview for review, not a stable claim of validated coverage. The release stays on the existing monorepo. Do not move the original CH-IKT v0.1.0 tag.
+
+## Candidate content
+
+| Pack directory | Code | Candidate version | Test IDs |
+|---|---|---|---:|
+| maester-pack-ch-ikt | CHIKT | 0.1.2-rc.2 | 26 |
+| maester-pack-ch-bund | CHBUND | 0.1.2-rc.1 | 7 |
+| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.1 | 11 |
+
+Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares the guarded consent predicate with CH-FINMA 1008. CH-BUND and CH-IKT support selected, scoped technical evidence; CH-FINMA describes provisional reference ambitions. 44 test rows do not mean 44 distinct configuration observations or full coverage.
+
+## Acceptance checklist
+
+- [x] Original combined 44-ID installed run (15 Dec): zero execution errors; six skipped; not all predicates exercised.
+- [x] Consent correction passed structure, generation and offline mocks (run 5); documentation checkpoint passed run 7.
+- [ ] Native `Test-MtPack` scan for all three directories at the candidate commit; inspect findings, risk, warnings and digest. New CI job is required but not yet a passing result.
+- [ ] Targeted installed-pack retest of CH-IKT 1016 after the correction. Compare with CH-FINMA 1008, not a forced green verdict.
+- [ ] Document six unexercised predicates with reason, synthetic/native or suitable lab exercise, or explicitly retain the limitation for preview; no tenant changes solely for validation.
+- [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record.
+- [ ] Check the authoritative German federal source clauses, applicability and version. No implied general Swiss obligation.
+- [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.
+- [ ] Update companion catalogue with all new IDs and indicator labels; test actual desktop browsers and saved-project migration. Update draft article only once the baseline is accepted.
+
+## Review / distribution sequence
+
+1. Freeze a specific commit, not a moving branch. Share its source archive with reviewers; include limitations. Keep the draft PR open during review.
+2. Once gates are satisfied, merge reviewed changes. Create a uniquely named immutable GitHub release/tag (suggested monorepo tag `swiss-maester-v0.9.0-rc.1` for a preview only; verify actual prerelease versions and registry selection first). Do not move historical tags. The connector does not provide release creation; use GitHub UI or gh CLI after approval.
+3. Verify local install and documented repository/folder install paths against Maester 3.0.0. Pack manifests are at the roots of their respective directories. The tag/release selector must be tested: do not assume a repository-level release name equals each manifest version. Maester enforces a cooldown for new remote releases; do not instruct users to bypass it.
+4. On [Maester Packs](https://packs.maester.cloud/publish), sign in as repository administrator. Select the repository and then the specific pack folder, Check, inspect findings, and Publish. Repeat for all three directories. The index is optional and separate from installing from GitHub. Do not list an unreviewed stable release.
+5. Publish the article and companion links when approved. Preview and stable labels must be explicit.
+
+Upstream reference: [Maester 3.0.0 writing a pack](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/writing-a-pack.md#publishing-your-pack), [pack installation](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/index.md), [native validation command](https://github.com/maester365/maester/blob/3.0.0/powershell/public/packs/Test-MtPack.ps1).
