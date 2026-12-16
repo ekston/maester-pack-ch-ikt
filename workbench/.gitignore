@@ -1,0 +1,11 @@
+# Keep local assessment data and test artefacts out of this public directory.
+*.json
+!catalogue.json
+!fixtures/projected-result-2x.json
+!fixtures/projected-result-3x.json
+*.csv
+*.png
+*.zip
+__pycache__/
+.venv/
+test-results/
