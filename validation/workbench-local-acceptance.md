@@ -1,6 +1,6 @@
 # Workbench 0.6-rc.1 — local acceptance
 
-Catalogue 0.4.0; 0.5 browser regression checkpoint was a99c8c8/run 45. The new persistence workflow needs fresh browser acceptance. The packs remain frozen at e403c97, not reinstalled.
+Catalogue 0.4.0; 0.5 browser regression checkpoint was a99c8c8/run 45. 0.6 browser acceptance passed all seven jobs in [run 53](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49889252070), b85f4fd. Local-file import/export was tested; autosave/restore was tested on loopback HTTP, not guaranteed on file URLs. The packs remain frozen at e403c97, not reinstalled.
 
 1. Download [workbench/index.html](https://github.com/ekston/maester-pack-ch-ikt/blob/consolidate/swiss-maester/workbench/index.html) using GitHub's Download raw file control, and open the downloaded local HTML in your desktop browser (prefer actual Safari on macOS if available). No web server.
 2. Import the existing combined RC5 Maester JSON, locally. Expected: 44 uniquely identified tests, 65 prompts across all three selected profiles; 12 Passed, 4 Failed, 22 Investigate, 6 Skipped, no errors. No need for a new tenant run. Scope selection is not legal applicability.
