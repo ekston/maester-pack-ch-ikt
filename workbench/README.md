@@ -4,6 +4,8 @@ Download index.html and open it locally. Use **Try demo** for a fictional assess
 
 In the demo, open **Evidence to revisit**, assign an owner, and apply. The evidence warning remains until a reviewer explicitly acknowledges the observations. Review queues overlap. Technical results and review decisions are separate. A profile does not establish legal applicability or compliance.
 
+This preview uses its own catalogue label, 0.2.0-preview07.1, so the Workbench on the publication branch rejects its projects instead of migrating them as one of its numbered catalogues.
+
 ## Automated checks
 
 Changes to workbench files or the workflow trigger Linux Chromium, Firefox, and WebKit. Preview and RC branches named workbench/preview-* and workbench/rc-* also test stable Chrome and Edge on Windows Server 2025 and WebKit on macOS 26 (Intel). Tags beginning workbench-v and pushes with [workbench-full] in the head commit message select the full matrix. Manual dispatch is available after the workflow reaches the default branch.
