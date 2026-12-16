@@ -1,23 +1,23 @@
 # Enable Microsoft 365 unified audit ingestion
 
-**Advisory reference ambition; partial technical evidence.** Not a FINMA requirement or approved institutional policy.
+**Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved.** Not a FINMA requirement or approved institutional policy.
 
 **Regulatory relevance:** [FINMA Circular 2023/1](https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en), margin nos. 65. Confirm FINMA 2023/1 entity scope and proportionality in margins 2 and 19–21. Margin 65 concerns timely detection and logging; no universal product or retention duration is prescribed.
 
 **Rationale:** Without audit ingestion, activity evidence for detection and response may be unavailable.
 
-## Independent corroboration
+## Candidate sources (corroboration not established)
 
 - [CISA MS.SECURITYSUITE.5.1v1 (March 2026)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/securitysuite.html#mssecuritysuite51v1): Specifically recommends enabling unified audit logging (supersedes MS.EXO.17.1).
 - [CIS M365 Foundations v7.0.0 §3.1.1](https://www.cisecurity.org/benchmark/microsoft_365): Requires the Microsoft 365 audit log search to be enabled; the associated native check reads unified audit ingestion.
 
-Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0.
+Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0.
 
 **Scope:** Tenant-level unified audit ingestion flag via Exchange Online.
 
 **Limitations:** Does not prove event completeness, actual event arrival, SIEM forwarding, retention, monitoring, or timely detection. See manual logging worksheet.
 
-**Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict.
+**Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict.
 
 #### Remediation action
 

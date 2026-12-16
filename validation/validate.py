@@ -21,10 +21,14 @@ for pack in sorted(root.glob('maester-pack-*')):
         body=f.read_text();i=f.stem.removeprefix('Test.');assert i.startswith('MP.'+m['Code']+'.') and i not in ids;ids.add(i)
         assert re.search(r"Id = '"+re.escape(i)+"'",body)
         match=re.search(r"Control = '([^']+)'",body)
-        if m['Code']=='CHIKT' and 'CHIKT-Indicator' in body: assert match is None
+        if (m['Code']=='CHIKT' and 'CHIKT-Indicator' in body) or (m['Code']=='CHFINMA' and 'CHFINMA-EvidenceLead' in body): assert match is None
         else: assert match and match[1] in controls
         assert '%TestResult%' in f.with_suffix('.md').read_text()
         assert not re.search(r'\b(?:Set|New|Remove|Update|Add)-Mg\w+|Invoke-MgGraphRequest\s+-Method\s+(?:POST|PATCH|DELETE|PUT)',body,re.I)
+    if m['Code']=='CHFINMA':
+        assert len(tests)==11 and len(controls)==7
+        leads={f.stem.removeprefix('Test.') for f in tests if 'CHFINMA-EvidenceLead' in f.read_text()}
+        assert leads=={f'MP.CHFINMA.{n}' for n in range(1004,1008)}
     if m['Code']=='CHIKT':
         assert len(tests)==26 and len(controls)==108
         assert {i for i in ids if i.startswith('MP.CHIKT.')}=={f'MP.CHIKT.{n}' for n in range(1001,1027)}

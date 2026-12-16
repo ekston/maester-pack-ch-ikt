@@ -229,12 +229,12 @@
       "action": "Review the Purview Audit status and the underlying read of Get-AdminAuditLogConfig; enable ingestion through an approved change if missing, then verify representative events arrive and are searchable.",
       "category": "Logging and monitoring",
       "origin": "derived-reference-ambition",
-      "evidence": "partial",
-      "admission": "provisional",
-      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0.",
+      "evidence": "indicator",
+      "admission": "unadmitted-evidence-lead",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0.",
       "applicability": "Confirm FINMA 2023/1 entity scope and proportionality in margins 2 and 19–21. Margin 65 concerns timely detection and logging; no universal product or retention duration is prescribed.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: source lineage and predicate require review"
+      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved"
     },
     {
       "id": "1005",
@@ -282,12 +282,12 @@
       "action": "Review the default and other remote domains in Exchange Admin Center, Mail flow. Verify business justification for any enabled domain and the separate outbound spam policies, transport and inbox rules.",
       "category": "Data protection",
       "origin": "derived-reference-ambition",
-      "evidence": "partial",
-      "admission": "provisional",
-      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts.",
+      "evidence": "indicator",
+      "admission": "unadmitted-evidence-lead",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts.",
       "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: source lineage and predicate require review",
+      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved",
       "implementation": "guarded-remote-domain"
     },
     {
@@ -337,12 +337,12 @@
       "action": "Review SharePoint Admin Center, Policies > Sharing. Restrict the tenant ceiling and decide site-level restrictions and guest provisioning; test access and existing links before changing production.",
       "category": "External collaboration",
       "origin": "derived-reference-ambition",
-      "evidence": "partial",
-      "admission": "provisional",
-      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
+      "evidence": "indicator",
+      "admission": "unadmitted-evidence-lead",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
       "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: source lineage and predicate require review",
+      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved",
       "implementation": "graph-sharing-ceiling"
     },
     {
@@ -392,12 +392,12 @@
       "action": "If the upper bound is inconclusive, read the OneDrive slider in SharePoint Admin Center > Policies > Sharing and record its value in the Workbench; do not change it solely to satisfy this check. Decide whether external collaboration belongs in managed SharePoint sites.",
       "category": "External collaboration",
       "origin": "derived-reference-ambition",
-      "evidence": "partial",
-      "admission": "provisional",
-      "independence": "Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
+      "evidence": "indicator",
+      "admission": "unadmitted-evidence-lead",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
       "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: source lineage and predicate require review",
+      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved",
       "implementation": "graph-onedrive-bound"
     },
     {

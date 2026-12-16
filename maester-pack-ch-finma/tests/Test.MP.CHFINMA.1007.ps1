@@ -1,7 +1,7 @@
 function Test-MtChfinmaOneDriveSharing {
     <#
     .SYNOPSIS
-    Advisory reference ambition: Restrict OneDrive sharing to existing guests or internal users.
+    Unadmitted evidence lead: Restrict OneDrive sharing to existing guests or internal users.
     .DESCRIPTION
     Informed by FINMA 2023/1 margin nos. 64, 76, 78; not a regulatory prescription.
     .LINK
@@ -9,7 +9,7 @@ function Test-MtChfinmaOneDriveSharing {
     #>
     [MaesterTest(
         Id = 'MP.CHFINMA.1007',
-        Title = 'Restrict OneDrive sharing to existing guests or internal users (reference ambition)',
+        Title = 'Restrict OneDrive sharing to existing guests or internal users (unadmitted evidence lead)',
         Product = 'sharepoint',
         Feature = 'external-sharing',
         Area = 'external-access',
@@ -18,9 +18,8 @@ function Test-MtChfinmaOneDriveSharing {
         UserImpact = 'High',
         ImplementationCost = 'Medium',
         Mitre = ('T1213.002', 'T1530'),
-        Control = 'ch-finma-reference:OD-SHARING',
         Service = 'Graph',
-        Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-Partial'),
+        Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-EvidenceLead'),
         Author = 'ekston',
         Permission = 'Graph:Scope:SharePointTenantSettings.Read.All'
     )]

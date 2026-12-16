@@ -21,26 +21,6 @@
       "Category": "Identity and access"
     },
     {
-      "Id": "AUDIT-INGEST",
-      "Section": "Reference ambition",
-      "Category": "Logging and monitoring"
-    },
-    {
-      "Id": "MAIL-FORWARD",
-      "Section": "Reference ambition",
-      "Category": "Data protection"
-    },
-    {
-      "Id": "SPO-SHARING",
-      "Section": "Reference ambition",
-      "Category": "External collaboration"
-    },
-    {
-      "Id": "OD-SHARING",
-      "Section": "Reference ambition",
-      "Category": "External collaboration"
-    },
-    {
       "Id": "APP-CONSENT",
       "Section": "Reference ambition",
       "Category": "Workload identities"

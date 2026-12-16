@@ -1,7 +1,7 @@
 function Test-MtChfinmaSharePointSharing {
     <#
     .SYNOPSIS
-    Advisory reference ambition: Disable anonymous SharePoint sharing at tenant level.
+    Unadmitted evidence lead: Disable anonymous SharePoint sharing at tenant level.
     .DESCRIPTION
     Informed by FINMA 2023/1 margin nos. 64, 76, 78; not a regulatory prescription.
     .LINK
@@ -9,7 +9,7 @@ function Test-MtChfinmaSharePointSharing {
     #>
     [MaesterTest(
         Id = 'MP.CHFINMA.1006',
-        Title = 'Disable anonymous SharePoint sharing at tenant level (reference ambition)',
+        Title = 'Disable anonymous SharePoint sharing at tenant level (unadmitted evidence lead)',
         Product = 'sharepoint',
         Feature = 'external-sharing',
         Area = 'external-access',
@@ -18,9 +18,8 @@ function Test-MtChfinmaSharePointSharing {
         UserImpact = 'Medium',
         ImplementationCost = 'Medium',
         Mitre = ('T1213.002', 'T1530'),
-        Control = 'ch-finma-reference:SPO-SHARING',
         Service = 'Graph',
-        Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-Partial'),
+        Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-EvidenceLead'),
         Author = 'ekston',
         Permission = 'Graph:Scope:SharePointTenantSettings.Read.All'
     )]
