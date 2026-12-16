@@ -18,6 +18,7 @@ try:
         page.on('request',lambda r:requests.append(r.url))
         page.on('dialog',lambda d:d.accept())
         page.goto(url)
+        assert not page.locator('#resume').is_visible() and not page.locator('#forget').is_visible()
         def upload(page,id,obj):
             page.locator('#'+id).set_input_files({'name':'fixture.json','mimeType':'application/json','buffer':json.dumps(obj).encode()})
         def report(at='2026-12-16T10:00:00Z',result='Passed'):
@@ -25,6 +26,7 @@ try:
         upload(page,'reportFile',report());page.get_by_text('Imported 1 uniquely identifiable',exact=False).wait_for()
         assert page.evaluate("localStorage.getItem('swiss-maester.assurance-project.v1')") is None
         page.locator('#remember').check();page.get_by_text('Saved on this browser',exact=False).wait_for()
+        assert page.locator('#forget').is_visible() and not page.locator('#resume').is_visible()
         def edit(page,owner):
             page.get_by_role('button',name='Evidence & decisions').click()
             page.get_by_role('textbox',name='Search').fill('actual encryption')
