@@ -43,7 +43,10 @@ cat=read(root/'workbench/catalogue.json');cids=[x['id'] for x in cat['items']];a
 for i in cat['items']:
     for t in i['tests']:
         if t.startswith(('MP.CHBUND.','MP.CHFINMA.')) or (t.startswith('MP.CHIKT.') and (root/'maester-pack-ch-ikt').exists()):assert t in ids,t
-assert {t for i in cat['items'] if i['pack']=='CH-IKT' for t in i['tests']}=={f'MP.CHIKT.{n}' for n in range(1001,1018)}
+assert {t for i in cat['items'] for t in i['tests']}==ids==set(cat['testMetadata'])
+assert len(cids)==65 and len(ids)==44
 with tempfile.TemporaryDirectory() as tmp:
-    p=Path(tmp)/'workbench';shutil.copytree(root/'workbench',p);subprocess.run([sys.executable,str(p/'build.py')],check=True,capture_output=True);assert (p/'index.html').read_bytes()==(root/'workbench/index.html').read_bytes()
+    p=Path(tmp)/'workbench';shutil.copytree(root/'workbench',p)
+    for pack in root.glob('maester-pack-*'):shutil.copytree(pack,Path(tmp)/pack.name)
+    subprocess.run([sys.executable,str(p/'build.py')],check=True,capture_output=True);assert (p/'index.html').read_bytes()==(root/'workbench/index.html').read_bytes()
 print(f'PASS Workbench: {len(cids)} stable review IDs, linked local tests, deterministic HTML build.')
