@@ -29,3 +29,7 @@ CHBUND.1003–1005 now require migrationComplete before a matching modern policy
 ## Scope guard tranche
 
 Pinned native CIS scope helper explicitly ignores user/group and all-app exclusions; CISA legacy and privileged MFA predicates also ignore several narrowing conditions. Both packs now share a conservative post-pass guard for eight CA predicates and PIM. Potentially matching policies with exclusions (including legitimate emergency access) return Investigate, not automatic failure. Candidate detection deliberately over-approximates native matches, so unrelated candidates can cause review; no claim of effective policy simulation. Native result text retained. Empty or incomplete privileged inventory cannot establish a pass. Selected CH-IKT native reference non-matches become Investigate, not Swiss clause failures. Further review should test guard candidate completeness, metadata shape, actual policy scope and alternative designs. Mocks added; CI and actual runtime pending.
+
+## FINMA admission boundary
+
+1004–1007 are now unmapped evidence leads, not admitted reference ambitions. Their observations remain accessible without counting towards reference-profile coverage. Seven provisional ambitions remain; no stable admission inferred. The source and exact clause review still needs access to the official CIS benchmark. No tenant data used.

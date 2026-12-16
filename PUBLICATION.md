@@ -45,3 +45,5 @@ The previously frozen 04190ed remains a valid technical checkpoint, not the publ
 CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Verify documented Graph beta read and actual installed execution before preview.
 
 RC4 CH-IKT and RC2 CH-FINMA add shared conservative CA/PIM guards; offline and live acceptance pending. Scope guard is not effective policy simulation; potentially relevant exclusions require manual review.
+
+CH-FINMA RC2 now distinguishes seven provisional ambitions from four unadmitted evidence leads (1004–1007); these have no Control mapping and are excluded from the reference framework. All eleven technical IDs remain discoverable. This is not stable source admission.

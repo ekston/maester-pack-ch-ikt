@@ -44,3 +44,5 @@ For release preparation and review, see [publication checklist](PUBLICATION.md) 
 Source-review RC3 changes two CH-IKT checks (1009 and 1014); prior 04190ed remains the tested baseline. RC3 targeted runtime acceptance pending.
 
 Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication checklist for current versions.
+
+CH-FINMA RC2 contains seven provisional ambitions and four explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.

@@ -1,16 +1,16 @@
 # Reference-source acceptance ledger
 
-16 December 2026. This is an author-side review ledger, not independent approval. All 11 reference objectives remain provisional. A successful runtime result does not establish source independence.
+16 December 2026. This is an author-side review ledger, not independent approval. Seven reference objectives remain provisional; four (1004–1007) are unadmitted evidence leads, excluded from the reference framework. A successful runtime result does not establish source independence.
 
 | Objective | Source pair | Remaining release gate |
 |---|---|---|
 | MP.CHFINMA.1001 | CISA MS.AAD.3.6v1 (June 2023) + ASD ISM-1872 rev. 2 and ISM-1682 rev. 4 (September 2026) | Confirm exact recommendation scope, source lineage and alternatives independently. |
 | MP.CHFINMA.1002 | CISA MS.AAD.1.1v1 (June 2023) + ASD ISM-1919 rev. 1 (September 2026) | Confirm exact recommendation scope, source lineage and alternatives independently. |
 | MP.CHFINMA.1003 | CISA MS.AAD.7.4v1 (June 2023) + ASD ISM-1649 rev. 1 (June 2025) | Confirm exact recommendation scope, source lineage and alternatives independently. |
-| MP.CHFINMA.1004 | CISA MS.SECURITYSUITE.5.1v1 (March 2026) + CIS M365 Foundations v7.0.0 §3.1.1 | Obtain official licensed CIS clause and establish recommendation-level lineage; hold stable admission if not established. |
-| MP.CHFINMA.1005 | CISA MS.EXO.1.1v2 (March 2025) + CIS M365 Foundations v7.0.0 §6.2.1 | Obtain official licensed CIS clause and establish recommendation-level lineage; hold stable admission if not established. |
-| MP.CHFINMA.1006 | CISA MS.SHAREPOINT.1.1v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.3 | Obtain official licensed CIS clause and establish recommendation-level lineage; hold stable admission if not established. |
-| MP.CHFINMA.1007 | CISA MS.SHAREPOINT.1.2v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.4 (L2) | Obtain official licensed CIS clause and establish recommendation-level lineage; hold stable admission if not established. |
+| MP.CHFINMA.1004 | CISA MS.SECURITYSUITE.5.1v1 (March 2026) + CIS M365 Foundations v7.0.0 §3.1.1 | Obtain official licensed CIS clause and establish recommendation-level lineage; unadmitted evidence lead; no Control mapping. |
+| MP.CHFINMA.1005 | CISA MS.EXO.1.1v2 (March 2025) + CIS M365 Foundations v7.0.0 §6.2.1 | Obtain official licensed CIS clause and establish recommendation-level lineage; unadmitted evidence lead; no Control mapping. |
+| MP.CHFINMA.1006 | CISA MS.SHAREPOINT.1.1v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.3 | Obtain official licensed CIS clause and establish recommendation-level lineage; unadmitted evidence lead; no Control mapping. |
+| MP.CHFINMA.1007 | CISA MS.SHAREPOINT.1.2v1 (June 2023) + CIS M365 Foundations v7.0.0 §7.2.4 (L2) | Obtain official licensed CIS clause and establish recommendation-level lineage; unadmitted evidence lead; no Control mapping. |
 | MP.CHFINMA.1008 | CISA MS.AAD.5.2v1, restrictive option + ASD ISM-2137 rev. 0 (September 2026) | Confirm exact recommendation scope, source lineage and alternatives independently. |
 | MP.CHFINMA.1009 | CISA MS.AAD.3.9v1 (February 2025) + ASD ISM-2140 rev. 0 (September 2026) | Confirm exact recommendation scope, source lineage and alternatives independently. |
 | MP.CHFINMA.1010 | CISA MS.AAD.3.8v1 (June 2023) + ASD ISM-1920 rev. 1 (September 2026) | Confirm exact recommendation scope, source lineage and alternatives independently. |
