@@ -1,16 +1,16 @@
 PR.DS-1 of the Swiss ICT minimum standard 2023 reads: "Ensure that stored data is protected (against violations of confidentiality, integrity and availability)."
 
-This test runs the built-in check [MT.1246](https://maester.dev/docs/tests/MT.1246) and reports its verdict under PR.DS-1. Link strength: **partial**. Scope: Intune Android app protection policies.
+Reads targeted Android policies via Graph beta with explicit assignment, encryption and waiver checks. MT.1246 is a comparison only. Link strength: **partial**. Scope: Intune Android app protection policies.
 
-**What a pass supports.** At least one assigned Android policy requires app-data encryption without waiving it when the device reports encryption.
+**What a pass supports.** At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, explicitly requires app data encryption and explicitly does not waive it when device encryption is enabled.
 
-**What it does not show.** Does not prove encryption on all devices or effective app coverage; device encryption or other architecture may be an accepted alternative.
+**What it does not show.** Does not establish effective encryption or app and population coverage. Device encryption may be an accepted alternative; legacy default policies are not inspected.
 
-**What a fail means.** The native reference predicate was not met. This is not a finding against the whole Swiss measure. Review applicability, actual configuration and alternative controls with the owner.
+**Non-pass.** Investigate means no sufficiently evidenced matching policy was found. A missing encryption waiver or contradictory assignment signals cannot establish a pass. Collection failures are errors.
 
 #### Remediation action
 
-Review [MT.1246](https://maester.dev/docs/tests/MT.1246) and the organisation's policy before changing settings.
+Review effective encryption and the approved treatment of managed and unmanaged devices.
 
 #### Related links
 

@@ -1,16 +1,16 @@
 PR.DS-1 of the Swiss ICT minimum standard 2023 reads: "Ensure that stored data is protected (against violations of confidentiality, integrity and availability)."
 
-This test runs the built-in check [MT.1240](https://maester.dev/docs/tests/MT.1240) and reports its verdict under PR.DS-1. Link strength: **partial**. Scope: Intune iOS app protection policies.
+Reads targeted iOS policies via Graph beta with explicit assignment and encryption-mode checks. MT.1240 is a comparison only. Link strength: **partial**. Scope: Intune iOS app protection policies.
 
-**What a pass supports.** At least one assigned iOS policy configures an accepted app-data encryption mode.
+**What a pass supports.** At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals and an explicit accepted app-data encryption mode.
 
-**What it does not show.** Does not prove effective encryption on all devices or protection while unlocked; accepted modes differ and require risk review.
+**What it does not show.** Does not establish effective device encryption, app or population coverage, or protection while unlocked. Accepted modes differ; legacy default policies are not inspected.
 
-**What a fail means.** The native reference predicate was not met. This is not a finding against the whole Swiss measure. Review applicability, actual configuration and alternative controls with the owner.
+**Non-pass.** Investigate means no sufficiently evidenced matching policy was found. Missing or contradictory assignment signals cannot establish a pass. Collection failures are errors.
 
 #### Remediation action
 
-Review [MT.1240](https://maester.dev/docs/tests/MT.1240) and the organisation's policy before changing settings.
+Review effective app and device encryption, population scope and the risk basis for the mode.
 
 #### Related links
 

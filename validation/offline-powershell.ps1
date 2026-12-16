@@ -248,3 +248,61 @@ Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Known bu
 $script:caPolicies += [pscustomobject]@{id='session';state='enabled';conditions=@{users=@{includeUsers=@('All')}};grantControls=$null}
 Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Unrelated session-only policy'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."
+# Second-tranche predicate corrections: synthetic data only.
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktSharedMailboxAccounts.ps1"
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktTargetedMamPolicy.ps1"
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktCollaborationAttachments.ps1"
+function Get-MtExo { [CmdletBinding()]param([string]$Request); if($Request -eq 'EXOSharedMailbox'){$script:mailboxes}elseif($Request -eq 'AtpPolicyForO365'){$script:atp}else{throw 'Unexpected EXO request'} }
+function Invoke-MtGraphRequest { [CmdletBinding()]param([string]$RelativeUri,[string[]]$UniqueId,[string[]]$Select); if($RelativeUri -ne 'users'){throw 'Unexpected endpoint'}; $script:mailboxUsers }
+$id1='00000000-0000-0000-0000-000000000001'
+$id2='00000000-0000-0000-0000-000000000002'
+$script:mailboxes=@(@{ExternalDirectoryObjectId=$id1},@{ExternalDirectoryObjectId=$id2})
+$script:mailboxUsers=@(@{id=$id1;accountEnabled=$false},@{id=$id2;accountEnabled=$false})
+Assert-Equal (Test-MtChiktSharedMailboxAccounts) $true 'Complete disabled shared mailbox accounts'
+$script:mailboxUsers[1].accountEnabled=$true
+Assert-Equal (Test-MtChiktSharedMailboxAccounts) $false 'Enabled shared mailbox account'
+$script:mailboxUsers[1].accountEnabled=$null
+Assert-Throws {Test-MtChiktSharedMailboxAccounts} 'Missing account state'
+$script:mailboxUsers=@(@{id=$id1;accountEnabled=$false})
+Assert-Throws {Test-MtChiktSharedMailboxAccounts} 'Incomplete directory response'
+$script:mailboxUsers=@(@{id=$id1;accountEnabled=$false},@{id=$id1;accountEnabled=$false})
+Assert-Throws {Test-MtChiktSharedMailboxAccounts} 'Duplicate directory response'
+$script:mailboxes=@()
+Assert-Equal (Test-MtChiktSharedMailboxAccounts) $null 'No shared mailboxes'
+Assert-Equal $script:detail.SkippedBecause 'Custom' 'Empty mailbox skip'
+$script:atp=@(@{EnableATPForSPOTeamsODB=$true;EnableSafeDocs=$false;AllowSafeDocsOpen=$true})
+Assert-Equal (Test-MtChiktCollaborationAttachments) $true 'Safe Attachments independent of Safe Docs'
+$script:atp[0].EnableATPForSPOTeamsODB=$false
+Assert-Equal (Test-MtChiktCollaborationAttachments) $false 'Safe Attachments off'
+$script:atp=@(@{EnableSafeDocs=$true})
+Assert-Throws {Test-MtChiktCollaborationAttachments} 'Missing ATP setting'
+$script:atp=@()
+Assert-Throws {Test-MtChiktCollaborationAttachments} 'Missing ATP policy'
+$script:responses=@{}
+foreach($platform in @('iOS','Android')){
+    $endpoint=if($platform -eq 'iOS'){'/beta/deviceAppManagement/iosManagedAppProtections'}else{'/beta/deviceAppManagement/androidManagedAppProtections'}
+    $uri=$endpoint+'?$expand=assignments'
+    $policy=@{id='synthetic';isAssigned=$true;assignments=@(@{target=@{'@odata.type'='#microsoft.graph.groupAssignmentTarget';groupId=$id1}});allowedOutboundDataTransferDestinations='managedApps';allowedOutboundClipboardSharingLevel='managedApps';saveAsBlocked=$true;dataBackupBlocked=$true;appDataEncryptionType='whenDeviceLocked';encryptAppData=$true;disableAppEncryptionIfDeviceEncryptionIsEnabled=$false}
+    $script:responses[$uri]=@{value=@($policy)}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $true "Matching $platform transfer"
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $true "Matching $platform encryption"
+    $policy.isAssigned=$false
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Contradictory assignment'
+    $policy.isAssigned=$true
+    $policy.assignments=@(@{target=@{'@odata.type'='#microsoft.graph.exclusionGroupAssignmentTarget';groupId=$id1}})
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Exclusion-only target'
+    $policy.assignments=@(@{target=@{'@odata.type'='#microsoft.graph.groupAssignmentTarget';groupId=$id1}})
+    $policy.saveAsBlocked=$null
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Missing transfer setting'
+    if($platform -eq 'Android'){
+        $policy.Remove('disableAppEncryptionIfDeviceEncryptionIsEnabled')
+        Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $null 'Missing waiver cannot pass'
+        $policy.disableAppEncryptionIfDeviceEncryptionIsEnabled=$true
+        Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $null 'Explicit waiver cannot pass'
+    }
+    $script:responses[$uri]=@{value=@();'@odata.nextLink'='https://example.invalid'+$endpoint}
+    Assert-Throws {Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer} 'Untrusted pagination URL'
+    $script:responses[$uri]=@{value=@()}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Empty MAM inventory is investigate'
+}
+Write-Host 'PASS: second-tranche CH-IKT predicate mocks'

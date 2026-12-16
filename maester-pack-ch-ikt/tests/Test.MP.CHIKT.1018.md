@@ -1,16 +1,16 @@
 PR.DS-5 of the Swiss ICT minimum standard 2023 reads: "Ensure that appropriate action has been taken to prevent data leaks."
 
-This test runs the built-in check [MT.1239](https://maester.dev/docs/tests/MT.1239) and reports its verdict under PR.DS-5. Link strength: **partial**. Scope: Intune iOS app protection policies.
+Reads targeted iOS policies via Graph beta with explicit assignment and setting checks. MT.1239 is a comparison only. Link strength: **partial**. Scope: Intune iOS app protection policies.
 
-**What a pass supports.** At least one assigned iOS policy restricts outbound transfer and clipboard sharing, blocks Save As and app backup.
+**What a pass supports.** At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.
 
-**What it does not show.** Does not establish all users, apps, exclusions, assignments or effective protection. Validate approved transfers and alternative controls.
+**What it does not show.** Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.
 
-**What a fail means.** The native reference predicate was not met. This is not a finding against the whole Swiss measure. Review applicability, actual configuration and alternative controls with the owner.
+**Non-pass.** Investigate means no sufficiently evidenced matching policy was found. Missing or contradictory assignment signals cannot establish a pass. Collection failures are errors.
 
 #### Remediation action
 
-Review [MT.1239](https://maester.dev/docs/tests/MT.1239) and the organisation's policy before changing settings.
+Review app and population assignments, allowed data destinations and alternative controls.
 
 #### Related links
 

@@ -189,10 +189,11 @@
         "CIS.M365.1.2.2"
       ],
       "scope": "Exchange Online shared mailboxes and their Entra ID accounts",
-      "title": "Sign-in to shared mailboxes is blocked",
+      "title": "Sign-in blocked for all returned shared mailbox accounts",
       "clause": "identities allocated to individuals",
-      "reading": "A pass supports PR.AC-6 for Exchange Online: the accounts behind shared mailboxes cannot sign in, so they cannot become identities shared by several people.",
-      "notshown": "It does not show that every other identity belongs to one authenticated individual or process."
+      "reading": "Every enumerated Exchange Online shared mailbox resolves to exactly one Entra user with accountEnabled explicitly false.",
+      "notshown": "Does not establish that other identities are individually assigned, or that delegated access and existing sessions are appropriate.",
+      "implementation": "guarded-shared-mailbox"
     },
     {
       "n": 1012,
@@ -298,13 +299,14 @@
         "MT.1239"
       ],
       "scope": "Intune iOS app protection policies",
-      "title": "iOS managed app data transfer is restricted",
+      "title": "Matching targeted iOS app data transfer policy exists",
       "clause": "data leakage prevention",
-      "reading": "At least one assigned iOS policy restricts outbound transfer and clipboard sharing, blocks Save As and app backup.",
-      "notshown": "Does not establish all users, apps, exclusions, assignments or effective protection. Validate approved transfers and alternative controls.",
+      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
+      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
-      ]
+      ],
+      "implementation": "guarded-mam-ios-transfer"
     },
     {
       "n": 1019,
@@ -315,13 +317,14 @@
         "MT.1245"
       ],
       "scope": "Intune Android app protection policies",
-      "title": "Android managed app data transfer is restricted",
+      "title": "Matching targeted Android app data transfer policy exists",
       "clause": "data leakage prevention",
-      "reading": "At least one assigned Android policy restricts outbound transfer and clipboard sharing, blocks Save As and app backup.",
-      "notshown": "Does not establish all users, apps, exclusions, assignments or effective protection. Validate approved transfers and alternative controls.",
+      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
+      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
-      ]
+      ],
+      "implementation": "guarded-mam-android-transfer"
     },
     {
       "n": 1020,
@@ -332,13 +335,14 @@
         "MT.1240"
       ],
       "scope": "Intune iOS app protection policies",
-      "title": "iOS managed app data encryption is configured",
+      "title": "Matching targeted iOS app encryption policy exists",
       "clause": "stored-data confidentiality",
-      "reading": "At least one assigned iOS policy configures an accepted app-data encryption mode.",
-      "notshown": "Does not prove effective encryption on all devices or protection while unlocked; accepted modes differ and require risk review.",
+      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals and an explicit accepted app-data encryption mode.",
+      "notshown": "Does not establish effective device encryption, app or population coverage, or protection while unlocked. Accepted modes differ; legacy default policies are not inspected.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
-      ]
+      ],
+      "implementation": "guarded-mam-ios-encryption"
     },
     {
       "n": 1021,
@@ -349,13 +353,14 @@
         "MT.1246"
       ],
       "scope": "Intune Android app protection policies",
-      "title": "Android managed app data encryption is configured",
+      "title": "Matching targeted Android app encryption policy exists",
       "clause": "stored-data confidentiality",
-      "reading": "At least one assigned Android policy requires app-data encryption without waiving it when the device reports encryption.",
-      "notshown": "Does not prove encryption on all devices or effective app coverage; device encryption or other architecture may be an accepted alternative.",
+      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, explicitly requires app data encryption and explicitly does not waive it when device encryption is enabled.",
+      "notshown": "Does not establish effective encryption or app and population coverage. Device encryption may be an accepted alternative; legacy default policies are not inspected.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
-      ]
+      ],
+      "implementation": "guarded-mam-android-encryption"
     },
     {
       "n": 1022,
@@ -366,10 +371,11 @@
         "CIS.M365.2.1.5"
       ],
       "scope": "Microsoft 365 ATP policy for SharePoint, OneDrive and Teams",
-      "title": "Safe Attachments and Safe Documents configuration matches reference",
+      "title": "Collaboration Safe Attachments tenant setting is enabled",
       "clause": "malware detection capability",
-      "reading": "The single returned ATP policy matches collaboration Safe Attachments and two additional Safe Documents settings.",
-      "notshown": "Failure may be due only to Safe Documents. Inspect individual fields. Does not prove actual scanning, coverage or detection effectiveness."
+      "reading": "Exactly one returned Microsoft 365 ATP policy explicitly enables Safe Attachments for SharePoint, OneDrive and Teams.",
+      "notshown": "Does not test Safe Documents, actual scanning, item-level coverage, licence eligibility for every user or malware detection effectiveness.",
+      "implementation": "guarded-collaboration-attachments"
     },
     {
       "n": 1023,

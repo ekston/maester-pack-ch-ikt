@@ -1,16 +1,16 @@
 DE.CM-4 of the Swiss ICT minimum standard 2023 reads: "Ensure that malware can be detected."
 
-This test runs the built-in check [CIS.M365.2.1.5](https://maester.dev/docs/tests/CIS.M365.2.1.5) and reports its verdict under DE.CM-4. Link strength: **partial**. Scope: Microsoft 365 ATP policy for SharePoint, OneDrive and Teams.
+Reads the pinned Maester ATP policy inventory and evaluates only EnableATPForSPOTeamsODB. CIS.M365.2.1.5 is a comparison only because it also evaluates Safe Documents. Link strength: **partial**. Scope: Microsoft 365 ATP policy for SharePoint, OneDrive and Teams.
 
-**What a pass supports.** The single returned ATP policy matches collaboration Safe Attachments and two additional Safe Documents settings.
+**What a pass supports.** Exactly one returned Microsoft 365 ATP policy explicitly enables Safe Attachments for SharePoint, OneDrive and Teams.
 
-**What it does not show.** Failure may be due only to Safe Documents. Inspect individual fields. Does not prove actual scanning, coverage or detection effectiveness.
+**What it does not show.** Does not test Safe Documents, actual scanning, item-level coverage, licence eligibility for every user or malware detection effectiveness.
 
-**What a fail means.** The native reference predicate was not met. This is not a finding against the whole Swiss measure. Review applicability, actual configuration and alternative controls with the owner.
+**Non-pass.** A fail means the observed collaboration setting is explicitly false. Missing, malformed or non-singleton policy data is an error; unavailable licence or service can be skipped by Maester.
 
 #### Remediation action
 
-Review [CIS.M365.2.1.5](https://maester.dev/docs/tests/CIS.M365.2.1.5) and the organisation's policy before changing settings.
+Review collaboration Safe Attachments, service prerequisites, licence coverage and actual malware detection evidence.
 
 #### Related links
 

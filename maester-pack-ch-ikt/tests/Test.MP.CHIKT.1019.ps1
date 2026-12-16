@@ -1,18 +1,18 @@
 function Test-MtChiktAndroidAppDataBoundary {
     <#
     .SYNOPSIS
-    Runs MT.1245 as partial technical evidence for PR.DS-5 of the Swiss ICT minimum standard 2023.
+    Collects guarded local configuration evidence for PR.DS-5 of the Swiss ICT minimum standard 2023.
 
     .DESCRIPTION
-    At least one assigned Android policy restricts outbound transfer and clipboard sharing, blocks Save As and app backup.
-    Does not establish all users, apps, exclusions, assignments or effective protection. Validate approved transfers and alternative controls.
+    At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.
+    Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.
 
     .LINK
     https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf
     #>
     [MaesterTest(
         Id = 'MP.CHIKT.1019',
-        Title = 'Android managed app data transfer is restricted (PR.DS-5)',
+        Title = 'Matching targeted Android app data transfer policy exists (PR.DS-5)',
         Product = 'intune',
         Feature = 'app-protection',
         Area = 'data-protection',
@@ -29,5 +29,5 @@ function Test-MtChiktAndroidAppDataBoundary {
     [OutputType([bool])]
     param()
 
-    Invoke-MtChiktBuiltInCheck -Id 'MT.1245' -Reading 'At least one assigned Android policy restricts outbound transfer and clipboard sharing, blocks Save As and app backup. Scope: Intune Android app protection policies.'
+    Test-MtChiktTargetedMamPolicy -Platform Android -Setting Transfer
 }

@@ -1,18 +1,18 @@
 function Test-MtChiktAndroidAppDataEncryption {
     <#
     .SYNOPSIS
-    Runs MT.1246 as partial technical evidence for PR.DS-1 of the Swiss ICT minimum standard 2023.
+    Collects guarded local configuration evidence for PR.DS-1 of the Swiss ICT minimum standard 2023.
 
     .DESCRIPTION
-    At least one assigned Android policy requires app-data encryption without waiving it when the device reports encryption.
-    Does not prove encryption on all devices or effective app coverage; device encryption or other architecture may be an accepted alternative.
+    At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, explicitly requires app data encryption and explicitly does not waive it when device encryption is enabled.
+    Does not establish effective encryption or app and population coverage. Device encryption may be an accepted alternative; legacy default policies are not inspected.
 
     .LINK
     https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf
     #>
     [MaesterTest(
         Id = 'MP.CHIKT.1021',
-        Title = 'Android managed app data encryption is configured (PR.DS-1)',
+        Title = 'Matching targeted Android app encryption policy exists (PR.DS-1)',
         Product = 'intune',
         Feature = 'app-protection',
         Area = 'data-protection',
@@ -29,5 +29,5 @@ function Test-MtChiktAndroidAppDataEncryption {
     [OutputType([bool])]
     param()
 
-    Invoke-MtChiktBuiltInCheck -Id 'MT.1246' -Reading 'At least one assigned Android policy requires app-data encryption without waiving it when the device reports encryption. Scope: Intune Android app protection policies.'
+    Test-MtChiktTargetedMamPolicy -Platform Android -Setting Encryption
 }

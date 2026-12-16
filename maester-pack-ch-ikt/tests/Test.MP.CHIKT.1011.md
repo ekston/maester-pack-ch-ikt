@@ -1,16 +1,16 @@
 PR.AC-6 of the Swiss ICT minimum standard 2023 reads: "Ensure that digital identities are allocated to unambiguously authenticated individuals or processes."
 
-This test runs the built-in check [CIS.M365.1.2.2](https://maester.dev/docs/tests/CIS.M365.1.2.2) and reports the verdict under PR.AC-6. Link strength: **partial**. Scope: Exchange Online shared mailboxes and their Entra ID accounts.
+Reads the pinned Maester shared mailbox inventory and checks corresponding Graph user IDs and accountEnabled values. CIS.M365.1.2.2 is a comparison only. Link strength: **partial**. Scope: Exchange Online shared mailboxes and their Entra ID accounts.
 
-**What a pass supports.** A pass supports PR.AC-6 for Exchange Online: the accounts behind shared mailboxes cannot sign in, so they cannot become identities shared by several people.
+**What a pass supports.** Every enumerated Exchange Online shared mailbox resolves to exactly one Entra user with accountEnabled explicitly false.
 
-**What it does not show.** It does not show that every other identity belongs to one authenticated individual or process.
+**What it does not show.** Does not establish that other identities are individually assigned, or that delegated access and existing sessions are appropriate.
 
-**What a fail means.** At least one built-in check failed. Read its own result under **What Maester found**.
+**Non-pass.** A fail means an explicitly enabled account was found in the complete matched inventory. No shared mailboxes is skipped; unresolved or malformed data is an error.
 
 #### Remediation action
 
-Follow the remediation of [CIS.M365.1.2.2](https://maester.dev/docs/tests/CIS.M365.1.2.2).
+Review shared mailbox identities, permitted delegation and unresolved directory accounts.
 
 #### Related links
 
