@@ -1,7 +1,7 @@
 """Synthetic RC5 inventory and v0.3 migration; actual file URL, multiple engines.
 No live tenant data. CI uses fictional IDs, outcomes and metadata.
 """
-import json, os
+import csv, json, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 p=Path(__file__).parent
@@ -57,7 +57,33 @@ with sync_playwright() as pw:
     assert page.locator('tbody tr').count()==6
     page.get_by_role('button',name='Run history').click()
     assert all(v in page.locator('#content').inner_text() for v in c['baseline']['packs'].values())
+    # Focus on non-pass verdicts, including a previously passed test now missing.
+    page.get_by_role('button',name='New',exact=True).click()
+    statuses=['Passed','Failed','Investigate','Skipped','NotRun','Error','Passed']
+    testrows=[{'Id':f'MP.CHIKT.{1001+i}','Title':f'Filter fixture {i}','Result':status} for i,status in enumerate(statuses)]
+    first={'TenantId':'fictional-filter','ExecutedAt':'2026-12-16T11:00:00Z','Tests':testrows}
+    upload('reportFile',first)
+    page.get_by_text('Imported 7 uniquely identifiable test rows.',exact=False).wait_for()
+    upload('reportFile',{**first,'ExecutedAt':'2026-12-16T12:00:00Z','Tests':testrows[:-1]})
+    page.get_by_text('Imported 6 uniquely identifiable test rows.',exact=False).wait_for()
+    page.get_by_role('button',name='Technical findings').click()
+    verdict=page.get_by_label('Verdict filter')
+    verdict.select_option('NonPassed')
+    assert page.locator('tbody tr').count()==6
+    assert page.locator('tbody tr').filter(has_text='Not observed (last: Passed)').count()==1
+    assert page.locator('tbody tr').filter(has=page.get_by_text('Passed',exact=True)).count()==0
+    with page.expect_download() as d:
+        page.get_by_role('button',name='Export CSV').click()
+    exported=list(csv.reader(Path(d.value.path()).read_text().splitlines()))
+    assert len(exported)==7 and {r[0] for r in exported[1:]}=={r['Id'] for r in testrows[1:]}
+    page.get_by_role('textbox',name='Search').fill('Filter fixture 2')
+    assert page.locator('tbody tr').count()==1
+    page.get_by_role('textbox',name='Search').fill('')
+    verdict.select_option('Passed')
+    assert page.locator('tbody tr').count()==1
+    verdict.select_option('')
+    assert page.locator('tbody tr').count()==7
     assert not errs,errs
     assert not [x for x in requests if x.startswith(('http:','https:'))],requests
     browser.close()
-print('PASS '+engine+': actual file URL, 44 rows, 65 prompts, 0.3 migration, closed action retained, classification search, pack provenance, no external HTTP or JS errors')
+print('PASS '+engine+': actual file URL, 44 rows, 65 prompts, 0.3 migration, closed action retained, classification search, pack provenance, non-pass filter and CSV, no external HTTP or JS errors')
