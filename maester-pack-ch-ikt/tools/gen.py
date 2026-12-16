@@ -96,6 +96,10 @@ for t in cat['tests']:
         fn, ', '.join(t['checks']), t['s'], t['m'], t['reading'], t['notshown'], source, ',\n'.join(lines), param, call)
     if t.get("implementation") == "guarded-app-consent":
         ps1 = ps1.replace("Runs CIS.M365.5.1.5.1 as indicator technical evidence for DE.CM-7 of the Swiss ICT minimum standard 2023.", "Reads the default-user consent policy as an indicator associated with DE.CM-7 of the Swiss ICT minimum standard 2023.")
+    if t.get('implementation') == 'guarded-auth-methods':
+        ps1 = ps1.replace("Runs CIS.M365.5.2.3.5 as partial technical evidence for PR.AC-7 of the Swiss ICT minimum standard 2023.", "Reads authentication policy migration and SMS/voice method state as partial technical evidence for PR.AC-7 of the Swiss ICT minimum standard 2023.")
+    if t.get('implementation') == 'guarded-malware-metadata':
+        ps1 = ps1.replace("Runs CISA.MS.EXO.10.1, CISA.MS.EXO.10.2 as indicator technical evidence for DE.CM-4 of the Swiss ICT minimum standard 2023.", "Reads Exchange malware-policy metadata as an unmapped indicator associated with DE.CM-4 of the Swiss ICT minimum standard 2023.")
     open(os.path.join(tdir, 'Test.%s.ps1' % tid), 'w', encoding='utf-8').write(ps1)
     links = ', '.join('[%s](https://maester.dev/docs/tests/%s)' % (c, c) for c in t['checks'])
     md = ("%s of the Swiss ICT minimum standard 2023 reads: \"%s\"\n\n"

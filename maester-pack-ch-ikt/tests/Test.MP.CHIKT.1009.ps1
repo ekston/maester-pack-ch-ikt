@@ -1,7 +1,7 @@
 function Test-MtChiktWeakAuthMethodsDisabled {
     <#
     .SYNOPSIS
-    Runs CIS.M365.5.2.3.5 as partial technical evidence for PR.AC-7 of the Swiss ICT minimum standard 2023.
+    Reads authentication policy migration and SMS/voice method state as partial technical evidence for PR.AC-7 of the Swiss ICT minimum standard 2023.
 
     .DESCRIPTION
     The tenant authentication methods policy reports migrationComplete, and its SMS and voice call configurations explicitly report disabled.

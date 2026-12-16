@@ -1,7 +1,7 @@
 function Test-MtChiktMailMalwareScanned {
     <#
     .SYNOPSIS
-    Runs CISA.MS.EXO.10.1, CISA.MS.EXO.10.2 as indicator technical evidence for DE.CM-4 of the Swiss ICT minimum standard 2023.
+    Reads Exchange malware-policy metadata as an unmapped indicator associated with DE.CM-4 of the Swiss ICT minimum standard 2023.
 
     .DESCRIPTION
     The returned malware-policy inventory includes an enabled default policy, and every policy identified as enabled by the Maester inventory helper has attachment file filtering enabled and the AdminOnlyAccessPolicy quarantine tag.

@@ -148,4 +148,41 @@ Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'
 $script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id FAKE -Result Failed)
 $script:chiktRows['OTHER']=@(New-SyntheticChiktRow -Id OTHER -Result Error)
 Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE,OTHER -Reading 'Synthetic evidence'} 'CHIKT collection error must not be hidden by a failure'
+# Source-review corrections: migration and malware-policy metadata
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktMigratedSmsVoicePolicy.ps1"
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktMalwarePolicyMetadata.ps1"
+$authUri='/v1.0/policies/authenticationMethodsPolicy'
+$smsUri="$authUri/authenticationMethodConfigurations/sms"
+$voiceUri="$authUri/authenticationMethodConfigurations/voice"
+$script:responses[$authUri]=@{policyMigrationState='migrationComplete'}
+$script:responses[$smsUri]=@{id='Sms';state='disabled'}
+$script:responses[$voiceUri]=@{id='Voice';state='disabled'}
+Assert-Equal (Test-MtChiktMigratedSmsVoicePolicy) $true 'Both methods disabled; migrated'
+$script:responses[$authUri].policyMigrationState='migrationInProgress'
+Assert-Equal (Test-MtChiktMigratedSmsVoicePolicy) $null 'Legacy migration incomplete'
+Assert-Equal $script:detail.Investigate $true 'Migration review flag'
+$script:responses[$authUri].policyMigrationState='migrationComplete'
+$script:responses[$smsUri].state='enabled'
+Assert-Equal (Test-MtChiktMigratedSmsVoicePolicy) $null 'SMS enabled'
+$script:responses[$smsUri].state='disabled'
+$script:responses[$voiceUri]=@{}
+Assert-Throws {Test-MtChiktMigratedSmsVoicePolicy} 'Missing voice data'
+$script:responses[$authUri]=@{}
+Assert-Throws {Test-MtChiktMigratedSmsVoicePolicy} 'Missing migration state'
+function Get-MtExoThreatPolicyMalware { [CmdletBinding()]param(); if($script:malwareError){throw 'Inventory denied'}; $script:malwarePolicies }
+$script:malwareError=$false
+$script:malwarePolicies=@([pscustomobject]@{IsEnabled=$true;IsDefault=$true;EnableFileFilter=$true;QuarantineTag='AdminOnlyAccessPolicy'})
+Assert-Equal (Test-MtChiktMalwarePolicyMetadata) $true 'Default malware metadata matched'
+$script:malwarePolicies[0].EnableFileFilter=$false
+Assert-Equal (Test-MtChiktMalwarePolicyMetadata) $null 'File filter not enabled'
+Assert-Equal $script:detail.Investigate $true 'Filter review flag'
+$script:malwarePolicies[0].EnableFileFilter=$true
+$script:malwarePolicies[0].QuarantineTag='DifferentPolicy'
+Assert-Equal (Test-MtChiktMalwarePolicyMetadata) $null 'Other quarantine tag'
+$script:malwarePolicies[0].IsDefault=$false
+Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Default missing'
+$script:malwarePolicies=@()
+Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Empty inventory'
+$script:malwareError=$true
+Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Inventory access denied'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."
