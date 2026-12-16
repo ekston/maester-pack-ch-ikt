@@ -1,3 +1,19 @@
+function Test-MtChbundAllDirectConnectTargetsBlocked {
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param($setting)
+    if ($setting -isnot [System.Collections.IDictionary]) { return $false }
+    foreach ($axis in @('usersAndGroups','applications')) {
+        $expected = if ($axis -eq 'usersAndGroups') { 'AllUsers' } else { 'AllApplications' }
+        $expectedType = if ($axis -eq 'usersAndGroups') { 'user' } else { 'application' }
+        $config = $setting[$axis]
+        if ($config -isnot [System.Collections.IDictionary] -or $config['accessType'] -ne 'blocked') { return $false }
+        $targets = @($config['targets'])
+        if ($targets.Count -ne 1 -or $null -eq $targets[0] -or $targets[0]['target'] -ne $expected -or $targets[0]['targetType'] -ne $expectedType) { return $false }
+    }
+    return $true
+}
+
 function Test-MtChbundDirectConnectBlock {
     [CmdletBinding()]
     [OutputType([bool])]
@@ -6,24 +22,11 @@ function Test-MtChbundDirectConnectBlock {
     # Conservative sufficient predicate: both axes block their complete population.
     # Null partner settings inherit the default. A missing field is not evidence of inheritance.
     $property = 'b2bDirectConnect' + $Direction
-    $allBlocked = {
-        param($setting)
-        if ($setting -isnot [System.Collections.IDictionary]) { return $false }
-        foreach ($axis in @('usersAndGroups','applications')) {
-            $expected = if ($axis -eq 'usersAndGroups') { 'AllUsers' } else { 'AllApplications' }
-            $expectedType = if ($axis -eq 'usersAndGroups') { 'user' } else { 'application' }
-            $config = $setting[$axis]
-            if ($config -isnot [System.Collections.IDictionary] -or $config['accessType'] -ne 'blocked') { return $false }
-            $targets = @($config['targets'])
-            if ($targets.Count -ne 1 -or $null -eq $targets[0] -or $targets[0]['target'] -ne $expected -or $targets[0]['targetType'] -ne $expectedType) { return $false }
-        }
-        return $true
-    }
     $default = Invoke-MgGraphRequest -Method GET -Uri '/v1.0/policies/crossTenantAccessPolicy/default' -OutputType Hashtable -ErrorAction Stop
     if ($default -isnot [System.Collections.IDictionary] -or -not $default.Contains($property) -or $null -eq $default[$property]) {
         throw 'Cross-tenant default response lacks the requested B2B Direct Connect setting.'
     }
-    $defaultBlocked = & $allBlocked $default[$property]
+    $defaultBlocked = Test-MtChbundAllDirectConnectTargetsBlocked -Setting $default[$property]
     $uri = '/v1.0/policies/crossTenantAccessPolicy/partners'
     $visited = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     $partnerIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
@@ -40,7 +43,7 @@ function Test-MtChbundDirectConnectBlock {
             }
             if (-not $partner.Contains($property)) { throw 'Partner response lacks requested Direct Connect setting.' }
             $effective = if ($null -eq $partner[$property]) { $default[$property] } else { $partner[$property] }
-            if (-not (& $allBlocked $effective)) { $review++ }
+            if (-not (Test-MtChbundAllDirectConnectTargetsBlocked -Setting $effective)) { $review++ }
         }
         $uri = $page['@odata.nextLink']
         if ($uri) {

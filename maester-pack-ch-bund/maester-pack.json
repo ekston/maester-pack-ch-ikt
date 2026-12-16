@@ -4,7 +4,7 @@
   "Guid": "2534adf0-4184-4fa7-a361-0b5cc722312a",
   "Name": "Swiss federal M365 directives, selected technical evidence",
   "Description": "Unreleased selected AR009 checks, including B2B Direct Connect. Community project, not endorsed by the Confederation; no compliance or maturity verdict.",
-  "Version": "0.1.2-rc.1",
+  "Version": "0.1.2-rc.2",
   "Publisher": "ekston",
   "License": "MIT",
   "RequiresMaester": "=3.0.0",

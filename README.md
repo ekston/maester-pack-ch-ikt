@@ -5,7 +5,7 @@ A community project for Swiss Microsoft 365 architects and security teams. Indep
 | Pack | Code | Assessment mode | Current version | Tests |
 | --- | --- | --- | --- | ---: |
 | [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.2 | 26 |
-| [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.1 | 7 |
+| [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.2 | 7 |
 | [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.1 | 11 |
 
 **Release candidate, not a stable public release.** The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.

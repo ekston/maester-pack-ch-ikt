@@ -1,6 +1,6 @@
 # Swiss federal Microsoft 365 directives – technical evidence for Maester
 
-**Unpublished release candidate 0.1.2-rc.1.** Not made, reviewed, or endorsed by the Swiss Confederation. AR009 applies to its defined federal office automation tenants and providers. Outside that scope this is a voluntary reference, not a Swiss legal obligation.
+**Unpublished release candidate 0.1.2-rc.2.** Not made, reviewed, or endorsed by the Swiss Confederation. AR009 applies to its defined federal office automation tenants and providers. Outside that scope this is a voluntary reference, not a Swiss legal obligation.
 
 This selected subset includes seven tests (one built-in wrapper and six Graph-based checks) mapped to four AR009/Annex 1 clauses. Each is partial evidence. No full-document coverage or compliance score is claimed. E031 and AR015 are research inputs for later increments; their requirements are not assessed by this scaffold.
 
@@ -23,3 +23,5 @@ See [coverage](docs/coverage.md), [evidence routes](docs/evidence-routes.md), [v
 Generate the catalogue-derived files using `python3 tools/generate.py`. The catalogue JSON is now the source for the generator. Sources are cited, not reproduced; English descriptions are paraphrases. MIT licence for original code, not for government source documents.
 
 The B2B Direct Connect checks inspect the default policy and every paginated configured partner in both directions. They use a deliberately conservative sufficient condition (both complete populations blocked); a narrower policy is Investigate rather than an inferred violation. Annex 1 table 11 distinguishes Direct Connect from B2B collaboration and permits anonymous Teams meetings. No new Graph scopes are requested. The official German PDF text was retrieved; page-image retrieval failed, and source visual review remains a release gate.
+
+RC2 replaces two dynamic local script-block invocations with a named helper. The evidence predicate and permissions are unchanged. Native scanner and offline tests must be rerun; confirm both directions in a targeted installed-pack run.

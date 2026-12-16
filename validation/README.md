@@ -49,3 +49,7 @@ The 44-ID installed-pack baseline at commit `da1c7ac` was executed in a developm
 ## 16 December acceptance checkpoint
 
 Consent RC2 passed all three offline acceptance jobs ([run 5](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49792781166)). See [FINMA source acceptance ledger](../maester-pack-ch-finma/docs/source-acceptance.md) for the outstanding recommendation-level review and six unexercised predicates. No stable admission or publication yet.
+
+## Native pack scan — 16 December
+
+Run 9 validated all three manifests and 44 IDs with no errors or warnings. CH-IKT and CH-FINMA were Low risk, no findings. CH-BUND was Medium due to two DynamicCode findings (invoking a locally defined script block). RC2 replaces those calls with a named function without changing the predicate. Native scan, offline tests and targeted installed-pack B2B checks remain required for RC2. No tenant writes or new permissions.

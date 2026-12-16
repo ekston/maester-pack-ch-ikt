@@ -9,7 +9,7 @@ This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It 
 | Pack directory | Code | Candidate version | Test IDs |
 |---|---|---|---:|
 | maester-pack-ch-ikt | CHIKT | 0.1.2-rc.2 | 26 |
-| maester-pack-ch-bund | CHBUND | 0.1.2-rc.1 | 7 |
+| maester-pack-ch-bund | CHBUND | 0.1.2-rc.2 | 7 |
 | maester-pack-ch-finma | CHFINMA | 0.2.2-rc.1 | 11 |
 
 Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares the guarded consent predicate with CH-FINMA 1008. CH-BUND and CH-IKT support selected, scoped technical evidence; CH-FINMA describes provisional reference ambitions. 44 test rows do not mean 44 distinct configuration observations or full coverage.
@@ -18,8 +18,8 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 
 - [x] Original combined 44-ID installed run (15 Dec): zero execution errors; six skipped; not all predicates exercised.
 - [x] Consent correction passed structure, generation and offline mocks (run 5); documentation checkpoint passed run 7.
-- [ ] Native `Test-MtPack` scan for all three directories at the candidate commit; inspect findings, risk, warnings and digest. New CI job is required but not yet a passing result.
-- [ ] Targeted installed-pack retest of CH-IKT 1016 after the correction. Compare with CH-FINMA 1008, not a forced green verdict.
+- [ ] Native `Test-MtPack` scan for all three directories at the candidate commit; inspect findings, risk, warnings and digest. Run 9 passed at 9fe5f5c; CH-IKT and CH-FINMA Low with no findings, CH-BUND Medium with two DynamicCode findings. RC2 replaces dynamic script blocks with named helper; repeat scan.
+- [ ] Targeted installed-pack retest of CH-IKT 1016 and CH-BUND 1006/1007 after corrections. Compare with CH-FINMA 1008, not a forced green verdict.
 - [ ] Document six unexercised predicates with reason, synthetic/native or suitable lab exercise, or explicitly retain the limitation for preview; no tenant changes solely for validation.
 - [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record.
 - [ ] Check the authoritative German federal source clauses, applicability and version. No implied general Swiss obligation.
