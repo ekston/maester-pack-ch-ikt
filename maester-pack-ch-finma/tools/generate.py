@@ -20,6 +20,7 @@ for r in rows:
     if r['license']: metadata['License']=vals(r['license'])
     if r['permission']: metadata['Permission']=vals(r['permission'])
     body={'guarded-remote-domain':'Test-MtChfinmaRemoteDomainForwarding','graph-sharing-ceiling':'Test-MtChfinmaSharingCeiling -Workload SharePoint','graph-onedrive-bound':'Test-MtChfinmaSharingCeiling -Workload OneDrive','guarded-app-consent':'Test-MtChfinmaConsentRestriction','guarded-dkim-config':'Test-MtChfinmaDkimConfiguration'}.get(r.get('implementation'),f'Invoke-MtChfinmaReferenceCheck -Id {q(r["check"])}')
+    if lead and not r.get('implementation'): body += ' -EvidenceLead'
     ps=f"function Test-MtChfinma{r['fn']} {{\n    <#\n    .SYNOPSIS\n    Advisory reference ambition: {title}.\n    .DESCRIPTION\n    Informed by FINMA 2023/1 margin nos. {margins}; not a regulatory prescription.\n    .LINK\n    {c['regulatory_source']['url']}\n    #>\n    [MaesterTest(\n"+',\n'.join(f'        {a} = {b}' for a,b in metadata.items())+f"\n    )]\n    [CmdletBinding()]\n    [OutputType([bool])]\n    param()\n\n    {body}\n}}\n"
     if lead: ps=ps.replace('Advisory reference ambition:', 'Unadmitted evidence lead:')
     (p/f'tests/Test.{id}.ps1').write_text(ps)

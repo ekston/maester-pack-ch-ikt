@@ -11,7 +11,7 @@ function Test-MtChfinmaSharingCeiling {
         return $null
     }
     $actual = $data['sharingCapability']
-    $detail = "Observed SharePoint tenant sharingCapability = $actual via Microsoft Graph. Reference ambition only."
+    $detail = "Observed SharePoint tenant sharingCapability = $actual via Microsoft Graph. Unadmitted evidence lead only; no reference-profile mapping."
     if ($Workload -eq 'SharePoint') {
         if ($actual -ne 'externalUserAndGuestSharing') {
             Add-MtTestResultDetail -Result "$detail Anonymous sharing is not permitted by the tenant ceiling. Individual links and access were not inspected."
@@ -21,7 +21,7 @@ function Test-MtChfinmaSharingCeiling {
         return $null
     }
     if ($actual -in @('disabled','existingExternalUserSharingOnly')) {
-        Add-MtTestResultDetail -Result "$detail Microsoft documents that OneDrive cannot be more permissive than SharePoint. The OneDrive upper bound meets the reference ambition. Inferred evidence; the separate OneDrive setting was not read."
+        Add-MtTestResultDetail -Result "$detail Microsoft documents that OneDrive cannot be more permissive than SharePoint. The OneDrive upper bound meets the technical comparison predicate. Inferred evidence; the separate OneDrive setting was not read."
         return $true
     }
     Add-MtTestResultDetail -Result "$detail The upper bound is too permissive to establish OneDrive's actual ceiling. Its separate setting may be stricter. Inspect the OneDrive slider in SharePoint Admin Center > Policies > Sharing and record evidence. This is unresolved evidence, not a detected OneDrive deviation." -Investigate

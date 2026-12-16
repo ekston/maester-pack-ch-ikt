@@ -1,7 +1,7 @@
 {
   "Framework": "ch-finma-reference",
   "Name": "Community CH-FINMA reference hardening profile (not the FINMA circular)",
-  "Version": "0.2.1",
+  "Version": "0.2.2",
   "Url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
   "Note": "IDs are community reference objectives, not regulatory clauses. No FINMA coverage or compliance percentage.",
   "Requirements": [

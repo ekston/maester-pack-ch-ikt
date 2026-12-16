@@ -236,4 +236,15 @@ Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic
 Assert-Equal $script:detail.Investigate $true 'Guard investigation flag'
 $script:chiktRows['CISA.MS.AAD.1.1']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.1.1 -Result Failed)
 Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic') $null 'Scoped native failure is review'
+# Register-security-information uses the native Graph URN, not a display name.
+$script:caPolicies=@([pscustomobject]@{id='reg';state='enabled';conditions=@{users=@{includeUsers=@('All');excludeUsers=@();excludeGroups=@();excludeRoles=@()};applications=@{includeUserActions=@('urn:user:registersecurityinfo');excludeApplications=@()}};grantControls=@{builtInControls=@('compliantDevice')}})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10) '' 'Registration URN recognized'
+$script:caPolicies[0].conditions.users.excludeUsers=@('synthetic')
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10)){throw 'Expected registration scope review'}
+$script:caPolicies=@([pscustomobject]@{id='mfa';state='enabled';conditions=@{users=@{includeUsers=@('All')};applications=@{includeApplications=@('All')}};grantControls=@{authenticationStrength=@{id='custom';displayName='Multifactor authentication'}}})
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2)){throw 'Custom strength name must not establish built-in ID'}
+$script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000002'
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Known built-in MFA strength'
+$script:caPolicies += [pscustomobject]@{id='session';state='enabled';conditions=@{users=@{includeUsers=@('All')}};grantControls=$null}
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Unrelated session-only policy'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."

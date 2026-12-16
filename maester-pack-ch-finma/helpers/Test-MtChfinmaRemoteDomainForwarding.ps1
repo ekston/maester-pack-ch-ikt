@@ -20,7 +20,7 @@ function Test-MtChfinmaRemoteDomainForwarding {
     if (-not $seen.ContainsKey('*')) {
         throw 'Default remote domain (*) was not returned; completeness cannot be established.'
     }
-    $detail = "Observed $($domains.Count) remote domains including the default; $enabled permit automatic forwarding. Reference ambition only: disable automatic forwarding at the remote-domain boundary. Other forwarding mechanisms are outside this check."
+    $detail = "Observed $($domains.Count) remote domains including the default; $enabled permit automatic forwarding. Unadmitted evidence lead only: remote-domain automatic forwarding configuration. No reference-profile mapping. Other forwarding mechanisms are outside this check."
     if ($enabled -gt 0) {
         Add-MtTestResultDetail -Result "$detail Review explicitly approved exceptions and compensating controls. This is not a FINMA compliance verdict." -Investigate
         return $null

@@ -27,5 +27,5 @@ function Test-MtChfinmaUnifiedAudit {
     [OutputType([bool])]
     param()
 
-    Invoke-MtChfinmaReferenceCheck -Id 'CIS.M365.3.1.1'
+    Invoke-MtChfinmaReferenceCheck -Id 'CIS.M365.3.1.1' -EvidenceLead
 }

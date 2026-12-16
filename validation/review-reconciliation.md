@@ -33,3 +33,5 @@ Pinned native CIS scope helper explicitly ignores user/group and all-app exclusi
 ## FINMA admission boundary
 
 1004–1007 are now unmapped evidence leads, not admitted reference ambitions. Their observations remain accessible without counting towards reference-profile coverage. Seven provisional ambitions remain; no stable admission inferred. The source and exact clause review still needs access to the official CIS benchmark. No tenant data used.
+
+Follow-up: checked all six pinned CIS CA predicate implementations. Corrected registration user-action URN, ignored unrelated session-only policies, restricted device-code candidates to that flow, and verified built-in MFA IDs against [Microsoft Graph documentation](https://learn.microsoft.com/en-us/graph/api/authenticationstrengthroot-list-policies?view=graph-rest-1.0). Custom strength combinations remain a manual review. Updated FINMA framework version 0.2.2 for changed membership and lead runtime labels. Added targeted mocks. No new permissions.
