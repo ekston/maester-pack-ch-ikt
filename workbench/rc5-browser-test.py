@@ -15,6 +15,14 @@ with sync_playwright() as pw:
     page.on('request',lambda r:requests.append(r.url))
     page.on('dialog',lambda d:d.accept())
     page.goto((p/'index.html').resolve().as_uri())
+    # References are visible, source-linked, and sit to the right on wide screens.
+    page.set_viewport_size({'width':1280,'height':900})
+    sidebar=page.get_by_role('complementary',name='Assessment references')
+    assert sidebar.is_visible() and sidebar.get_by_role('link').count()==6
+    assert sidebar.bounding_box()['x']>page.locator('.intro').bounding_box()['x']
+    page.set_viewport_size({'width':680,'height':900})
+    assert sidebar.bounding_box()['y']>=page.locator('.intro').bounding_box()['y']+page.locator('.intro').bounding_box()['height']
+    page.set_viewport_size({'width':1280,'height':900})
     def upload(id,obj):
         page.locator('#'+id).set_input_files({'name':'synthetic.json','mimeType':'application/json','buffer':json.dumps(obj).encode()})
     def save():
