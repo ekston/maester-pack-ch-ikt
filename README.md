@@ -47,4 +47,4 @@ Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication che
 
 CH-FINMA RC2 contains seven provisional ambitions and four explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.
 
-CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; a [fresh installed runtime test](validation/rc5-retest.md) is required before publication.
+CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; [Combined installed runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md) passed with 44 unique IDs, all three digests matching and zero execution errors. Independent source review and companion synchronisation remain.

@@ -22,7 +22,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Combined installed-pack retest of corrected CH-IKT 1016 and CH-BUND 1006/1007: 44 unique IDs, all three expected versions and digests, no execution errors. See [runtime acceptance](validation/runtime-acceptance-2026-12-16.md).
 - [x] Six unexercised predicates documented and explicitly retained as preview limitations; no tenant changes solely for validation. Full predicate coverage remains a separate gate.
 - [x] RC5 code checkpoint `e403c97`: structure, deterministic generation, offline PowerShell mocks and native pack scan jobs passed ([run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005)).
-- [ ] Fresh installed 44-ID runtime acceptance of all three corrected packs, including guarded MAM, shared mailbox, CA/PIM, federal authentication and Safe Attachments predicates. See [retest protocol](validation/rc5-retest.md).
+- [x] Fresh installed 44-ID runtime acceptance of all three corrected packs; all three installed digests match run 33, zero errors. [RC5 runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md). Positive targeted MAM and several positive CA/PIM branches remain synthetic only.
 - [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record.
 - [ ] Check the authoritative German federal source clauses, applicability and version. No implied general Swiss obligation.
 - [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.
@@ -44,10 +44,10 @@ See [author review checkpoint](validation/author-review-checkpoint.md) and [44-r
 
 The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No publication until blockers are resolved.
 
-CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Verify documented Graph beta read and actual installed execution before preview.
+CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Graph beta OTP read and installed execution confirmed at RC5; official source verification remains.
 
-RC4 CH-IKT and RC2 CH-FINMA add shared conservative CA/PIM guards; offline passed at RC5; live acceptance pending. Scope guard is not effective policy simulation; potentially relevant exclusions require manual review.
+RC4 CH-IKT and RC2 CH-FINMA add shared conservative CA/PIM guards; offline and combined runtime passed at RC5, subject to branch coverage limitations. Scope guard is not effective policy simulation; potentially relevant exclusions require manual review.
 
 CH-FINMA RC2 now distinguishes seven provisional ambitions from four unadmitted evidence leads (1004–1007); these have no Control mapping and are excluded from the reference framework. All eleven technical IDs remain discoverable. This is not stable source admission.
 
-CH-IKT RC5 corrects 1011 and 1018–1022 with guarded local reads. All IDs and declared permissions retained. Prior installed runs do not validate these predicates. Final independent source checks and Workbench synchronisation remain open.
+CH-IKT RC5 corrects 1011 and 1018–1022 with guarded local reads. All IDs and declared permissions retained. The 20:14 installed run validates execution of these predicates; positive populated MAM cases remain synthetic only. Final independent source checks and Workbench synchronisation remain open.

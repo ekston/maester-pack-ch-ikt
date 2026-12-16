@@ -27,3 +27,5 @@ If running from an existing project, confirm the installed versions/digests befo
 - Keep raw result and affected-object files in approved storage, never commit them. Record only redacted aggregate counts, versions/digests, test IDs, status and sanitized diagnostic evidence in the repository.
 
 This is technical acceptance, not independent source acceptance, proof of full predicate coverage or a publication decision.
+
+**Outcome:** completed at 20:14 CET, 16 December; see [redacted acceptance record](runtime-acceptance-rc5-2026-12-16.md). No additional run requested against unchanged pack code.
