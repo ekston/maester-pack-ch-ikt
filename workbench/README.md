@@ -1,4 +1,4 @@
-# Swiss Maester Assurance Workbench · Preview 07
+# Swiss Maester Assurance Workbench · Preview 07.1
 
 Download index.html and open it locally. Use **Try demo** for a fictional assessment, or import a single-tenant Maester JSON report and select the relevant review profiles. The Workbench runs in browser memory. Download the project before closing it. Keep reports, projects, and exports out of this public repository.
 
@@ -6,7 +6,7 @@ In the demo, open **Evidence to revisit**, assign an owner, and apply. The evide
 
 ## Automated checks
 
-Changes to workbench files or the workflow trigger Linux Chromium, Firefox, and WebKit. Preview and RC branches named workbench/preview-* and workbench/rc-* also test stable Chrome and Edge on Windows Server 2025 and WebKit on macOS 15. Tags beginning workbench-v and pushes with [workbench-full] in the head commit message select the full matrix. Manual dispatch is available after the workflow reaches the default branch.
+Changes to workbench files or the workflow trigger Linux Chromium, Firefox, and WebKit. Preview and RC branches named workbench/preview-* and workbench/rc-* also test stable Chrome and Edge on Windows Server 2025 and WebKit on macOS 26. Tags beginning workbench-v and pushes with [workbench-full] in the head commit message select the full matrix. Manual dispatch is available after the workflow reaches the default branch.
 
 Each job loads the local HTML checker at three widths and runs a two-run project export, CSV comparison and fresh-context reload. The suite uses synthetic data. Failed browser checks retain a screenshot for seven days when available. No tenant connection or repository secrets are needed.
 

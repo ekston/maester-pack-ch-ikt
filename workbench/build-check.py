@@ -9,7 +9,7 @@ function finish(ok,reason){
 window.confirm=origConfirm;HTMLAnchorElement.prototype.click=origClick;URL.createObjectURL=origCreate;dirty=false;formChanged=false;
 const main=node('main');main.style.maxWidth='800px';const panel=node('div',undefined,'panel');main.append(panel);
 document.body.replaceChildren(main);
-panel.append(node('div','Swiss Maester / Workbench Preview 07','code'),node('h2',ok?'Automatic checks passed':'Check failed'),node('p',passed+' checks passed at '+innerWidth+' px. '+reason),node('p',navigator.userAgent,'quiet'));
+panel.append(node('div','Swiss Maester / Workbench Preview 07.1','code'),node('h2',ok?'Automatic checks passed':'Check failed'),node('p',passed+' checks passed at '+innerWidth+' px. '+reason),node('p',navigator.userAgent,'quiet'));
 if(!ok){console.error(reason);return}
 panel.append(node('h3','Check downloads in this browser'),node('p','Save both fictional files. Select them together or one at a time below to verify their contents. Only select files created here.'));
 const json=JSON.stringify({format:'swiss-maester-assurance-project',version:1,catalogueVersion:CATALOGUE.version,tenantId:'demo-only',tenantName:'Fictional',profiles:[],runs:[],custom:[],records:{},testRecords:{}});

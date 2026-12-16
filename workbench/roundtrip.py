@@ -36,6 +36,13 @@ with TemporaryDirectory() as temp,sync_playwright() as pw:
             print('PASS browser check',args.browser,browser.version,width)
         page.close()
         page=open_page()
+        for field in ('reportFile','projectFile'):
+            label=page.locator('label.filebtn').filter(has=page.locator('#'+field))
+            with page.expect_file_chooser(timeout=10000) as opened:
+                label.click()
+            chooser=opened.value
+            assert chooser.element.get_attribute('id')==field
+            chooser.set_files([])
         page.click('#demo')
         page.locator('.workline').filter(has=page.get_by_text('Evidence to revisit',exact=True)).click()
         page.get_by_role('button',name='Edit review',exact=True).click()
@@ -57,7 +64,9 @@ with TemporaryDirectory() as temp,sync_playwright() as pw:
             assert row[label]==saved and saved.replace('\r\n','\n')==values[key],key
         page.close()
         page=open_page()
-        page.set_input_files('#projectFile',str(project))
+        with page.expect_file_chooser(timeout=10000) as opened:
+            page.locator('label.filebtn').filter(has_text='Open project').click()
+        opened.value.set_files(str(project))
         page.get_by_text('Project restored.',exact=True).wait_for()
         page.locator('.workline').filter(has=page.get_by_text('Evidence to revisit',exact=True)).click()
         assert page.locator('.entry').count()==1
