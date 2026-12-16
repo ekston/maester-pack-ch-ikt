@@ -95,13 +95,25 @@ function Invoke-MtChiktBuiltInCheck {
         $text = "Built-in checks: $summary. $lead`n`n$sections"
     }
 
+    $scoped = @($Id | Where-Object { $_ -in @('CIS.M365.5.2.2.2','CISA.MS.AAD.3.6','CISA.MS.AAD.1.1','CIS.M365.5.2.2.6','CIS.M365.5.2.2.7','CIS.M365.5.2.2.9','CIS.M365.5.2.2.12','CIS.M365.5.2.2.10','CIS.M365.5.3.1') }).Count -gt 0
+    if ($failed -and $scoped) {
+        Add-MtTestResultDetail -Result "$text`n`nReference predicate did not match; review actual scope and equivalent controls. Not a finding against the Swiss measure." -Investigate
+        return $null
+    }
     if ($failed) {
-        Add-MtTestResultDetail -Result $text
+        Add-MtTestResultDetail -Result "$text`n`nFailure of the named technical predicate only; not a finding against the Swiss measure."
         return $false
     }
     if ($investigate) {
         Add-MtTestResultDetail -Result $text -Investigate
         return $null
+    }
+    foreach ($checkId in $Id) {
+        $scopeReview = Get-MtChiktReferenceScopeReview -Id $checkId
+        if ($scopeReview) {
+            Add-MtTestResultDetail -Result "$text`n`nNative predicate matched, but scope guard requires review: $scopeReview" -Investigate
+            return $null
+        }
     }
     Add-MtTestResultDetail -Result $text
     return $true

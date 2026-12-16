@@ -64,3 +64,5 @@ MP.CHIKT.1016 now uses the same guarded default-role consent predicate as CH-FIN
 ### Source-review correction (0.1.2-rc.3)
 
 1019–1026 and other existing IDs unchanged. MP.CHIKT.1009 now checks migration state and SMS/voice only, mapped to PR.AC-7; email OTP is explicitly out of scope. 1014 is an unmapped indicator of attachment-filter/quarantine metadata with an empty/default-policy guard. No new scopes. Six indicators and 20 partial tests; nine measures remain mapped. Code changes reopen targeted live acceptance. See the review reconciliation.
+
+RC4 adds conservative scope and empty privileged-inventory guards to selected native checks. Native reference failures for these checks become Investigate; native verdict retained. An exclusion is not necessarily a misconfiguration; the guard deliberately asks for manual assessment rather than attempting effective CA simulation.

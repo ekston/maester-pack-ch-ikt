@@ -42,3 +42,5 @@ CH-IKT RC2 aligns the consent indicator with the guarded FINMA default-role pred
 For release preparation and review, see [publication checklist](PUBLICATION.md) and [independent reviewer brief](validation/independent-review.md). The current source is a development candidate, not a published stable release.
 
 Source-review RC3 changes two CH-IKT checks (1009 and 1014); prior 04190ed remains the tested baseline. RC3 targeted runtime acceptance pending.
+
+Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication checklist for current versions.

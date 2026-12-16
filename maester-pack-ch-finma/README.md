@@ -28,3 +28,5 @@ The guarded forwarding check treats any enabled remote domain as an architectura
 ## Expansion RC
 
 New reference checks: default-role third-party consent restriction (guarded Graph), device-code flow block, trusted security-information registration, and DKIM signing configuration (guarded Exchange read, no external DNS lookup). All are advisory. The selected stricter reference ambitions are not universal requirements, and approved alternative architecture is a legitimate outcome. Independent source lineage review, generator verification and runtime testing remain required.
+
+RC2 adds the same conservative scope guard as CH-IKT for selected native CA/PIM passes. Exclusions and potentially narrowing conditions require review, not a regulatory failure. No new Graph scopes are intended; the guard reuses the pinned native collection endpoints.

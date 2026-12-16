@@ -9,6 +9,8 @@ foreach ($file in $files) {
     if ($errors.Count) { throw "PowerShell syntax error in $($file.Name): $errors" }
 }
 # Load only helper functions; no module is needed for mocks.
+. "$root/maester-pack-ch-ikt/helpers/Get-MtChiktReferenceScopeReview.ps1"
+. "$root/maester-pack-ch-finma/helpers/Get-MtChfinmaReferenceScopeReview.ps1"
 . "$root/maester-pack-ch-bund/helpers/Invoke-MtChbundBuiltIn.ps1"
 . "$root/maester-pack-ch-bund/helpers/Test-MtChbundGraphValue.ps1"
 . "$root/maester-pack-ch-bund/helpers/Test-MtChbundDirectConnectBlock.ps1"
@@ -210,4 +212,28 @@ foreach($method in @('sms','voice','softwareOath')){
     $script:responses[$methodUri]=@{}
     Assert-Throws {Test-MtChbundMigratedMethod -Method $method} "Missing $method"
 }
+# Conservative shared guards; native pass alone is insufficient.
+$iktGuard=(Get-Content "$root/maester-pack-ch-ikt/helpers/Get-MtChiktReferenceScopeReview.ps1" -Raw).Replace('Get-MtChiktReferenceScopeReview','Get-MtChfinmaReferenceScopeReview')
+Assert-Equal $iktGuard (Get-Content "$root/maester-pack-ch-finma/helpers/Get-MtChfinmaReferenceScopeReview.ps1" -Raw) 'Shared scope guard parity'
+function Get-MtConditionalAccessPolicy { [CmdletBinding()]param(); $script:caPolicies }
+function Invoke-MtGraphRequest { [CmdletBinding()]param([string]$RelativeUri,[string]$ApiVersion,[string]$Filter,[hashtable]$QueryParameters); if($RelativeUri -like '*roleDefinitions'){$script:privRoles}elseif($RelativeUri -like '*roleAssignmentScheduleInstances'){$script:privInstances}else{throw 'Unexpected endpoint'} }
+$script:caPolicies=@([pscustomobject]@{id='synthetic';state='enabled';conditions=@{users=@{includeUsers=@('All');excludeUsers=@();excludeGroups=@();excludeRoles=@()};applications=@{includeApplications=@('All');excludeApplications=@()};clientAppTypes=@('other','exchangeActiveSync')};grantControls=@{builtInControls=@('block')}})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1) '' 'Legacy policy clean scope'
+$script:caPolicies[0].conditions.users.excludeGroups=@('synthetic')
+if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected exclusion review'}
+$script:caPolicies[0].conditions.users.excludeGroups=@()
+$script:caPolicies[0].conditions.locations=@{includeLocations=@('synthetic')}
+if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected location review'}
+$script:caPolicies=@()
+if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected empty CA review'}
+$script:privRoles=@([pscustomobject]@{id='role'})
+$script:privInstances=@()
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1)){throw 'Expected empty PIM review'}
+$script:privInstances=@([pscustomobject]@{roleDefinitionId='role';principalId='principal'})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1) '' 'Nonempty privileged inventory'
+$script:chiktRows['CISA.MS.AAD.1.1']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.1.1 -Result Passed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic') $null 'Native pass plus empty CA is investigate'
+Assert-Equal $script:detail.Investigate $true 'Guard investigation flag'
+$script:chiktRows['CISA.MS.AAD.1.1']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.1.1 -Result Failed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic') $null 'Scoped native failure is review'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."

@@ -8,7 +8,10 @@ function Invoke-MtChfinmaReferenceCheck {
     $detail = "Underlying test: $Id ($($row.Result)). Advisory reference ambition only; not a FINMA compliance verdict."
     if ($row.ResultDetail.TestResult) { $detail += "`n`n$($row.ResultDetail.TestResult)" }
     switch ([string]$row.Result) {
-        'Passed' { Add-MtTestResultDetail -Result "$detail`n`nThe observed configuration matches the reference predicate. Verify scope and local policy separately."; return $true }
+        'Passed' {
+            $scopeReview = Get-MtChfinmaReferenceScopeReview -Id $Id
+            if ($scopeReview) { Add-MtTestResultDetail -Result "$detail`n`nNative predicate matched, but scope guard requires review: $scopeReview" -Investigate; return $null }
+            Add-MtTestResultDetail -Result "$detail`n`nThe observed configuration matches the reference predicate. Verify scope and local policy separately."; return $true }
         'Failed' { Add-MtTestResultDetail -Result "$detail`n`nReference deviation: review risk, scope, exceptions and equivalent controls before deciding on change." -Investigate; return $null }
         'Investigate' { Add-MtTestResultDetail -Result $detail -Investigate; return $null }
         { $_ -in @('Skipped','NotRun') } { Add-MtTestResultDetail -SkippedBecause Custom -SkippedCustomReason "$detail $($row.ReasonDetail)"; return $null }
