@@ -25,6 +25,22 @@ project=validateProject(copy);jumpTo('review','CHFINMA.LOG.04');openEditor(activ
 global.FormData=class{constructor(){return Object.entries({owner:'Demo',task:'Open',outcome:'In review'})}};
 $('#editForm').onsubmit({preventDefault(){}});assert.equal(project.records['CHFINMA.LOG.04'].owner,'Demo');assert.equal(followReasons(activeItems().find(i=>i.id==='CHFINMA.LOG.04')).length,1);openEditor(activeItems().find(x=>x.id==='CHFINMA.LOG.04'),'review');global.FormData=class{constructor(){return Object.entries({owner:'Demo',task:'Open',outcome:'In review',acknowledge:'on'})}};$('#editForm').onsubmit({preventDefault(){}});assert.equal(followReasons(activeItems().find(i=>i.id==='CHFINMA.LOG.04')).length,0);
 tab='history';render();console.log('OK')
+// Review titles: catalogue is the single source for UI and CSV.
+for(const i of CATALOGUE.items.filter(x=>x.pack==='CH-BUND'))assert.notEqual(i.title,i.source,i.id);
+{project=fresh();project.profiles=['CH-BUND'];let out='';const real=download;download=(n,c)=>{out=c};exportCsv('review');download=real;
+ assert(out.includes('"CHBUND.REV.02","Classification and labelling"'),'CSV title');}
+// Stored runs are a fixed point of re-parsing, whatever the field types in the report.
+{const rep={TenantId:'t-fix',ExecutedAt:'2026-12-01T10:00:00Z',SchemaVersion:2.1,CatalogVersion:3,CurrentVersion:'2.4.0',TenantName:7,Tests:[{Id:'MP.CHFINMA.1004',Title:42,Name:'Named',Result:'Passed'}]};
+ project=fresh();project.profiles=['CH-FINMA'];importReport(rep);const before=JSON.stringify(latest());
+ assert.equal(latest().schema,'2.x');assert.equal(latest().version,'2.4.0');assert.equal(latest().tests[0].title,'Named');
+ const item=activeItems().find(i=>i.id==='CHFINMA.LOG.04');project.records[item.id]={updatedAt:'x',evidenceSignature:evidenceSignature(item,'review')};
+ project=validateProject(JSON.parse(projectFile(project)));assert.equal(JSON.stringify(latest()),before);assert.deepEqual(followReasons(item),[]);
+ importReport(rep);assert.equal(project.runs.length,1);}
+// Report timestamps need an explicit offset; local-time strings are rejected.
+{const base={TenantId:'t-tz',Tests:[{Id:'a',Result:'Passed'}]};
+ for(const bad of ['2026-12-01T10:00:00','2026-12-01 10:00:00Z','12/01/2026 10:00','2026-12-01'])assert.throws(()=>parseReport({...base,ExecutedAt:bad}),/offset/,bad);
+ for(const [ok,at] of [['2026-12-01T10:00:00Z','2026-12-01T10:00:00.000Z'],['2026-12-01T11:00:00.1234567+01:00','2026-12-01T10:00:00.123Z'],['2026-12-01T10:00Z','2026-12-01T10:00:00.000Z']])assert.equal(parseReport({...base,ExecutedAt:ok}).at,at,ok);}
+console.log('review fixes OK');
 for(const v of ['2x','3x']){
  const f=JSON.parse(require('fs').readFileSync(__dirname+'/fixtures/projected-result-'+v+'.json'));
  project=fresh();importReport(f);
