@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 import json,os
 p=Path(__file__).parent
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']);page=b.new_page(accept_downloads=True);errors=[];requests=[]
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None);page=b.new_page(accept_downloads=True);errors=[];requests=[]
  page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:requests.append(r.url));page.on('dialog',lambda d:d.accept());page.set_content((p/'index.html').read_text())
  def upload(id,obj):
   page.locator('#'+id).set_input_files({'name':'test.json','mimeType':'application/json','buffer':json.dumps(obj).encode()});page.wait_for_timeout(120)
