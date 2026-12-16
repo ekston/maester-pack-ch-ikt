@@ -1,0 +1,384 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Maester Assurance Workbench</title>
+<style>:root{color-scheme:light;--bg:var(--paper);--panel:white;--amber:#945324;--ink:#1b263b;--night:#18243b;--accent:#294f8c;--muted:#526078;--silver:#c6d2ee;--line:#d8dce4;--control:#a6afbf;--selected:#e7edfa;--hover:#f1f4fb;--neutral:#eef0f4;--paper:#f6f4ef;--aside:#faf9f6;--focus:#486eb5;--pass:#344d77;--pass-bg:#e5ebf6;--info:#604781;--info-bg:#f0eafa}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}header{background:var(--night);color:white;padding:28px max(24px,calc((100vw - 1240px)/2));}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;margin:4px 0 5px;line-height:1.15}h2{font-size:20px;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--silver)}header p{color:var(--silver);margin:0;max-width:780px}main{max-width:1280px;margin:auto;padding:24px 24px 50px}.bar,.filters,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}.quiet{color:var(--muted);font-size:12px}button,.filebtn{font:inherit;border:1px solid var(--control);background:white;border-radius:7px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}button:hover,.filebtn:hover{background:var(--hover)}button.primary,.filebtn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}button:disabled{opacity:.45;cursor:default}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--control);border-radius:6px;padding:8px;min-width:0}textarea{resize:vertical;min-height:70px}label{font-weight:600;font-size:12px;display:block}.filebtn:focus-within{outline:3px solid var(--focus)}fieldset{border:0;padding:0;margin:0}legend{font-weight:650;margin-bottom:8px}.checks{display:flex;gap:16px;flex-wrap:wrap}.checks label{display:flex;gap:6px;align-items:center;font-size:14px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}.stat{border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:10px}.stat b{font-size:29px;font-weight:650;letter-spacing:-.04em;display:block}.stat span{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}.tabs button{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px}.tabs button.active{border-bottom-color:var(--accent);color:var(--accent)}.filters{margin-bottom:12px}.filters input{flex:1;min-width:180px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{background:var(--neutral);color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}td,th{padding:10px;vertical-align:top;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}td:first-child{min-width:270px}.tag{display:inline-block;border-radius:5px;background:var(--neutral);padding:2px 7px;font-size:11px;font-weight:650;white-space:nowrap}.tag.good{color:var(--pass);background:var(--pass-bg)}.tag.warn{color:#945324;background:#f9eee1}.tag.bad{color:#983e38;background:#f9e8e5}.tag.info{color:var(--info);background:var(--info-bg)}.tag.mute{color:var(--muted);background:var(--neutral)}#notice{padding:9px 12px;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--selected);white-space:pre-wrap}#notice.error{background:#fbece8;border-color:#edc5b8}dialog{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(760px,96vw);max-height:90vh;overflow:auto;box-shadow:0 20px 80px #18243b35}dialog::backdrop{background:#18243ba0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field input,.field select,.field textarea{width:100%;display:block;margin-top:4px}.full{grid-column:1/-1}.context{background:var(--neutral);padding:12px;border-radius:8px;margin:12px 0}.context p{margin:4px 0}.empty{padding:24px;color:var(--muted)}.right{text-align:right}.foot{font-size:12px;color:var(--muted);margin-top:18px}details{margin:10px 0}summary{cursor:pointer;font-weight:650}a{color:var(--accent)}@media(max-width:700px){main{padding:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:12px}.bar{align-items:flex-start}header{padding:22px 16px}}
+
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui}header,main{max-width:none;margin:0;padding:0}header{display:flex;align-items:center;gap:18px;background:var(--night);color:white;padding:14px 2vw}header strong{font:22px Georgia}header small{margin-left:auto}main{padding:16px 2vw}.panel,.stat,.tabs button,button,.filebtn,input,select,textarea{border-radius:4px;box-shadow:none}button,.filebtn,select,input{font:inherit;border:1px solid var(--control);background:white;color:inherit;padding:7px 10px;cursor:pointer}input{cursor:text}.primary,.tabs button.active{background:var(--accent);color:white;border-color:var(--accent)}.panel{padding:14px;background:white;border:1px solid var(--line);margin:0}.stats{display:none}.tabs{margin:14px 0;display:flex;gap:5px;flex-wrap:wrap}.tabs button{flex:none}fieldset{border:0;padding:0;margin:8px 0}.checks,.actions,.filters,.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar{justify-content:space-between}.checks label{padding:4px}.quiet,.foot{font-size:12px;color:var(--muted)}.foot{margin-top:12px}h2,p{margin:0 0 6px}h2{font-size:18px}summary{cursor:pointer;font-weight:600;color:var(--accent);margin-top:8px}.filters{margin:12px 0}.filters input{flex:1;min-width:180px}.filters>*{max-width:100%;font-size:13px}.results{display:grid;grid-template-columns:48% 52%;border-top:1px solid var(--line)}.queue,aside{height:clamp(380px,calc(100vh - 385px),900px);overflow:auto}.entry{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 15px;white-space:normal}.entry:hover{background:var(--hover)}.entry[aria-pressed=true]{background:var(--selected);box-shadow:inset 4px 0 var(--accent)}.entry strong{display:block;margin:4px 0}.entry .tag{margin-right:6px}aside{padding:18px 24px;background:var(--aside);border-left:1px solid var(--line)}aside h2{font:25px/1.15 Georgia;margin:10px 0 14px}aside h3,.code,header b{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}header b{color:var(--silver)}aside h3{border-top:1px solid var(--line);padding-top:14px;margin:15px 0 6px}aside p{white-space:pre-line}main,aside,.entry{overflow-wrap:anywhere}.empty{grid-column:1/-1;padding:32px}#notice{padding:6px;background:var(--selected)}dialog{max-height:92vh;overflow:auto}.filebtn:focus-within{outline:2px solid var(--focus)}
+@media(max-width:800px){.results{display:block}.queue{height:32vh}aside{height:auto;padding:14px}header small{display:none}.grid{grid-template-columns:1fr}.filters>*{flex:auto}main{padding:8px}.panel{padding:10px}}
+
+#editor{position:static;width:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;box-shadow:none;background:transparent;color:inherit;overflow:visible}
+#editor .actions{position:sticky;bottom:-18px;background:var(--aside);border-top:1px solid var(--line);padding:12px 0}
+#editor .context{background:var(--selected);padding:12px;margin-bottom:14px;overflow-wrap:anywhere}
+#editor .field{min-width:0;font-size:13px}#editor textarea{min-height:66px;font:inherit}
+aside:has(#editor[open]){padding-top:10px}aside:has(#editor[open]) .bar{position:sticky;top:-10px;background:var(--aside);padding:8px 0}
+[inert]{opacity:.62}.queue[inert]{opacity:.84}.queue[inert] .entry[aria-pressed=true]{box-shadow:inset 5px 0 var(--accent)}
+.jump{display:block;text-align:left;background:transparent;border:0;color:var(--accent);padding:5px 0;text-decoration:underline;white-space:normal}
+#content .filters{gap:6px}.filters select{max-width:100%}.queue,aside{min-width:0;scroll-padding:65px 0}
+@media(max-width:800px){#editor .actions{bottom:-14px}.results:has(#editor[open]) .queue{display:none}}
+ 
+.overview{display:grid;grid-template-columns:1.65fr 1fr;gap:3vw;padding:4px 1vw 20px}
+.overview h2{font:26px Georgia,serif;margin:24px 0 6px}.overview h2:first-child{margin-top:8px}
+.overview p{margin-bottom:12px}.workline,.dateLink{width:100%;text-align:left;display:grid;gap:12px;align-items:center;padding:11px 6px;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;white-space:normal}
+.workline{grid-template-columns:minmax(40px,auto) 1fr 20px}.workline b{font:500 22px ui-monospace,monospace;color:var(--accent)}
+.workline:disabled{opacity:1;color:var(--muted);cursor:default;background:transparent}.workline:disabled b{color:var(--muted)}
+.overview small{display:block;color:var(--muted);font-weight:400;font-size:12px}.contextCol{background:var(--aside);padding:10px 20px}.dateLink{gap:4px}
+.caution{background:#fff1d5;padding:10px;color:#734100}.overview button:enabled:hover{background:var(--selected)}
+@media(max-width:800px){.overview{display:block}.contextCol{margin-top:18px}.tabs button{padding:8px}}
+.ack{display:block;padding:9px 0;font-weight:600}.ack input{accent-color:var(--accent);vertical-align:middle}
+.overview>*{min-width:0}.tabs button.active{color:white}.dateLink,.workline{cursor:pointer}
+
+header{background:var(--night);border-bottom:3px solid #bac8e7;padding:15px 2vw}
+header b{letter-spacing:.12em;color:var(--silver)}
+header strong{font-size:23px}header small{color:#e1e6f2}
+main{max-width:1680px;margin:auto}
+input{accent-color:var(--accent)}
+.tabs{gap:0;border-bottom:1px solid var(--control)}
+.tabs button,.tabs button.active{border-radius:0;background:none;color:var(--muted);border-bottom:3px solid transparent;padding:11px 16px;font-weight:550}
+.tabs button.active{color:var(--accent);border-color:var(--accent);font-weight:700}
+.tabs button:hover{color:var(--night);background:var(--hover)}
+button.primary:hover,.filebtn.primary:hover{background:#1c3c70}
+.entry:focus-visible,.workline:focus-visible,.dateLink:focus-visible{outline-offset:-3px}
+.workline:disabled{cursor:default}.workline b{font-variant-numeric:tabular-nums}
+.contextCol{border-left:1px solid var(--line)}
+.tag.good:before{content:'✓ ';font-weight:bold}
+@media(max-width:800px){.tabs button{padding:8px;font-size:13px}header{flex-wrap:wrap;gap:6px 15px}header strong{font-size:20px}.contextCol{border:0}.overview{padding:0}.bar>.actions{min-width:0}}
+
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"DejaVu Sans",sans-serif}
+header,.actions,#content .filters,.bar,.checks{gap:0}
+header b{margin-right:20px}
+.actions>*,.filters>*,.checks>*{margin:3px}
+.bar>div:first-child{margin:4px 12px 4px 0}
+header small{font-size:12px}
+.workline>span:last-child{font-family:Arial,"DejaVu Sans",sans-serif}
+#editor .bar h2{flex:1;min-width:150px;font:21px/1.18 Georgia,serif}
+#editor .bar{margin:0;z-index:2}
+#editor .actions{z-index:2}
+#editor .context{font-size:13px}
+#editor .context p{margin:4px 0}
+#editor .grid{padding-bottom:16px}
+.editing .queue{opacity:.8}
+@media(max-width:800px){
+ header b{font-size:10px;margin:0 12px 0 0}
+ header strong{font-size:18px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr}
+ .actions{margin:4px -3px}.actions>*{font-size:12px;padding:7px}
+ .editing .queue{display:none}
+ .filters input{flex-basis:100%}
+ .filters select{min-width:0;max-width:calc(100% - 6px)}
+ .workline{grid-template-columns:30px 1fr 14px}
+ .overview h2{font-size:23px}
+ .grid{grid-template-columns:1fr}
+}
+
+main{padding-top:10px}header{padding:11px 2vw}
+main>section:first-child{padding:7px 13px}
+main>section:first-child .bar{margin:0}
+#projectTitle{margin:0}#scopeLabel{font-size:13px;margin:5px 0}
+#notice{margin:4px 0;padding:5px 9px;font-size:12px}
+.tabs{margin:4px 0 10px}.tabs button{padding:9px 12px}
+.queue,aside{height:clamp(370px,calc(100vh - 345px),1100px)}
+.more{display:none}
+@media(max-width:800px){
+main>section:first-child{padding:6px 9px}
+header b{font-size:9px}header strong{font-size:17px}
+#projectTitle{font-size:16px}#projectMeta{font-size:11px}
+.tabs button{padding:7px 3px;font-size:12px}
+#content .filters{margin:6px -3px}
+#content .filters:not(.expanded)>*:not(input):not(.more){display:none}
+#content .filters .more{display:inline-block;flex:0 0 auto}
+#content .filters input{flex:1;min-width:120px}
+#content .filters.expanded input{flex-basis:100%}
+.queue{height:auto;max-height:33vh}aside{height:auto}
+#content h2{font-size:18px}.overview h2,#content aside h2{font-size:21px}
+#content.editing>.filters,#content.editing>p,#content.editing>h2{display:none}
+}
+#content.editing>.filters,#content.editing>h2,#content.editing>p,#content.editing .queue,#content.editing>details{display:none}
+#content.editing .results{display:block;border:0}
+#content.editing aside{height:auto;overflow:visible;background:white;border:0;padding:0}
+#editor .bar{position:static;padding:2px 0 12px;background:white}
+#editor .bar h2{font-size:24px}
+.editBody{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:24px;align-items:start}
+#editor .context{background:var(--aside);padding:18px;border:1px solid var(--line);margin:0;position:sticky;top:10px;max-height:calc(100vh - 30px);overflow:auto}
+#editor .context h3{font:600 17px/1.3 -apple-system,Arial,sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink);margin:12px 0 5px;padding-top:12px}
+#editor .observed{padding:12px 14px;background:white;border-left:3px solid var(--accent);margin:10px 0}
+.observed strong{display:block;font-size:15px;margin:4px 0}
+#editor .ack{border-top:1px solid var(--line);margin-top:12px;font-weight:500}
+#editor .ack input{vertical-align:middle;margin:0 5px 0 0}
+#editor .grid[hidden],#editError[hidden]{display:none}
+#editor .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0}
+#editor .field{font-weight:550;color:var(--ink)}
+#editor .field input,#editor .field select,#editor .field textarea{font-weight:400;font-size:14px;cursor:auto;line-height:1.4}
+#editor .field textarea{min-height:84px}
+#editor .field textarea[name=next]{min-height:110px}
+#editor .actions{position:static;background:white;margin-top:16px;padding:10px 0 0}
+#editor .parts{display:flex;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.parts button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-weight:600;padding:9px 12px}
+.parts button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#editError{padding:9px;color:#983e38;background:#f9e8e5}
+#editor .actions small{color:var(--muted);font-size:12px;margin-left:auto}
+@media(max-width:800px){
+.editBody{display:block}#editor .context{position:static;max-height:none;margin-bottom:12px;padding:12px}
+#editor .grid{grid-template-columns:1fr}#editor .bar h2{font-size:19px}#editor .actions small{width:100%;margin-top:6px}
+.parts button{font-size:13px;padding:8px}
+}
+.pages{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;color:var(--muted)}.pages span{text-align:center}.editing .pages{display:none}
+</style></head><body><header><b>CH / Swiss Maester</b><strong>Assurance Workbench</strong><small>Preview 07 · Local only · No compliance score</small></header><main><section class="panel"><div class="bar"><div><h2 id="projectTitle">New assessment</h2><div id="projectMeta" class="quiet">No report imported. Choose a profile or load the fictional demo.</div></div><div class="actions"><label class="filebtn primary">Import Maester JSON<input id="reportFile" type="file" accept=".json,application/json"></label><label class="filebtn">Open project<input id="projectFile" type="file" accept=".json,application/json"></label><button id="save">Download project</button><button id="demo">Try demo</button><button id="reset">New</button></div></div><div id="notice" hidden role="status"></div><details id="scopePanel"><summary id="scopeLabel"></summary><fieldset><legend>Assessment scope — select explicitly</legend><div class="checks" id="profiles"></div></fieldset><div class="quiet" style="margin-top:6px">Selecting a profile adds review prompts, not a determination of legal applicability. Changes are held in memory until you save a project file.</div></details></section><div class="stats" id="stats"></div><nav class="tabs" id="tabs"><button data-tab="overview">Overview</button><button data-tab="review" class="active">Evidence & decisions</button><button data-tab="tests">Technical findings</button><button data-tab="history">Run history</button></nav><section class="panel" id="content"></section><div class="foot">Prototype · Versioned starter catalogue, not exhaustive · Maester 3.0 result schema 2.1 / 2.x core fields · No server, account, external requests or report uploads. Save files in an approved location; even a sanitised project may contain sensitive notes.</div></main><dialog id="editor" aria-labelledby="editTitle"><form id="editForm"><div class="bar"><h2 id="editTitle"></h2><button type="button" id="cancel">Cancel edits</button></div><div class="editBody"><div class="context" id="editContext"></div><div><div class="parts"><button type="button" id="decisionTab" aria-controls="decisionFields">Evidence &amp; decision</button><button type="button" id="actionTab" aria-controls="actionFields">Follow-up</button></div><p id="editError" role="alert" hidden></p><div class="grid" id="decisionFields"></div><div class="grid" id="actionFields"></div><div class="actions"><button type="submit" class="primary">Apply to project</button><small>Download the project to keep your changes.</small></div></div></div></form></dialog>
+<script>
+'use strict';
+if(typeof Element!=='undefined'&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){this.textContent='';this.append(...nodes)};const CATALOGUE={"version": "0.2.0", "items": [{"id": "CHFINMA.LOG.01", "pack": "CH-FINMA", "mode": "Manual", "topic": "Logging and monitoring", "title": "What sources support detection of risks to critical data and assets?", "source": "FINMA 2023/1 mn. 65 — confirm applicability", "evidence": "Asset inventory, threat scenarios, log source matrix and coverage gaps", "ownerHint": "Security architecture / SOC", "tests": []}, {"id": "CHFINMA.LOG.02", "pack": "CH-FINMA", "mode": "Hybrid", "topic": "Logging and monitoring", "title": "Is unified audit ingestion on?", "source": "FINMA 2023/1 mn. 65 — confirm applicability", "evidence": "MP.CHFINMA.1004", "ownerHint": "M365 platform", "tests": ["MP.CHFINMA.1004"]}, {"id": "CHFINMA.LOG.03", "pack": "CH-FINMA", "mode": "Hybrid", "topic": "Logging and monitoring", "title": "Are all required logs received?", "source": "FINMA 2023/1 mn. 65 — confirm applicability", "evidence": "End-to-end samples from Entra sign-ins, directory audit, Exchange, SharePoint, OneDrive and other relevant workloads; record timestamps and gaps", "ownerHint": "SOC", "tests": ["MP.CHFINMA.1004"]}, {"id": "CHFINMA.LOG.04", "pack": "CH-FINMA", "mode": "Hybrid", "topic": "Logging and monitoring", "title": "Can historical events be retrieved for the approved period?", "source": "FINMA 2023/1 mn. 65 — confirm applicability", "evidence": "Licence and retention policies per population/event type; SIEM/archive retention and a sample search/restore at the boundary", "ownerHint": "SOC / records management", "tests": ["MP.CHFINMA.1004"]}, {"id": "CHFINMA.LOG.05", "pack": "CH-FINMA", "mode": "Manual", "topic": "Logging and monitoring", "title": "Are log stores protected against unauthorised deletion?", "source": "FINMA 2023/1 mn. 65 — confirm applicability", "evidence": "Access assignments, segregation, retention and tamper-protection controls; controlled test", "ownerHint": "SOC", "tests": []}, {"id": "CHFINMA.LOG.06", "pack": "CH-FINMA", "mode": "Manual", "topic": "Logging and monitoring", "title": "Does detection and response work?", "source": "FINMA 2023/1 mn. 65 — confirm applicability", "evidence": "Detection scenarios, alert routing and incident drill records", "ownerHint": "SOC", "tests": []}, {"id": "CHFINMA.DATA.01", "pack": "CH-FINMA", "mode": "Manual", "topic": "Critical data and DLP", "title": "Which data is critical, confidential or subject to professional secrecy?", "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability", "evidence": "Approved classification, information inventory, data flows and owners", "ownerHint": "Data owners / risk", "tests": []}, {"id": "CHFINMA.DATA.02", "pack": "CH-FINMA", "mode": "Manual", "topic": "Critical data and DLP", "title": "Which routes can disclose it?", "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability", "evidence": "Matrix for Exchange, SharePoint, OneDrive, Teams, endpoint, browser, mobile, external SaaS and relevant AI/agent workflows", "ownerHint": "Architecture", "tests": []}, {"id": "CHFINMA.DATA.03", "pack": "CH-FINMA", "mode": "Manual", "topic": "Critical data and DLP", "title": "Which controls protect each route?", "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability", "evidence": "Native Purview and/or third-party control design, active modes, included/excluded populations, labels and classifiers", "ownerHint": "Security architecture", "tests": []}, {"id": "CHFINMA.DATA.04", "pack": "CH-FINMA", "mode": "Manual", "topic": "Critical data and DLP", "title": "Do policy actions work as intended?", "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability", "evidence": "Approved synthetic test cases covering block, warn, override, permitted transfers and false positives", "ownerHint": "Data protection / test team", "tests": []}, {"id": "CHFINMA.DATA.05", "pack": "CH-FINMA", "mode": "Manual", "topic": "Critical data and DLP", "title": "Are bypasses handled?", "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability", "evidence": "Exceptions, unmanaged clients, guest access, forwarding and alternate channels, monitoring and remediation", "ownerHint": "Risk / SOC", "tests": []}, {"id": "CHFINMA.EXT.01", "pack": "CH-FINMA", "mode": "Hybrid", "topic": "External collaboration", "title": "Who may invite external identities and share sensitive information?", "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability", "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability", "ownerHint": "IAM / business", "tests": ["MP.CHFINMA.1005", "MP.CHFINMA.1006", "MP.CHFINMA.1007"]}, {"id": "CHFINMA.EXT.02", "pack": "CH-FINMA", "mode": "Hybrid", "topic": "External collaboration", "title": "Are external collaborators confined to the intended resources?", "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability", "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review", "ownerHint": "M365 platform", "tests": ["MP.CHFINMA.1005", "MP.CHFINMA.1006", "MP.CHFINMA.1007"]}, {"id": "CHFINMA.EXT.03", "pack": "CH-FINMA", "mode": "Hybrid", "topic": "External collaboration", "title": "Are legitimate exceptions governed?", "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability", "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation", "ownerHint": "Control owner", "tests": ["MP.CHFINMA.1005", "MP.CHFINMA.1006", "MP.CHFINMA.1007"]}, {"id": "CHFINMA.EXT.04", "pack": "CH-FINMA", "mode": "Hybrid", "topic": "External collaboration", "title": "Are historic links and unowned external accounts addressed?", "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability", "evidence": "Inventory, access review evidence and revocation samples", "ownerHint": "M365 platform / IAM", "tests": ["MP.CHFINMA.1005", "MP.CHFINMA.1006", "MP.CHFINMA.1007"]}, {"id": "CHFINMA.OUT.01", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Outsourcing inventory", "source": "FINMA 2018/3 mn. 14–15.1 — confirm scope", "evidence": "Function and data flows, Microsoft/MSP and relevant subcontractors, recipients, accountable unit; inventory update history", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.02", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Due diligence and concentration", "source": "FINMA 2018/3 mn. 16–17 — confirm scope", "evidence": "Risk analysis, service specification, supplier assessment, dependency and concentration map (identity, tenant, productivity, security, backup)", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.03", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Provider change and orderly exit", "source": "FINMA 2018/3 mn. 18–18.1 — confirm scope", "evidence": "Documented migration/exit scenarios, export paths, data fidelity and identity dependencies, rehearsal results; consider 36.1/36.2", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.04", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Responsibilities and control", "source": "FINMA 2018/3 mn. 19–21 — confirm scope", "evidence": "Signed responsibilities, service levels, control ownership, monitoring, instruction rights; consider 36.3", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.05", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Accountability", "source": "FINMA 2018/3 mn. 23 — confirm scope", "evidence": "Named accountable institution role, approvals and oversight", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.06", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Security and emergency arrangements", "source": "FINMA 2018/3 mn. 24–25 — confirm scope", "evidence": "Contractual security requirements, monitoring, continuity framework; tenant tests can supply partial technical observations only", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.07", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Audit and supervision", "source": "FINMA 2018/3 mn. 26–29 — confirm scope", "evidence": "Enforceable inspection/audit rights, audit scope and independent assurance, regulator information access and evidence of ability to exercise rights", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.08", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Overseas outsourcing", "source": "FINMA 2018/3 mn. 30–31 — confirm scope", "evidence": "Enforceable audit access across jurisdictions, Swiss access to information required for restructuring or resolution; no blanket Switzerland-only storage inference", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHFINMA.OUT.09", "pack": "CH-FINMA", "mode": "Manual", "topic": "Outsourcing", "title": "Agreement and subcontractors", "source": "FINMA 2018/3 mn. 32–35 — confirm scope", "evidence": "Executed agreement, change notifications, flow-down obligations, termination rights, internal approval", "ownerHint": "Outsourcing / risk", "tests": []}, {"id": "CHBUND.REV.01", "pack": "CH-BUND", "mode": "Hybrid", "topic": "Federal directives", "title": "AR009 §2.11.2–3", "source": "AR009 §2.11.2–3", "evidence": "Lockbox request log, quarterly reports, approval records. Next: Define manual evidence checklist; consider audit-event extraction", "ownerHint": "Control owner", "tests": ["MP.CHBUND.1001"]}, {"id": "CHBUND.REV.02", "pack": "CH-BUND", "mode": "Manual", "topic": "Federal directives", "title": "AR009 §2.10", "source": "AR009 §2.10", "evidence": "Classification decisions, labels, publication and effective policies, permitted processing. Next: Inventory labels and policy assignments; never infer absence of prohibited content", "ownerHint": "Control owner", "tests": []}, {"id": "CHBUND.REV.03", "pack": "CH-BUND", "mode": "Manual", "topic": "Federal directives", "title": "AR009 §2.9", "source": "AR009 §2.9", "evidence": "Monitoring, recurring audits, annual compliance reports. Next: Collect configuration/log exports and process evidence", "ownerHint": "Control owner", "tests": []}, {"id": "CHBUND.REV.04", "pack": "CH-BUND", "mode": "Hybrid", "topic": "Federal directives", "title": "AR009 Annex 1 §1.4.3", "source": "AR009 Annex 1 §1.4.3", "evidence": "Employee group membership, sign-in methods, CBA, exceptions. Next: Add explicit population inputs and test effective policy; no global mandatory CBA rule", "ownerHint": "Control owner", "tests": ["MP.CHBUND.1003", "MP.CHBUND.1004", "MP.CHBUND.1005"]}, {"id": "CHBUND.REV.05", "pack": "CH-BUND", "mode": "Hybrid", "topic": "Federal directives", "title": "AR009 Annex 1 §1.5.1", "source": "AR009 Annex 1 §1.5.1", "evidence": "Guest MFA, lifecycle, external tenant categorisation, resource access. Next: Verify CA coverage and review effective permissions; anonymous Teams meeting access is explicitly permitted", "ownerHint": "Control owner", "tests": ["MP.CHBUND.1002"]}, {"id": "CHBUND.REV.06", "pack": "CH-BUND", "mode": "Manual", "topic": "Federal directives", "title": "AR009 Annex 2", "source": "AR009 Annex 2", "evidence": "Power Platform environments, connector rules and approved exceptions. Next: Obtain current official original, review API and permissions before mapping", "ownerHint": "Control owner", "tests": []}, {"id": "CHBUND.REV.07", "pack": "CH-BUND", "mode": "Manual", "topic": "Federal directives", "title": "E031 v2.2 Annex A", "source": "E031 v2.2 Annex A", "evidence": "Permitted data use by device category and classification. Next: Build matrix, cross-check with current federal data handling guidance; validate labels, device/session policies and human process separately", "ownerHint": "Control owner", "tests": []}, {"id": "CHBUND.REV.08", "pack": "CH-BUND", "mode": "Manual", "topic": "Federal directives", "title": "AR015 v1.0 §3.4.1", "source": "AR015 v1.0 §3.4.1", "evidence": "On-premises authoritative lifecycle and 60-minute disablement propagation. Next: Require source identity lifecycle timestamps; no claim from tenant snapshot alone", "ownerHint": "Control owner", "tests": []}, {"id": "CHBUND.REV.09", "pack": "CH-BUND", "mode": "Manual", "topic": "Federal directives", "title": "AR015 privileged access", "source": "AR015 privileged access", "evidence": "Tenant-type specific rules, emergency accounts, role assignments and authentication. Next: Extract exact subclauses, then compare to PIM and CA tests", "ownerHint": "Control owner", "tests": []}, {"id": "CHIKT.REV.01", "pack": "CH-IKT", "mode": "Hybrid", "topic": "ICT minimum standard", "title": "Validate access lifecycle and approvals", "source": "IKT-Minimalstandard 2023: PR.AC-1, PR.AC-4", "evidence": "Approved access process, request and revocation samples, review records", "ownerHint": "Control owner", "tests": ["MP.CHIKT.1005", "MP.CHIKT.1009", "MP.CHIKT.1010"]}, {"id": "CHIKT.REV.02", "pack": "CH-IKT", "mode": "Hybrid", "topic": "ICT minimum standard", "title": "Validate risk-based authentication and remote access", "source": "IKT-Minimalstandard 2023: PR.AC-3, PR.AC-7", "evidence": "Approved authentication design, population and exclusion review, sign-in samples", "ownerHint": "Control owner", "tests": ["MP.CHIKT.1001", "MP.CHIKT.1002", "MP.CHIKT.1003", "MP.CHIKT.1004", "MP.CHIKT.1007", "MP.CHIKT.1008"]}, {"id": "CHIKT.REV.03", "pack": "CH-IKT", "mode": "Hybrid", "topic": "ICT minimum standard", "title": "Review monitoring and incident response", "source": "IKT-Minimalstandard 2023: PR.PT-1, Respond", "evidence": "Logging requirements, detection exercises, incident response plan and drill records", "ownerHint": "Control owner", "tests": ["MP.CHIKT.1012"]}, {"id": "CHIKT.REV.04", "pack": "CH-IKT", "mode": "Manual", "topic": "ICT minimum standard", "title": "Review recovery and restoration", "source": "IKT-Minimalstandard 2023: Recover", "evidence": "Recovery plan, restoration exercises, objectives and evidence of results", "ownerHint": "Control owner", "tests": []}, {"id": "CHIKT.REV.05", "pack": "CH-IKT", "mode": "Manual", "topic": "ICT minimum standard", "title": "Review governance, risk and supplier management", "source": "IKT-Minimalstandard 2023: Identify", "evidence": "Policy approvals, risk register, supplier assessments and accountability", "ownerHint": "Control owner", "tests": []}]};
+const PROFILES=['CH-IKT','CH-BUND','CH-FINMA'];const OUTCOMES=['Unassessed','Evidence requested','In review','Supported within scope','Deviation — action agreed','Alternative accepted','Risk accepted','Not applicable'];const TASKS=['Open','In progress','Waiting','Closed'];const RESULTS=['Passed','Failed','Investigate','Skipped','NotRun','Error'];const $=s=>document.querySelector(s);const node=(t,txt,cl)=>{let e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(cl)e.className=cl;return e};const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);const validId=s=>typeof s==='string'&&s.trim().length>0&&s.length<=300&&!['__proto__','constructor','prototype'].includes(s);const iso=s=>typeof s==='string'&&Number.isFinite(Date.parse(s));const str=(v,max=500)=>typeof v==='string'?v.slice(0,max):'';const dict=()=>Object.create(null);
+function fresh(){return {format:'swiss-maester-assurance-project',version:1,catalogueVersion:CATALOGUE.version,tenantId:null,tenantName:'',profiles:[],runs:[],records:dict(),testRecords:dict(),custom:[]};}
+let project=fresh(),tab='review',query='',packFilter='',statusFilter='',resultFilter='',followFilter='',dirty=false,editing=null;
+function msg(s,error=false){const n=$('#notice');n.hidden=false;n.textContent=s;n.className=error?'error':'';}
+function setDirty(){dirty=true;}function latest(){return project.runs[project.runs.length-1]||null}function allTests(){const ids=new Map();for(const r of project.runs)for(const t of r.tests)ids.set(t.id,{...t,lastSeen:r.at});const current=new Set((latest()?.tests||[]).map(t=>t.id)),unclear=new Set((latest()?.ambiguous||[]).map(t=>t.id));return [...ids.values()].map(t=>({...t,current:current.has(t.id),unclear:unclear.has(t.id)})).sort((a,b)=>a.id.localeCompare(b.id));}
+function parseReport(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||!Array.isArray(raw.Tests))throw Error('Expected a single-tenant Maester results JSON object with Tests[]. Multi-tenant wrappers are not supported.');
+ if(raw.Selection?.DryRun===true)throw Error('Dry run: no executed assessment.');
+ let rawTid=raw.TenantId||raw.TenantContext?.TenantId;if(typeof rawTid!=='string'||rawTid.length>200)throw Error('Invalid tenant identifier.');let tid=rawTid.trim();if(!tid)throw Error('Missing tenant ID. Cannot safely associate this report with an assessment.');
+ if(raw.TenantId&&raw.TenantContext?.TenantId&&String(raw.TenantId).toLowerCase()!==String(raw.TenantContext.TenantId).toLowerCase())throw Error('Conflicting tenant IDs.');
+ if(!iso(raw.ExecutedAt))throw Error('Missing or invalid ExecutedAt.');if(raw.Tests.length===0||raw.Tests.length>20000)throw Error('Expected 1–20,000 test rows.');
+ const counts=new Map();for(const r of raw.Tests){if(!r||!RESULTS.includes(r.Result))throw Error('Invalid test result.');if(validId(r.Id))counts.set(r.Id,(counts.get(r.Id)||0)+1);}
+ let tests=[],ambiguous=[];for(const r of raw.Tests){let t={id:validId(r.Id)?r.Id:'',title:str(r.Title||r.Name||r.Id),result:r.Result,severity:str(r.Severity,30),parentId:validId(r.ParentId)?r.ParentId:'',control:Array.isArray(r.Control)?r.Control.filter(validId).slice(0,50):validId(r.Control)?[r.Control]:[],reasonCode:str(r.ReasonCode,100)};if(!t.id||counts.get(t.id)>1){ambiguous.push({...t,reason:t.id?'Duplicate ID':'Missing or invalid ID'});}else tests.push(t);}
+ let packs=Array.isArray(raw.Packs)?raw.Packs.filter(x=>x&&typeof x==='object').slice(0,1000).map(x=>({id:str(x.Id,300),code:str(x.Code,80),version:str(x.Version,80),status:str(x.Status,80)})):[];
+ return {tenantId:tid.toLowerCase(),tenantName:str(raw.TenantName||raw.TenantContext?.TenantName,160),at:new Date(raw.ExecutedAt).toISOString(),version:str(raw.CatalogVersion||raw.CurrentVersion,80),schema:str(raw.SchemaVersion||'2.x',20),tests,ambiguous,packs};}
+const fileLimit=60*1024*1024;
+function projectFile(p,limit=fileLimit){
+ const json=JSON.stringify(p);
+ if(new Blob([json]).size>limit)throw Error('This change would exceed the 60 MiB project limit. Your project is unchanged. Download it before starting a separate assessment.');
+ return json
+}
+function importReport(raw){let r=parseReport(raw);if(project.tenantId&&project.tenantId!==r.tenantId)throw Error('Different tenant. Open or create a separate project; this import was rejected.');if(project.runs.some(x=>x.at===r.at)){let old=project.runs.find(x=>x.at===r.at);if(JSON.stringify(old)===JSON.stringify(r)){msg('This run is already imported.');return;}throw Error('A different report has the same execution timestamp. Merge partitions with Maester before importing.');}if(project.runs.length>=100)throw Error('Prototype limit: 100 runs per project.');const updated={...project,tenantId:r.tenantId,tenantName:project.tenantName||r.tenantName,runs:[...project.runs,r].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))};projectFile(updated);project=updated;setDirty();clearFilters();returnView=null;tab='overview';render();msg(`Imported ${r.tests.length} uniquely identifiable test rows. ${r.ambiguous.length?`${r.ambiguous.length} ambiguous rows kept separately; no tracking linkage. `:''}Existing evidence records and decisions were retained. ${r.at===latest().at?'Latest snapshot updated.':'Earlier run added to history; latest snapshot unchanged.'}`);}
+function record(id,kind='review'){return (kind==='test'?project.testRecords:project.records)[id]||{};}
+const bundTitles=['Customer Lockbox approvals','Classification and labelling','Monitoring and audit reports','Employee sign-in methods','Guest access and lifecycle','Power Platform connector rules','Data use by device category','Account disablement and synchronisation','Privileged access and emergency accounts'];
+function reviewTitle(i){return i.pack==='CH-BUND'&&/^CHBUND[.]REV[.]0[1-9]$/.test(i.id)?bundTitles[Number(i.id.slice(-2))-1]:i.title}
+function activeItems(){return [...CATALOGUE.items,...project.custom].filter(x=>project.profiles.includes(x.pack)||x.pack==='Custom');}
+function cls(s){return ['Passed','Supported within scope','Closed'].includes(s)?'good':['Failed','Error','Deviation — action agreed'].includes(s)?'bad':['Investigate','Waiting','Evidence requested','In review','In progress'].includes(s)?'warn':['Alternative accepted','Risk accepted','Not applicable'].includes(s)?'info':'mute';}function tag(s){return node('span',s||'—','tag '+cls(s));}
+function observations(ids){const now=latest();return ids.map(id=>{let rows=(now?.tests||[]).filter(t=>t.id===id||t.parentId===id);if(now?.ambiguous.some(t=>t.id===id||t.parentId===id))return id+': '+(rows.length?rows.map(t=>t.result).join(', ')+' · ':'')+'ambiguous rows excluded';return `${id}: ${rows.length?rows.map(t=>t.result).join(', '):'not observed in latest run'}`;}).join('\n');}
+function evidenceSignature(i,kind){const r=latest();if(!r)return '';const ids=kind==='test'?[i.id]:i.tests;if(!ids.length)return '';const rows=r.tests.filter(t=>ids.includes(t.id)||ids.includes(t.parentId)).map(t=>[t.id,t.result,t.parentId,[...t.control].sort(),t.reasonCode]).sort((a,b)=>a[0].localeCompare(b[0]));const relevant=r.packs.filter(p=>kind==='test'?i.id.startsWith('MP.'+p.code+'.'):ids.some(id=>id.startsWith('MP.'+p.code+'.'))).sort((a,b)=>a.id.localeCompare(b.id));return JSON.stringify([r.version,r.schema,relevant,rows, r.ambiguous.filter(t=>ids.includes(t.id)||ids.includes(t.parentId)).map(t=>[t.id,t.result,t.reason])]);}
+function followReasons(i,kind='review'){let r=record(i.id,kind),today=day(),a=[];if(r.task!=='Closed'&&r.due&&r.due<today)a.push('Action overdue');if(r.reviewDate&&r.reviewDate<=today)a.push('Review due');let sig=r.updatedAt?evidenceSignature(i,kind):'';if(r.updatedAt&&sig&&r.evidenceSignature!==sig)a.push(r.evidenceSignature?'Technical evidence changed':'Evidence not acknowledged');return a;}
+function followCell(i,kind){let r=record(i.id,kind),d=titleCell(r.owner||'Unassigned',r.due||'No due date');for(let x of followReasons(i,kind))d.append(node('div',x,'tag warn'));return d;}
+function refreshHeader(){ $('#projectTitle').textContent=project.tenantName||'New assessment';$('#projectMeta').textContent=(project.tenantId?'Tenant '+project.tenantId+' · ':'')+(latest()?`Latest: ${latest().at.slice(0,16).replace('T',' ')} UTC · ${project.runs.length} run${project.runs.length===1?'':'s'}`: 'No report imported')+(dirty?' · Unsaved changes':'');}
+const editorPanel=document.getElementById('editor');
+function lockPanel(lock){
+ const host=document.querySelector('#content');
+ if(host.classList.toggle)host.classList.toggle('editing',lock);
+ if(typeof HTMLElement!=='undefined'&&!('inert' in HTMLElement.prototype)){
+ for(const el of document.querySelectorAll('main > section:first-child input,main > section:first-child button,#tabs button,.filters input,.filters button,.filters select,.queue button'))el.disabled=lock
+ }
+
+ for(const e of document.querySelectorAll('main > section:first-child,#tabs,.filters,.pages,.queue,#content > details'))e.inert=lock;
+}
+function closePanel(){
+ editorPanel.close();document.body.append(editorPanel);lockPanel(false);editing=null;
+}
+function clearFilters(){query=followFilter=packFilter=statusFilter=resultFilter=''}
+let returnView=null;
+function jumpTo(which,id){if(tab==='review'||tab==='tests')returnView={tab,chosen,query,packFilter,statusFilter,resultFilter,followFilter};else returnView=null;clearFilters();tab=which;chosen=id;render();document.querySelector('.entry[aria-pressed=true]')?.focus({preventScroll:true})}
+let chosen='';
+function render(){
+$('#scopeLabel').textContent='Assessment scope · '+(project.profiles.join(' / ')||'Choose profiles')+'   ·   Changes held in memory';
+if(!project.profiles.length&&!latest())$('#scopePanel').open=true;else if(tab==='overview'&&project.profiles.length)$('#scopePanel').open=false;
+refreshHeader();let p=$('#profiles');p.replaceChildren();for(const name of PROFILES){let l=node('label'),c=document.createElement('input');c.type='checkbox';c.checked=project.profiles.includes(name);c.onchange=()=>{const profiles=c.checked?[...project.profiles,name]:project.profiles.filter(x=>x!==name);try{projectFile({...project,profiles})}catch(err){c.checked=!c.checked;msg(err.message,true);return}project.profiles=profiles;setDirty();render();$('#scopePanel').open=true;};l.append(c,document.createTextNode(name));p.append(l);}let items=activeItems(),open=items.filter(x=>(record(x.id).task||'Open')!=='Closed').length;let ts=latest()?.tests||[];let stats=$('#stats');stats.replaceChildren();for(let [v,l] of [[ts.length+(latest()?.ambiguous?.length||0),'Rows in latest run'],[ts.filter(t=>['Failed','Investigate','Error','Skipped'].includes(t.result)).length,'Technical findings to consider'],[items.length,'Manual / hybrid review items'],[open,'Review actions not closed'],[items.filter(i=>followReasons(i).length).length,'Review items needing attention']]){let e=node('div',undefined,'stat');e.append(node('b',String(v)),node('span',l));stats.append(e);}for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',b.dataset.tab===tab);renderContent();}
+function select(opts,val,fn){let s=node('select');for(const [v,l] of opts){let o=node('option',l);o.value=v;s.append(o);}s.value=val;s.onchange=()=>fn(s.value);return s;}
+function table(headers,rows){let w=node('div',undefined,'tablewrap'),t=node('table'),h=node('thead'),tr=node('tr');headers.forEach(x=>tr.append(node('th',x)));h.append(tr);let b=node('tbody');for(const r of rows){let tr=node('tr');r.forEach(v=>{let td=node('td');td.append(typeof v==='string'?document.createTextNode(v):v);tr.append(td);});b.append(tr);}t.append(h,b);w.append(t);return w;}
+function titleCell(a,b,c){let d=node('div');d.append(node('strong',a),node('div',b,'quiet'));if(c)d.append(node('div',c,'quiet'));return d;}
+function editButton(item,kind){let b=node('button','Review');b.onclick=()=>openEditor(item,kind);return b;}
+function filters(container,kind){let f=node('div',undefined,'filters'),i=node('input');i.placeholder='Search by title, ID, source or owner';i.value=query;i.setAttribute('aria-label','Search');i.oninput=()=>{query=i.value;drawRows(kind);};f.append(i);if(kind==='review'){f.append(select([['','All profiles'],...PROFILES.map(x=>[x,x]),['Custom','Custom']],packFilter,v=>{packFilter=v;drawRows(kind)}),select([['','All evidence states'],...OUTCOMES.map(x=>[x,x])],statusFilter,v=>{statusFilter=v;drawRows(kind)}));let b=node('button','Add review item');b.onclick=addCustom;f.append(b);}else f.append(select([['','All verdicts'],...RESULTS.map(x=>[x,x]),['Missing','Not observed in latest run']],resultFilter,v=>{resultFilter=v;drawRows(kind)}));f.append(select([['','All follow-ups'],['attention','Needs attention'],['open','Action not closed'],['closed','Closed'],...extraQueues[kind]],followFilter,v=>{followFilter=v;drawRows(kind)}));if(returnView&&returnView.tab!==tab){let back=node('button','← Back to queue');back.onclick=()=>{({tab,chosen,query,packFilter,statusFilter,resultFilter,followFilter}=returnView);returnView=null;render()};f.append(back)}
+let reset=node('button','Clear filters');reset.onclick=()=>{clearFilters();renderContent()};f.append(reset);
+let ex=node('button','Export CSV');ex.onclick=()=>exportCsv(kind);f.append(ex);for(const el of f.querySelectorAll('select'))el.setAttribute('aria-label',el.options[0].textContent);let more=node('button',followFilter||packFilter||resultFilter||statusFilter?'Filters active':'Filters and export','more');more.setAttribute('aria-expanded','false');more.onclick=()=>{const visible=f.classList.toggle('expanded');more.setAttribute('aria-expanded',String(visible));more.textContent=visible?'Hide controls':'Filters and export'};f.append(more);container.append(f,node('div',undefined,'results'));drawRows(kind);}
+function filtered(kind){const q=query.toLowerCase();const subset=kind==='test'&&['added','changed','absent'].includes(followFilter)?new Set(changes().filter(d=>d.type===followFilter).map(d=>d.id)):null;
+const match=i=>subset?subset.has(i.id):inQueue(i,kind,followFilter);if(kind==='review')return activeItems().filter(i=>match(i)&&(!packFilter||i.pack===packFilter)&&(!statusFilter||(record(i.id).outcome||'Unassessed')===statusFilter)&&[i.id,i.title,reviewTitle(i),i.source,record(i.id).owner||''].join(' ').toLowerCase().includes(q));return allTests().filter(t=>match(t)&&(!resultFilter||(resultFilter==='Missing'?!t.current&&!t.unclear:t.current&&t.result===resultFilter))&&[t.id,t.title,...t.control,record(t.id,'test').owner||''].join(' ').toLowerCase().includes(q));}
+function drawRows(kind){
+ const w=$('.results'),a=filtered(kind),manual=kind==='review';
+ w.replaceChildren();
+ $('#content h2').textContent=(manual?'Evidence & decisions':'Technical findings')+'  ·  '+a.length;
+ if(!a.length){w.append(node('div',manual&&!activeItems().length?'Choose a profile above, add a review item, or try the fictional demo.':!manual&&!latest()?'Import a Maester report or try the fictional demo.':'No matches. Try clearing a filter.','empty'));return}
+ const deltaMap=new Map(manual?[]:changes().map(d=>[d.id,d]));const list=node('div',undefined,'queue'),detail=node('aside');w.append(list,detail);
+ const pageSize=100,offset=Math.floor(Math.max(0,a.findIndex(x=>x.id===chosen))/pageSize)*pageSize;
+ if(a.length>pageSize){
+ const nav=node('div',undefined,'pages'),prev=node('button','Previous'),next=node('button','Next');
+ function move(pos){chosen=a[pos].id;drawRows(kind);document.querySelector('.entry[aria-pressed=true]')?.focus({preventScroll:true})}
+ prev.disabled=offset===0;next.disabled=offset+pageSize>=a.length;
+ prev.onclick=()=>move(offset-pageSize);next.onclick=()=>move(offset+pageSize);
+ nav.append(prev,node('span',(offset+1)+'–'+Math.min(offset+pageSize,a.length)+' of '+a.length+' · CSV includes all matches'),next);w.replaceChildren(nav,list,detail);
+ }
+ for(const i of a.slice(offset,offset+pageSize)){
+ const r=record(i.id,kind),b=node('button',undefined,'entry'),state=manual?r.outcome||'Unassessed':i.current?i.result:i.unclear?'Ambiguous ID':'Not observed',why=followReasons(i,kind);
+ b.append(node('div',i.id+'  /  '+(manual?i.pack:i.severity||'No severity')+(manual&&reviewTitle(i)!==i.title?' · '+i.source:''),'code'),node('strong',reviewTitle(i)),tag(state),tag(r.task||'Open'),node('span',[r.owner||'Unassigned',r.due,...why].filter(Boolean).join(' · '),'quiet'));
+ const diff=deltaMap.get(i.id);if(diff)b.append(node('div',diff.from+' → '+diff.to,'quiet'));list.append(b);
+ b.onclick=()=>{
+ chosen=i.id;list.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');
+ const bar=node('div',undefined,'bar'),edit=editButton(i,kind);edit.textContent='Edit review';const action=node('button','Assign follow-up');action.onclick=()=>openEditor(i,kind,'action');const ops=node('div',undefined,'actions');ops.append(edit,action);bar.append(node('span',i.id,'code'),ops);detail.replaceChildren(bar,node('h2',reviewTitle(i)));
+ function section(title,...parts){detail.append(node('h3',title));for(const x of parts.filter(Boolean))detail.append(node('p',x))}
+ section('Technical observation',manual?observations(i.tests)||'Manual evidence only':i.current?i.result:(i.unclear?'Ambiguous ID in latest run. Last unique verdict: ':'Absent from latest run. Previous verdict: ')+i.result);
+ if(r.acknowledgedRun)detail.append(node('p','Last acknowledged run · '+r.acknowledgedRun.slice(0,16).replace('T',' ')+' UTC','quiet'));
+ if(diff)section('Previous → latest',diff.from+' → '+diff.to);
+ const related=manual?allTests().filter(t=>i.tests.includes(t.id)||i.tests.includes(t.parentId)):activeItems().filter(x=>x.tests.includes(i.id)||x.tests.includes(i.parentId));
+ if(related.length){detail.append(node('h3',manual?'Linked findings':'Linked reviews in scope'));for(const link of related){let jump=node('button',link.id+' · '+reviewTitle(link),'jump');jump.onclick=()=>jumpTo(manual?'tests':'review',link.id);detail.append(jump)}}
+ if(manual)section('Evidence to request',i.evidence,i.source);
+ section(manual?'Human judgement':'Review notes',manual?state:'',r.scope,r.policy,r.evidence,r.evidenceDate&&'Collected '+r.evidenceDate,r.decision,...why);
+ section('Follow-up',[r.task||'Open',r.owner||'Unassigned',r.due].filter(Boolean).join(' · '),r.next,r.reviewDate&&'Review due '+r.reviewDate);
+ detail.scrollTop=0;
+ };
+ b.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const n=e.key==='ArrowDown'?b.nextElementSibling:b.previousElementSibling;if(n){n.focus();n.click()}else{const j=a.indexOf(i)+(e.key==='ArrowDown'?1:-1);if(a[j]){chosen=a[j].id;drawRows(kind);document.querySelector('.entry[aria-pressed=true]')?.focus({preventScroll:true})}}}};
+ if(i.id===chosen)b.click()
+ }
+ if(!list.querySelector('[aria-pressed=true]'))list.firstChild.click();
+ const sel=list.querySelector('[aria-pressed=true]');list.scrollTop=sel.offsetTop-list.firstChild.offsetTop-80;
+}
+function changes(){
+ const a=project.runs[project.runs.length-2],b=latest();
+ if(!a)return [];
+ const prev=new Map(a.tests.map(t=>[t.id,t.result])),now=new Map(b.tests.map(t=>[t.id,t.result]));
+ const unclear=new Set([...a.ambiguous,...b.ambiguous].map(t=>t.id));
+ return [...new Set([...prev.keys(),...now.keys()])].filter(id=>!unclear.has(id)&&prev.get(id)!==now.get(id)).map(id=>({id,from:prev.get(id)||'Not observed',to:now.get(id)||'Not observed',type:!prev.has(id)?'added':!now.has(id)?'absent':'changed'}))
+}
+function day(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+
+function overview(c){
+ const a=project.runs[project.runs.length-2],b=latest(),delta=changes(),reviews=activeItems(),tests=allTests(),today=day();
+ const wrap=node('div',undefined,'overview'),left=node('div'),right=node('div',undefined,'contextCol');
+ c.append(wrap);wrap.append(left,right);
+ function heading(parent,title,desc){parent.append(node('h2',title));if(desc)parent.append(node('p',desc,'quiet'))}
+ function line(parent,n,label,hint,fn){
+ const el=node('button',undefined,'workline'),body=node('span');
+ body.append(node('strong',label),node('small',hint));el.append(node('b',String(n)),body,node('span',n?'→':'·'));
+ el.disabled=!n;el.onclick=fn;parent.append(el)
+ }
+ function open(kind,filter){clearFilters();followFilter=filter;tab=kind==='review'?'review':'tests';chosen='';render()}
+ heading(left,'What needs attention','An item can appear in several queues. Dates use your local calendar.');
+ const why=reviews.map(i=>followReasons(i,'review'));
+ for(const [key,title,desc] of [['changedEvidence','Evidence to revisit','Linked observations changed or have yet to be acknowledged.'],['overdue','Overdue actions','The due date has passed and the action is still open.'],['dueReview','Reviews due','The next review date is today or earlier.'],['waiting','Waiting for evidence','A reviewer requested evidence.'],['unassessed','Unassessed','No evidence outcome recorded yet.']]){
+ line(left,reviews.filter((i,j)=>inQueue(i,'review',key,why[j])).length,title,desc,()=>open('review',key))
+ }
+ line(left,tests.filter(i=>followReasons(i,'test').length).length,'Technical follow-ups','Findings with a due review, overdue action or evidence to revisit.',()=>open('test','attention'));
+ heading(left,'Latest two runs',a?a.at.slice(0,16).replace('T',' ')+' → '+b.at.slice(0,16).replace('T',' ')+' UTC':b?'Import another run for this tenant to compare observations.':'Import a Maester JSON report to see observations.');
+ if(a){
+ if(a.version!==b.version||a.schema!==b.schema||JSON.stringify(a.packs)!==JSON.stringify(b.packs))left.append(node('p','Catalogue, schema or pack details differ. Check comparability before interpreting changes.','caution'));
+ if(a.ambiguous.length||b.ambiguous.length)left.append(node('p','Rows without reliable IDs are excluded from comparison. See run history for counts.','caution'));
+ const adverse=delta.filter(d=>d.from==='Passed'&&['Failed','Investigate'].includes(d.to)).length;
+ for(const [key,label,note] of [['changed','Changed verdicts',adverse+' moved from Passed to Failed or Investigate.'],['added','Newly observed','Present only in the later run of this pair.'],['absent','No longer observed','Missing from the latest run. No verdict inferred.']])line(left,delta.filter(d=>d.type===key).length,label,note,()=>open('test',key));
+ }
+ heading(right,'Coming up','Next five action and review dates');
+ const future=[];
+ for(const [list,k] of [[reviews,'review'],[tests,'test']])for(const i of list){
+ const r=record(i.id,k);
+ for(const [date,label] of [[r.task!=='Closed'&&r.due,'Action'],[r.reviewDate,'Review']])if(date&&date>=today&&/^\d{4}-\d{2}-\d{2}$/.test(date))future.push({date,label,i,k})
+ }
+ for(const {date,label,i,k} of future.sort((x,y)=>x.date.localeCompare(y.date)).slice(0,5)){
+ const link=node('button',undefined,'dateLink');link.append(node('span',date+' · '+label,'code'),node('strong',reviewTitle(i)),node('small',record(i.id,k).owner||'Unassigned'));link.onclick=()=>jumpTo(k==='test'?'tests':'review',i.id);right.append(link)
+ }
+ if(!future.length)right.append(node('p','No upcoming dates recorded.'));
+ heading(right,'Scope','Review items by profile');
+ for(const name of [...new Set([...project.profiles,...reviews.map(i=>i.pack)])]){
+ const group=reviews.filter(i=>i.pack===name);line(right,group.length,name,group.filter(i=>!record(i.id).outcome||record(i.id).outcome==='Unassessed').length+' unassessed',()=>{clearFilters();tab='review';packFilter=name;chosen='';render()})
+ }
+ if(!reviews.length)right.append(node('p','Choose profiles under Assessment scope or add your own review item.'));
+ if(b){heading(right,'Latest observations','Unique test IDs · '+b.at.slice(0,10)+' UTC');
+ for(const result of RESULTS){const count=b.tests.filter(t=>t.result===result).length;if(count)line(right,count,result,'Open findings',()=>{clearFilters();resultFilter=result;tab='tests';chosen='';render()})}
+ if(b.ambiguous.length)right.append(node('p',b.ambiguous.length+' ambiguous rows excluded. See Technical findings.','caution'))}
+}
+const extraQueues={review:[['changedEvidence','Evidence to revisit'],['overdue','Overdue actions'],['dueReview','Reviews due'],['waiting','Waiting for evidence'],['unassessed','Unassessed']],test:[['changed','Changed verdicts'],['added','Newly observed'],['absent','No longer observed']]};
+function inQueue(i,k,key,reasons){
+ const r=record(i.id,k);
+ if(!key)return true;
+ if(key==='waiting')return r.outcome==='Evidence requested';
+ if(key==='unassessed')return !r.outcome||r.outcome==='Unassessed';
+ if(key==='open')return r.task!=='Closed';
+ if(key==='closed')return r.task==='Closed';
+ const why=reasons||followReasons(i,k);
+ if(key==='attention')return why.length>0;
+ if(key==='overdue')return why.includes('Action overdue');
+ if(key==='dueReview')return why.includes('Review due');
+ return key==='changedEvidence'&&why.some(x=>x==='Technical evidence changed'||x==='Evidence not acknowledged')
+}
+
+function renderContent(){let c=$('#content');c.replaceChildren();if(tab==='overview'){overview(c);return}if(tab==='review'){c.append(node('h2','Evidence & decisions'),node('p','Keep the technical verdict and the accountable human judgement separate. Starter prompts are provisional and require scope confirmation.','quiet'));filters(c,'review');}else if(tab==='tests'){c.append(node('h2','Technical findings'),node('p','Verdicts are imported as reported. A pass does not close a task or establish compliance; an absent result does not mean a failure.','quiet'));filters(c,'test');let ambiguous=latest()?.ambiguous||[];if(ambiguous.length){let d=node('details');d.append(node('summary',`${ambiguous.length} ambiguous rows — no stable tracking ID`),node('p','These rows remain visible but are excluded from automatic decision linking. Correct duplicate or missing test IDs upstream.','quiet'),table(['Original ID','Test','Verdict','Reason'],ambiguous.map(t=>[t.id||'—',t.title,t.result,t.reason])));c.append(d);}}else{c.append(node('h2','Run history'),node('p','Newest run supplies the latest snapshot. Earlier runs remain visible; missing rows do not imply a pass or fail. Different catalogue versions may not be comparable.','quiet'));if(!project.runs.length){c.append(node('div','No reports yet.','empty'));return;}c.append(table(['Run (UTC)','Catalogue / schema','Ambiguous','Passed','Failed','Investigate','Skipped','NotRun','Error'],[...project.runs].reverse().map(r=>[r.at,r.version+' / '+r.schema,String(r.ambiguous?.length||0),...RESULTS.map(s=>String(r.tests.filter(t=>t.result===s).length))])));let d=node('details'),s=node('summary','Compare last two runs (same test IDs)');d.append(s);if(project.runs.length>1){let a=project.runs[project.runs.length-2],b=latest(),am=new Map(a.tests.map(t=>[t.id,t.result])),bm=new Map(b.tests.map(t=>[t.id,t.result]));if(a.version!==b.version||a.schema!==b.schema||JSON.stringify(a.packs)!==JSON.stringify(b.packs))d.append(node('p','Versions differ; changes are indicative only.','quiet'));if(a.ambiguous.length||b.ambiguous.length)d.append(node('p','Ambiguous IDs excluded from comparison.'));let rows=changes().map(x=>[x.id,x.from,x.to]);d.append(rows.length?table(['ID','Earlier','Latest'],rows):node('p','No verdict changes for observed IDs.'));}else d.append(node('p','Import a second run to compare.'));c.append(d);let p=latest()?.packs||[];if(p.length)c.append(node('h3','Latest reported pack versions'),table(['Pack','Version','Status'],p.map(x=>[x.code||x.id,x.version||'Unknown',x.status||'Unknown'])));}}
+const fields=[['outcome','Evidence outcome','select',OUTCOMES],['task','Action status','select',TASKS],['owner','Accountable owner','text'],['due','Due date','date'],['scope','Applicable scope / applicability rationale','textarea'],['policy','Approved local policy / decision','textarea'],['evidence','Evidence references (not attachments)','textarea'],['evidenceDate','Evidence collected on','date'],['decision','Alternatives / exception / risk acceptance rationale','textarea'],['next','Next action','textarea'],['reviewDate','Next review date','date']];
+function openEditor(i,kind,start='decision'){
+ formChanged=false; editing={item:i,kind};
+ const manual=kind==='review',r=record(i.id,kind),c=$('#editContext'),now=latest();
+ $('#editTitle').textContent=reviewTitle(i);
+ c.replaceChildren(node('div',i.id+(manual?' · '+i.pack:''),'code'));
+ c.append(node('h3','Technical evidence'));
+ if(now)c.append(node('p','Latest run · '+now.at.slice(0,16).replace('T',' ')+' UTC','quiet'));
+ const ids=manual?i.tests:[i.id];
+ if(!ids.length)c.append(node('p','Manual review. No linked tests.'));
+ else if(!now)c.append(node('p','No report imported.'));
+ else{
+ const prev=project.runs[project.runs.length-2];
+ const prior=new Map((prev?.tests||[]).map(t=>[t.id,t.result]));
+ const linked=t=>ids.includes(t.id)||ids.includes(t.parentId);
+ const rows=now.tests.filter(linked),unclear=now.ambiguous.filter(linked);
+ const missing=ids.filter(id=>![...rows,...unclear].some(t=>t.id===id||t.parentId===id));
+ for(const t of rows){
+ const block=node('div',undefined,'observed');
+ block.append(node('div',t.id,'code'),node('strong',t.title||t.id));
+ const old=prior.get(t.id);
+ if(old&&old!==t.result)block.append(node('span','Previous run · '+old+' → ','quiet'));
+ block.append(tag(t.result));c.append(block)
+ }
+ for(const id of missing)c.append(node('p',id+' · Not observed in the latest run','quiet'));
+ if(unclear.length)c.append(node('p',unclear.length+' ambiguous rows excluded from linking.','caution'));
+ if(prev&&(prev.version!==now.version||prev.schema!==now.schema||JSON.stringify(prev.packs)!==JSON.stringify(now.packs)))c.append(node('p','Versions or pack details differ. Check comparability.','quiet'));
+ }
+ for(const why of followReasons(i,kind))c.append(node('span',why,'tag warn'));
+ const sig=evidenceSignature(i,kind);
+ if(sig&&sig!==r.evidenceSignature){
+ const ack=node('input'),label=node('label',undefined,'ack');ack.type='checkbox';ack.name='acknowledge';
+ label.append(ack,document.createTextNode(' I reviewed these observations, including any gaps.'));c.append(label)
+ }else if(sig)c.append(node('p','Current evidence acknowledged.','quiet'));
+ if(manual)c.append(node('h3','Evidence to request'),node('p',i.evidence),node('p','Suggested owner · '+(i.ownerHint||'Control owner'),'quiet'),node('p',i.source,'quiet'));
+ const panels={decision:$('#decisionFields'),action:$('#actionFields')};
+ const buttons={decision:$('#decisionTab'),action:$('#actionTab')};
+ const inputs={};
+ for(const k of Object.keys(panels)){
+ panels[k].replaceChildren();buttons[k].onclick=()=>showPart(k)
+ }
+ function showPart(part){
+ for(const k of Object.keys(panels)){panels[k].hidden=k!==part;buttons[k].setAttribute('aria-pressed',String(k===part))}
+ }
+ editing.showPart=showPart;editing.inputs=inputs;
+ buttons.decision.textContent=manual?'Evidence & decision':'Review notes';
+ const captions={scope:'Scope and applicability',policy:'Local policy or approved decision',decision:'Rationale and alternatives',evidence:'Evidence references',owner:'Accountable owner',next:'Next action'};
+ for(const key of ['outcome','evidenceDate','scope','evidence','policy','decision','task','owner','due','reviewDate','next']){
+ if(!manual&&key==='outcome')continue;
+ const [,label,type,options]=fields.find(x=>x[0]===key);
+ const group=['task','owner','due','reviewDate','next'].includes(key)?'action':'decision';
+ let l=node('label',captions[key]||label,'field '+(key==='next'||(!manual&&key==='evidenceDate')?'full':'')),e;
+ if(type==='select')e=select(options.map(x=>[x,x]),r[key]||options[0],()=>{});
+ else{e=node(type==='textarea'?'textarea':'input');if(type!=='textarea')e.type=type;e.value=r[key]||'';e.maxLength=10000;}
+ e.name=key;inputs[key]=e;l.append(e);panels[group].append(l)
+ }
+ $('#editError').hidden=true;
+ showPart(start);
+ const pane=document.querySelector('aside');pane.replaceChildren(editorPanel);editorPanel.show();lockPanel(true);pane.scrollTop=0;
+ buttons[start].focus({preventScroll:true});if(innerWidth<801)pane.scrollIntoView();
+}
+function warnField(key,message){
+ editing.showPart('decision');const err=$('#editError');err.textContent=message;err.hidden=false;editing.inputs[key].focus()
+}
+$('#editForm').onsubmit=e=>{e.preventDefault();let {item,kind}=editing, data=Object.fromEntries(new FormData(e.target));if(kind==='review'&&['Not applicable','Risk accepted','Alternative accepted'].includes(data.outcome)&&!data.decision.trim()){warnField('decision','Record a rationale before accepting this outcome.');return;}if(kind==='review'&&data.outcome==='Supported within scope'&&(!data.evidence.trim()||!data.scope.trim())){warnField(!data.scope.trim()?'scope':'evidence','Record the evidence reference and applicable scope first.');return;}data.updatedAt=new Date().toISOString();const old=record(item.id,kind),ack=data.acknowledge==='on';delete data.acknowledge;
+data.evidenceSignature=ack?evidenceSignature(item,kind):old.evidenceSignature||'';data.acknowledgedRun=ack?latest()?.at||'':old.acknowledgedRun||'';const bucket=kind==='test'?'testRecords':'records';
+const updated={...project,[bucket]:Object.assign(dict(),project[bucket],{[item.id]:data})};
+try{projectFile(updated)}catch(err){$('#editError').textContent=err.message;$('#editError').hidden=false;return}
+project=updated;setDirty();closePanel();render();};$('#cancel').onclick=()=>{if(formChanged&&!confirm('Discard unapplied edits?'))return;closePanel();render();document.querySelector('.entry[aria-pressed=true]')?.focus({preventScroll:true})};
+let formChanged=false;
+$('#editForm').oninput=()=>formChanged=true;
+document.addEventListener('keydown',e=>{if(editorPanel.open&&e.key==='Escape'){$('#cancel').click();e.preventDefault()}});
+
+function addCustom(){let t=prompt('Title of additional review item');if(!t?.trim())return;let id='CUSTOM.'+Date.now()+'.'+Math.random().toString(36).slice(2,8);let i={id,pack:'Custom',mode:'Manual',topic:'Custom',title:t.trim().slice(0,300),source:'Organisation-defined',evidence:'Record the evidence expected in the review.',ownerHint:'',tests:[]};try{projectFile({...project,custom:[...project.custom,i]})}catch(err){msg(err.message,true);return}project.custom.push(i);clearFilters();chosen=id;setDirty();render();openEditor(i,'review');}
+function download(name,content,type){let a=node('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function save(){download('maester-assurance-project.json',projectFile(project),'application/json');msg('Project export requested. Keep the downloaded file in an approved location.');/* browser cannot prove download persisted */}
+function csv(v){let s=String(v??'');if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.split('"').join('""')+'"';}
+function exportCsv(kind){let headers=['ID','Title','Profile / framework','Method','Latest technical evidence','Evidence outcome','Action status','Owner','Due','Scope','Local policy','Evidence references','Evidence date','Decision / exception','Next action','Review date','Attention','Acknowledged run'];let rows=filtered(kind).map(i=>{let r=record(i.id,kind);return [i.id,i.title,kind==='review'?i.pack:i.control.join('; '),kind==='review'?i.mode:'Automated',kind==='review'?observations(i.tests):i.current?i.result:i.unclear?'Ambiguous ID':'Not observed (last: '+i.result+')',r.outcome||'Unassessed',r.task||'Open',r.owner,r.due,r.scope,r.policy,r.evidence,r.evidenceDate,r.decision,r.next,r.reviewDate,followReasons(i,kind).join('; '),r.acknowledgedRun]});download(`maester-${kind}.csv`,[headers,...rows].map(r=>r.map(csv).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
+function validateProject(p){if(!p||p.format!=='swiss-maester-assurance-project'||p.version!==1||!Array.isArray(p.runs)||p.runs.length>100||!Array.isArray(p.custom)||!Array.isArray(p.profiles))throw Error('Unsupported project format.');if(![CATALOGUE.version,'0.1.0'].includes(p.catalogueVersion))throw Error('Unsupported catalogue version; explicit migration required.');let n=fresh();n.tenantId=p.tenantId===null?null:str(p.tenantId,200).toLowerCase();if(p.tenantId!==null&&!n.tenantId)throw Error('Invalid project tenant.');n.tenantName=str(p.tenantName,160);n.profiles=[...new Set(p.profiles.filter(x=>PROFILES.includes(x)))];let dates=new Set();for(let r of p.runs){if(!r||r.tenantId!==n.tenantId||!iso(r.at)||dates.has(new Date(r.at).toISOString())||!Array.isArray(r.tests))throw Error('Invalid run history.');dates.add(new Date(r.at).toISOString());let parsed=parseReport({TenantId:r.tenantId,TenantName:r.tenantName,ExecutedAt:r.at,SchemaVersion:r.schema,CatalogVersion:r.version,Packs:(r.packs||[]).map(x=>({Id:x.id,Code:x.code,Version:x.version,Status:x.status})),Tests:[...r.tests,...(r.ambiguous||[])].map(t=>({Id:t.id,Title:t.title,Result:t.result,Severity:t.severity,ParentId:t.parentId,Control:t.control,ReasonCode:t.reasonCode}))});n.runs.push(parsed);}n.runs.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));let ids=new Set();for(const i of p.custom){if(!i||!validId(i.id)||!i.id.startsWith('CUSTOM.')||ids.has(i.id))throw Error('Invalid custom item.');ids.add(i.id);n.custom.push({id:i.id,pack:'Custom',mode:'Manual',topic:'Custom',title:str(i.title,300),source:'Organisation-defined',evidence:'Record the evidence expected in the review.',ownerHint:'',tests:[]});}for(let k of ['records','testRecords']){if(!p[k]||typeof p[k]!=='object'||Array.isArray(p[k]))throw Error('Invalid records.');for(const [id,r] of Object.entries(p[k])){if(!validId(id)||!r||typeof r!=='object'||Array.isArray(r))throw Error('Invalid record.');let clean=dict();for(const [key] of fields)clean[key]=str(r[key],10000);if(clean.outcome&&!OUTCOMES.includes(clean.outcome)||clean.task&&!TASKS.includes(clean.task))throw Error('Invalid record state.');clean.updatedAt=str(r.updatedAt,80);clean.evidenceSignature=str(r.evidenceSignature,fileLimit);clean.acknowledgedRun=str(r.acknowledgedRun,80);for(const key in clean)if(clean[key]==='')delete clean[key];n[k][id]=clean;}}projectFile(n);return n;}
+function allowReplace(){return !dirty||confirm('Discard the current unsaved in-memory assessment? Save a project file first if needed.');}async function readFile(e,fn){let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>fileLimit)throw Error('File exceeds 60 MiB prototype limit.');fn(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));}catch(e){msg(e.message,true);}}
+$('#reportFile').onchange=e=>readFile(e,importReport);$('#projectFile').onchange=e=>readFile(e,p=>{let n=validateProject(p);if(!allowReplace())return;project=n;clearFilters();returnView=null;tab='overview';dirty=false;render();msg('Project restored.');});$('#save').onclick=save;$('#reset').onclick=()=>{if(!allowReplace())return;project=fresh();returnView=null;clearFilters();tab='review';dirty=false;render();msg('New assessment.');};$('#demo').onclick=()=>{if(!allowReplace())return;project=fresh();returnView=null;clearFilters();tab='review';project.profiles=['CH-FINMA','CH-BUND'];const demo={TenantId:'demo-only-not-a-real-tenant',TenantName:'Fictional demo tenant',ExecutedAt:'2026-12-01T10:00:00Z',CatalogVersion:'3.0.0',SchemaVersion:'2.1',Tests:[{Id:'MP.CHFINMA.1001',Title:'Phishing-resistant MFA for privileged roles',Result:'Investigate',Severity:'High',Control:['ch-finma-reference:PRIV-MFA']},{Id:'MP.CHFINMA.1004',Title:'Unified audit ingestion',Result:'Passed',Severity:'High'},{Id:'MP.CHFINMA.1006',Title:'Disable anonymous SharePoint sharing',Result:'Investigate',Severity:'High'},{Id:'MP.CHBUND.1001',Title:'Customer Lockbox enabled',Result:'Skipped',Severity:'Medium'}]};importReport(demo);const log=activeItems().find(i=>i.id==='CHFINMA.LOG.04');
+project.records[log.id]={updatedAt:demo.ExecutedAt,acknowledgedRun:latest().at,evidenceSignature:evidenceSignature(log,'review'),outcome:'Evidence requested',task:'Waiting',owner:'SOC (demo)',next:'Obtain sample retrieval at retention boundary.',due:'2026-12-22'};
+const relativeDay=n=>{const d=new Date(day()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+project.records[log.id].due=relativeDay(6);
+project.records['CHFINMA.EXT.01']={task:'Open',owner:'Collaboration (demo)',due:relativeDay(-2),next:'Confirm which sites allow anonymous links.'};
+project.records['CHBUND.REV.01']={task:'Waiting',reviewDate:day(),owner:'Service owner (demo)',next:'Review the latest observation.'};
+importReport({...demo,ExecutedAt:'2026-12-15T10:00:00Z',Tests:[demo.Tests[0],{...demo.Tests[1],Result:'Investigate'},{...demo.Tests[2],Result:'Passed'},{Id:'MP.CHBUND.1002',Title:'Fictional additional observation',Result:'Passed',Severity:'Medium'}]});
+msg('Fictional assessment · Two December 2026 reports with follow-up dates relative to today.');};for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{returnView=null;tab=b.dataset.tab;query=followFilter=packFilter=statusFilter=resultFilter='';render();};window.addEventListener('beforeunload',e=>{if(dirty||(editorPanel.open&&formChanged)){e.preventDefault();e.returnValue='';}});render();
+</script></body></html>
