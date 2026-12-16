@@ -1,3 +1,10 @@
+## 0.1.2-rc.5 (2026-12-16)
+
+- Guard shared mailbox identity inventory completeness (1011).
+- Narrow targeted MAM observations (1018–1021), requiring explicit consistent assignment signals and explicit settings, including the Android encryption waiver.
+- Isolate collaboration Safe Attachments from Safe Documents (1022).
+- Retain all IDs and existing declared permissions. All offline jobs passed at e403c97; installed runtime acceptance pending.
+
 ## 0.1.2-rc.1 (2026-12-15)
 
 - Add 1018–1026 (seven partial evidence checks and two indicators), preserve earlier IDs.

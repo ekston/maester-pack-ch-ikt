@@ -4,9 +4,9 @@ A community project for Swiss Microsoft 365 architects and security teams. Indep
 
 | Pack | Code | Assessment mode | Current version | Tests |
 | --- | --- | --- | --- | ---: |
-| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.3 | 26 |
+| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.5 | 26 |
 | [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.3 | 7 |
-| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.1 | 11 |
+| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.2 | 11 |
 
 **Release candidate, not a stable public release.** The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.
 
@@ -46,3 +46,5 @@ Source-review RC3 changes two CH-IKT checks (1009 and 1014); prior 04190ed remai
 Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication checklist for current versions.
 
 CH-FINMA RC2 contains seven provisional ambitions and four explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.
+
+CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; a [fresh installed runtime test](validation/rc5-retest.md) is required before publication.
