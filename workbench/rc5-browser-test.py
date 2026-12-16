@@ -27,7 +27,11 @@ with sync_playwright() as pw:
         rows.append({'Id':tid,'Title':tid,'Result':'Investigate','Tag':[tag], 'Control':[],'ResultDetail':{'TestResult':'synthetic-sensitive-detail'}})
     packs=[{'Id':'synthetic.'+code,'Code':code,'Version':version,'Status':'Ready'} for code,version in c['baseline']['packs'].items()]
     report={'TenantId':'fictional-rc5','ExecutedAt':'2026-12-16T10:00:00Z','SchemaVersion':'2.1','CatalogVersion':'3.0.0','Tests':rows,'Packs':packs}
-    upload('reportFile',report);page.get_by_text('Imported 44 uniquely identifiable test rows.',exact=False).wait_for()
+    # Exercise the visible label as a real user would; hidden input must not intercept neighbours.
+    with page.expect_file_chooser() as chooser:
+        page.locator('label.filebtn').filter(has_text='Import Maester JSON').click()
+    chooser.value.set_files({'name':'synthetic.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+    page.get_by_text('Imported 44 uniquely identifiable test rows.',exact=False).wait_for()
     assert page.locator('tbody tr').count()==65
     page.get_by_role('textbox',name='Search').fill('actual encryption')
     page.get_by_role('button',name='Review',exact=True).click()
