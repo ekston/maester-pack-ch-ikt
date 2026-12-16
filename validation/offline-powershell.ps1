@@ -185,4 +185,29 @@ $script:malwarePolicies=@()
 Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Empty inventory'
 $script:malwareError=$true
 Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Inventory access denied'
+# Federal authentication migration and separate Authenticator OTP
+. "$root/maester-pack-ch-bund/helpers/Test-MtChbundMigratedMethod.ps1"
+$authUri='/v1.0/policies/authenticationMethodsPolicy'
+$otpUri='/beta/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/microsoftAuthenticator'
+foreach($method in @('sms','voice','softwareOath')){
+    $methodUri="$authUri/authenticationMethodConfigurations/$method"
+    $script:responses[$authUri]=@{policyMigrationState='migrationComplete'}
+    $script:responses[$methodUri]=@{id=$method;state='disabled'}
+    $script:responses[$otpUri]=@{id='MicrosoftAuthenticator';isSoftwareOathEnabled=$false}
+    Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $true "Migrated $method disabled"
+    $script:responses[$authUri].policyMigrationState='migrationInProgress'
+    Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null "Unmigrated $method"
+    $script:responses[$authUri].policyMigrationState='migrationComplete'
+    $script:responses[$methodUri].state='enabled'
+    Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null "Enabled $method"
+    $script:responses[$methodUri].state='disabled'
+    if($method -eq 'softwareOath'){
+        $script:responses[$otpUri].isSoftwareOathEnabled=$true
+        Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null 'Authenticator OTP remains enabled'
+        $script:responses[$otpUri]=@{id='MicrosoftAuthenticator'}
+        Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null 'Missing beta property requires review'
+    }
+    $script:responses[$methodUri]=@{}
+    Assert-Throws {Test-MtChbundMigratedMethod -Method $method} "Missing $method"
+}
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."

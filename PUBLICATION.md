@@ -9,7 +9,7 @@ This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It 
 | Pack directory | Code | Candidate version | Test IDs |
 |---|---|---|---:|
 | maester-pack-ch-ikt | CHIKT | 0.1.2-rc.3 | 26 |
-| maester-pack-ch-bund | CHBUND | 0.1.2-rc.2 | 7 |
+| maester-pack-ch-bund | CHBUND | 0.1.2-rc.3 | 7 |
 | maester-pack-ch-finma | CHFINMA | 0.2.2-rc.1 | 11 |
 
 Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares the guarded consent predicate with CH-FINMA 1008. CH-BUND and CH-IKT support selected, scoped technical evidence; CH-FINMA describes provisional reference ambitions. 44 test rows do not mean 44 distinct configuration observations or full coverage.
@@ -41,3 +41,5 @@ See [author review checkpoint](validation/author-review-checkpoint.md) and [44-r
 ## Independent review follow-up
 
 The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No publication until blockers are resolved.
+
+CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Verify documented Graph beta read and actual installed execution before preview.

@@ -28,7 +28,7 @@
     ],
     "Notes": [
       "Install the local directory first with Install-MtPack ./maester-pack-ch-bund. Review permissions and code.",
-      "Initial five tests were live validated; the expanded B2B checks require offline and installed-pack validation."
+      "Seven tests were live validated before RC3; authentication migration and OTP corrections require targeted validation."
     ]
   }
 }

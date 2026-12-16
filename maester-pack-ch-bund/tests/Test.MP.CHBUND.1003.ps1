@@ -1,13 +1,13 @@
 function Test-MtChbundSmsDisabled {
     <#
     .SYNOPSIS
-    SMS is disabled in the tenant authentication methods policy; partial evidence for AR009-A1 1.4.3.3.
+    SMS disabled in migrated authentication methods policy; partial evidence for AR009-A1 1.4.3.3.
     .LINK
     https://www.bk.admin.ch/dam/de/sd-web/EAY6h53l1OGJ/ar009-microsoft365-beilage1.pdf
     #>
     [MaesterTest(
         Id = 'MP.CHBUND.1003',
-        Title = 'SMS is disabled in the tenant authentication methods policy',
+        Title = 'SMS disabled in migrated authentication methods policy',
         Product = 'entra',
         Feature = 'authentication-methods',
         Area = 'authentication',
@@ -24,5 +24,5 @@ function Test-MtChbundSmsDisabled {
     [CmdletBinding()]
     [OutputType([bool])]
     param()
-    Test-MtChbundGraphValue -Uri '/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/sms' -Property 'state' -Expected 'disabled'
+    Test-MtChbundMigratedMethod -Method 'sms'
 }

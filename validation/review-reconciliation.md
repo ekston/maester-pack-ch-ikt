@@ -21,3 +21,7 @@
 - FINMA 1004–1007: licensed CIS edition and independent lineage unresolved; do not admit as stable ambitions. Explicitly classify as unadmitted preview evidence leads, not corroborated objectives; retain IDs. Review applicability text and source revisions for all rows. Separate technical scope and regulatory relevance.
 - Revisit 1011, 1018–1021, 1022 evidence strength and combined Safe Documents licence predicate; review alternatives and wording, retain explicit manual evidence routes.
 - Batch corrections and then rerun all offline gates and changed live predicates. Workbench and blog still pending. No raw tenant data or pasted review reports committed.
+
+## Federal authentication correction
+
+CHBUND.1003–1005 now require migrationComplete before a matching modern policy is accepted. Microsoft documents Authenticator OTP and third-party software OATH as separate controls; 1005 additionally reads the beta isSoftwareOathEnabled flag (not exposed by documented v1.0 resource). Missing flag is Investigate, not pass. Beta service availability and official Annex 1 interpretation remain review gates. No new Graph scope. See [migration documentation](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentication-methods-manage) and [beta resource](https://learn.microsoft.com/en-us/graph/api/resources/microsoftAuthenticatorAuthenticationMethodConfiguration?view=graph-rest-beta).

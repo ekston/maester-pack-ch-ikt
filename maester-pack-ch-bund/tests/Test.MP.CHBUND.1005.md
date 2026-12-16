@@ -4,13 +4,13 @@ The federal employee authentication methods table disallows Software OATH for th
 
 **Evidence strength:** partial. **Scope:** Tenant authentication methods policy; federal employee population is a subset.
 
-Reads `state` from [`GET /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/softwareOath`](https://learn.microsoft.com/en-us/graph/api/softwareoathauthenticationmethodconfiguration-get?view=graph-rest-1.0); expected `disabled`.
+Reads the migration state and the selected Graph v1.0 method configuration. For software OATH, also reads the documented Microsoft Authenticator OTP switch through the Graph beta endpoint. Beta property absence is unresolved evidence, not a pass.
 
-**What a pass supports:** Software OATH is disabled in the tenant authentication methods policy.
+**What a pass supports:** Migration is complete, third-party software OATH is disabled, and the separate Microsoft Authenticator OTP flag explicitly reports false.
 
-**Limitations:** Does not establish actual authentication events, legacy or federated authentication, or policy applicability to individual employees. If enabled, it may be limited to out-of-scope identities: investigate rather than fail the federal clause.
+**Limitations:** Configuration evidence only; does not establish effective authentication events, external identity-provider methods, or employee-population coverage. Enabled methods may be limited to identities outside the federal scope; review exceptions. Authenticator push and passwordless sign-in are distinct from its OTP code. The beta OTP property is optional evidence: if absent or unrecognised, review it manually. Do not disable Authenticator as a whole to obtain a pass.
 
-**Non-pass:** An unexpected known value is reported as Investigate: population-specific evidence and exceptions must be reviewed. Missing values are skipped; unexpected retrieval errors remain errors.
+**Non-pass:** An incomplete migration, enabled method or unresolved Authenticator OTP state is Investigate. Missing required modern method data or retrieval errors remain errors. This does not establish non-conformity of the federal employee population.
 
 #### Remediation action
 
