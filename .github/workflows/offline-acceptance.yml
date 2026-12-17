@@ -1,7 +1,7 @@
 name: Offline pack acceptance
 on:
   push:
-    branches: [consolidate/swiss-maester]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:

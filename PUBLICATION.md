@@ -1,6 +1,6 @@
 # Publication candidate — Swiss Maester
 
-16 December 2026 · development branch `consolidate/swiss-maester` · draft PR #1
+16 December 2026 · trunk `main` (from 17 December; see [HANDOVER.md](HANDOVER.md))
 
 This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It is not a compliance assessment. The first publication should be an explicitly labelled preview for review, not a stable claim of validated coverage. The release stays on the existing monorepo. Do not move the original CH-IKT v0.1.0 tag.
 
