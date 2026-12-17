@@ -1,0 +1,43 @@
+# Architectural assurance worksheet (manual / hybrid)
+
+Not scored by Maester. Complete per tenant or relevant critical business function; assign an owner, record the approved policy and evidence references, scope, collection date, exceptions, and decision. Evidence states: supported, deviation requiring review, not applicable with justification, or not assessed. Do not attach customer data to a public issue.
+
+## Logging and monitoring — 2023/1 margin 65
+
+Reference ambition: collect security events and retain at least 12 months of retrievable history, with timely search for investigations. [CISA Security Suite 5.2v1](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/securitysuite.html#mssecuritysuite52v1) recommends at least three months searchable and twelve retrievable; [ASD ISM-1988](https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance) recommends twelve months searchable. Distinguish retrievable from searchable and the native product from the end-to-end service. This is a provisional reference ambition, not a FINMA period. Validate independence before release. Apply local data protection, minimisation and retention rules.
+
+| Question | Evidence | Owner (suggested) |
+|---|---|---|
+| What sources support detection of risks to critical data and assets? | Asset inventory, threat scenarios, log source matrix and coverage gaps | Security architecture / SOC |
+| Is unified audit ingestion on? | MP.CHFINMA.1004 | M365 platform |
+| Are all required logs received? | End-to-end samples from Entra sign-ins, directory audit, Exchange, SharePoint, OneDrive and other relevant workloads; record timestamps and gaps | SOC |
+| Can historical events be retrieved for the approved period? | Licence and retention policies per population/event type; SIEM/archive retention and a sample search/restore at the boundary | SOC / records management |
+| Are log stores protected against unauthorised deletion? | Access assignments, segregation, retention and tamper-protection controls; controlled test | SOC |
+| Does detection and response work? | Detection scenarios, alert routing and incident drill records | SOC |
+
+## Critical data and DLP — 2023/1 margins 64, 75–78 (check applicability)
+
+[CISA Security Suite 3.1–3.2](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/securitysuite.html) supports protecting defined sensitive data with DLP across relevant workloads. The [Western Australian Auditor General report](https://audit.wa.gov.au/reports-and-publications/reports/microsoft-365-security-controls-state-entities/) recommends similar measures but explicitly uses CIS/CISA/ASD in its audit criteria, so it is useful evidence of implementation gaps, not independent normative corroboration. No native DLP mandate is admitted in this increment. The following questions guide architecture discussion, not a verdict.
+
+| Question | Evidence | Owner (suggested) |
+|---|---|---|
+| Which data is critical, confidential or subject to professional secrecy? | Approved classification, information inventory, data flows and owners | Data owners / risk |
+| Which routes can disclose it? | Matrix for Exchange, SharePoint, OneDrive, Teams, endpoint, browser, mobile, external SaaS and relevant AI/agent workflows | Architecture |
+| Which controls protect each route? | Native Purview and/or third-party control design, active modes, included/excluded populations, labels and classifiers | Security architecture |
+| Do policy actions work as intended? | Approved synthetic test cases covering block, warn, override, permitted transfers and false positives | Data protection / test team |
+| Are bypasses handled? | Exceptions, unmanaged clients, guest access, forwarding and alternate channels, monitoring and remediation | Risk / SOC |
+
+## External collaboration — margins 64, 76–78
+
+Reference: MP.CHFINMA.1005–1007. Review the tenant ceiling, but also the business and data scope. A sharing link is not evidence of a legitimate business need; conversely, an approved external collaboration design need not be prohibited.
+
+| Question | Evidence | Owner (suggested) |
+|---|---|---|
+| Who may invite external identities and share sensitive information? | Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability | IAM / business |
+| Are external collaborators confined to the intended resources? | Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review | M365 platform |
+| Are legitimate exceptions governed? | Approved domain list, link exceptions, expiry, compensating controls and validation | Control owner |
+| Are historic links and unowned external accounts addressed? | Inventory, access review evidence and revocation samples | M365 platform / IAM |
+
+## Record the outcome
+
+Copy this record for each question: `ID | applicable scope | source | approved policy | observed evidence link/date | exceptions and alternatives | review outcome | accountable owner | next review`. A pass against a native check is not a substitute for this record.

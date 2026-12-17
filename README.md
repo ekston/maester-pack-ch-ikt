@@ -1,54 +1,50 @@
-# Swiss ICT minimum standard 2023: technical evidence for Maester
+# Swiss Maester — evidence packs and Assurance Workbench
 
-Maps Maester checks to the Swiss [IKT-Minimalstandard 2023](https://www.bacs.admin.ch/en/ict-minimum-standard) (ICT minimum standard). A result is technical evidence for one clause of one measure within a named scope. It is not a statement that an organisation meets the standard.
+A community project for Swiss Microsoft 365 architects and security teams. Independent, selectable Maester packs, with a common offline assessment companion. Not endorsed by BACS, BWL/FONES, the Confederation or FINMA. No pack or report certifies compliance.
 
-**Not made, reviewed or endorsed by the Federal Office for Cybersecurity (BACS) or the Federal Office for National Economic Supply (BWL/FONES).** Results are inputs to your own assessment, for example in the BACS assessment tool. They are not a maturity score.
+| Pack | Code | Assessment mode | Current version | Tests |
+| --- | --- | --- | --- | ---: |
+| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.5 | 26 |
+| [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.3 | 7 |
+| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.2 | 11 |
 
-## What it covers
+**Release candidate, not a stable public release.** The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.
 
-9 of the standard's 108 measures have at least one direct or partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.PT-1, DE.CM-4 and DE.CM-7. Two more tests are indicators and count as no coverage. See [docs/coverage.md](docs/coverage.md) for every test, the clause it answers, its strength and its scope.
+## Run locally (Maester 3.0.0)
 
-**A measure with a test is not a measure that is covered.** Most measures are processes: a tenant setting shows that a control exists, not that the process behind it works.
+From the repository root in PowerShell 7, with the complete source checkout:
 
-Link strength, copied from the [NSM GP-IKT pack](https://github.com/alventech/maester-pack-nsm-gp-ikt):
-
-- **Direct**: the setting read is what the clause asks for, within the test's scope.
-- **Partial**: evidence for part of the clause, or a policy without its outcome on devices or accounts.
-- **Indicator**: points in a direction. No `Control`, tag `CHIKT-Indicator`, not counted.
-
-Every test runs existing Maester built-in checks through `Invoke-MtTest -Id` and reports their verdict under the Swiss measure, so the pack does not re-implement CIS, CISA or DISA logic. A test is skipped, not failed, when a built-in check is skipped for a missing licence or connection.
-
-## What it does not cover
-
-- The 41 measures in organisational categories (business environment, governance, risk strategy, supply chain, training, detection processes, and all of Respond and Recover except analysis and mitigation). See [docs/evidence-routes.md](docs/evidence-routes.md) for where evidence for every category has to come from.
-- Sector standards (electricity, gas, water, transport and others).
-- FINMA circulars, the revised Data Protection Act (nDSG), the Information Security Act (ISG) or any other Swiss regulation.
-- On-premises Active Directory, servers, network devices and OT.
-- Maturity scoring (the standard's 0 to 4 scale).
-
-Related packs that go deeper on single measures: [EntraOps](https://packs.maester.cloud) for privileged access (PR.AC-4), the CIS Intune packs by Joe Loveless for device settings (PR.PT-2, PR.DS-1, DE.CM-4), CAInventory for Conditional Access (PR.AC-3, PR.AC-7).
-
-## Permissions
-
-Read-only. The pack writes nothing to the tenant and calls no host outside Microsoft Graph and Exchange Online.
-
-- Microsoft Graph: the scopes in `maester-pack.json` under `Uses.GraphScopes`. Maester's default `Connect-Maester` scopes cover them; confirmed in a run against a development tenant on Maester 3.0.0 (15 Dec 2026). Do not run with `-IncludePreview` unless you connected with `Connect-Maester -IncludePreview`: Maester then demands its preview scopes.
-- Exchange Online: MP.CHIKT.1012 runs `Get-AdminAuditLogConfig` and `Get-OrganizationConfig`. Microsoft documents the Audit Logs or View-Only Audit Logs role for audit cmdlets. Ran without error in the same development-tenant run.
-
-## Settings
-
-| Setting | Used by | Default |
-| --- | --- | --- |
-| `Chikt.InactiveDays` | MP.CHIKT.1010 (PR.AC-1) | none: the test is skipped until you set it. The standard sets no period. |
-
-```json
-{ "GlobalSettings": { "Chikt.InactiveDays": 90 } }
+```powershell
+Import-Module Maester -RequiredVersion 3.0.0
+Install-MtPack ./maester-pack-ch-ikt -Scope Project
+Install-MtPack ./maester-pack-ch-bund -Scope Project
+Install-MtPack ./maester-pack-ch-finma -Scope Project
+Connect-Maester -Service Graph,ExchangeOnline
+Invoke-Maester -Pack CHIKT,CHBUND,CHFINMA -SkipBuiltIn -OutputFolder ./dev-tenant-results
 ```
 
-## Source and licence
+Review each manifest and Maester approval prompt; verify the same authorised tenant for both services. Install only the packs you need. For CH-IKT, declare the organisation's approved inactivity threshold in the local config if you want test 1010 assessed; it has no default and can be skipped/not run. Licence, applicability and permission gates can lead to further skips. Do not enable preview scopes solely to obtain a green result. No SharePoint/PnP connection is required by CH-FINMA RC2. The pack tests are intended to read only; the default Maester connection can request more read scopes than the selected packs need.
 
-The IKT-Minimalstandard 2023 (version May 2023) was published by the Federal Office for National Economic Supply (BWL/FONES); BACS has been responsible since March 2024. It is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The test pages quote the official English measure text unchanged. The framework file holds measure IDs only.
+## Follow up
 
-The German PDF counts 108 measures; the English PDF says 106 but lists 108. This pack uses 108.
+Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence and assign actions. Optionally remember the current assessment locally on an approved browser/device; export a JSON backup for portability and recovery. No server or uploads. Workbench catalogue 0.4.0 has 65 starter prompts and links all 44 tested IDs, with explicit indicator and evidence-lead classifications. Older project versions migrate without changing saved decisions. All three browser engines passed the actual-file-URL regression ([run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162)). Local desktop real-report check remains. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
 
-Pack code: MIT. `helpers/Invoke-MtChiktBuiltInCheck.ps1` is adapted from the [NIS2 pack](https://github.com/julien-ly/maester-pack-nis2) by Julien Ly, MIT (see `NOTICE-nis2-helper.txt`).
+## Development and review
+
+See [APPROACH.md](APPROACH.md) for assessment semantics, [validation/README.md](validation/README.md) for release gates, and the individual pack documentation for precise scope. The source-aligned and advisory modes deliberately differ. CH-IKT retains all original IDs; 1016 is now an indicator, and nine new wrappers expand technical evidence. No customer or development tenant raw reports should be committed.
+
+Expansion RC: 44 Swiss test rows (26 CH-IKT, 7 CH-BUND, 11 CH-FINMA). The two new DLP indicators may skip without the optional SecurityCompliance connection. See [coverage](coverage/) and the CH-IKT expansion review for source and predicate limits.
+
+CH-FINMA RC adds four reference checks, including two guarded local reads. No additional Graph scopes or DNS/network access; Exchange read roles for the DKIM inventory are needed. Independent review and runtime gates remain.
+
+CH-IKT RC2 aligns the consent indicator with the guarded FINMA default-role predicate. No ID or coverage-count changes; targeted live retest required.
+
+For release preparation and review, see [publication checklist](PUBLICATION.md) and [independent reviewer brief](validation/independent-review.md). The current source is a development candidate, not a published stable release.
+
+Source-review RC3 changes two CH-IKT checks (1009 and 1014); prior 04190ed remains the tested baseline. RC3 targeted runtime acceptance pending.
+
+Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication checklist for current versions.
+
+CH-FINMA RC2 contains seven provisional ambitions and four explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.
+
+CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; [Combined installed runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md) passed with 44 unique IDs, all three digests matching and zero execution errors. Independent source review and local desktop real-report acceptance remain.

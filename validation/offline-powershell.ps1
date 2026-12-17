@@ -1,0 +1,308 @@
+# Run with pwsh -NoProfile -File ./validation/offline-powershell.ps1.
+# No tenant connection. Mocks exercise wrapper return/flag behaviour, not Maester engine semantics.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$files = @(Get-ChildItem $root/maester-pack-*/tests/*.ps1, $root/maester-pack-*/helpers/*.ps1 -File)
+foreach ($file in $files) {
+    $tokens = $null; $errors = $null
+    $null = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$errors)
+    if ($errors.Count) { throw "PowerShell syntax error in $($file.Name): $errors" }
+}
+# Load only helper functions; no module is needed for mocks.
+. "$root/maester-pack-ch-ikt/helpers/Get-MtChiktReferenceScopeReview.ps1"
+. "$root/maester-pack-ch-finma/helpers/Get-MtChfinmaReferenceScopeReview.ps1"
+. "$root/maester-pack-ch-bund/helpers/Invoke-MtChbundBuiltIn.ps1"
+. "$root/maester-pack-ch-bund/helpers/Test-MtChbundGraphValue.ps1"
+. "$root/maester-pack-ch-bund/helpers/Test-MtChbundDirectConnectBlock.ps1"
+. "$root/maester-pack-ch-finma/helpers/Invoke-MtChfinmaReferenceCheck.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaRemoteDomainForwarding.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaSharingCeiling.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaConsentRestriction.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaDkimConfiguration.ps1"
+function Invoke-MtTest { [CmdletBinding()]param([string]$Id); $script:rows }
+function Add-MtTestResultDetail { [CmdletBinding()]param([string]$Result,[switch]$Investigate,[string]$SkippedBecause,[string]$SkippedCustomReason); $script:detail = @{Result=$Result;Investigate=[bool]$Investigate;SkippedBecause=$SkippedBecause;Reason=$SkippedCustomReason} }
+function Invoke-MgGraphRequest { [CmdletBinding()]param([string]$Method,[string]$Uri,[string]$OutputType); if ($Method -ne 'GET') {throw 'Unexpected method'}; if ($script:graphError) {throw 'Synthetic permission denied'}; $script:graph }
+function Get-RemoteDomain { [CmdletBinding()]param(); if ($script:domainError) {throw 'Synthetic permission denied'}; $script:domains }
+function Assert-Equal($actual,$expected,$label) { if ($null -eq $expected) {if ($null -ne $actual) {throw "$label expected null"}} elseif ($actual -ne $expected) {throw "$label expected $expected, got $actual"} }
+function Assert-Throws([scriptblock]$action,[string]$label) { $caught=$false;try { $null=& $action } catch { $caught=$true }; if(-not $caught){throw "$label expected error"} }
+foreach ($status in @('Passed','Failed','Investigate','Skipped','NotRun')) {
+    $script:rows = @([pscustomobject]@{Result=$status;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic detail'}})
+    $script:detail=$null;$x=Invoke-MtChbundBuiltIn -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}elseif($status -eq 'Failed'){$false}else{$null};Assert-Equal $x $expect "BUND $status";Assert-Equal $script:detail.Investigate ($status -eq 'Investigate') "BUND flag $status"
+    $script:detail=$null;$x=Invoke-MtChfinmaReferenceCheck -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}else{$null};Assert-Equal $x $expect "FINMA $status";Assert-Equal $script:detail.Investigate ($status -in @('Failed','Investigate')) "FINMA flag $status"
+    if ($status -in @('Skipped','NotRun')) {Assert-Equal $script:detail.SkippedBecause 'Custom' "skip $status"}
+}
+foreach ($case in @('Error','Unknown')) {$script:rows=@([pscustomobject]@{Result=$case});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} "FINMA $case";Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} "BUND $case"}
+$script:rows=@();Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Missing native result';Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} 'Missing native result BUND'
+$script:rows=@([pscustomobject]@{Result='Passed'},[pscustomobject]@{Result='Passed'});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Duplicate native results'
+$script:graphError=$false
+foreach ($case in @(@{state='disabled'},@{state='enabled'},@{},@{state=$null},@{state='unknownFutureValue'})) {
+    $script:graph=$case;$script:detail=$null;$x=Test-MtChbundGraphValue -Uri '/synthetic' -Property state -Expected disabled
+    if ($case.state -eq 'disabled') {Assert-Equal $x $true 'Disabled'} else {Assert-Equal $x $null 'Non-match or missing'}
+    if ($case.state -in @('enabled','unknownFutureValue')) {Assert-Equal $script:detail.Investigate $true 'Graph investigation'}
+    if (-not $case.state) {Assert-Equal $script:detail.SkippedBecause 'Custom' 'Graph skip'}
+}
+$script:graphError=$true;Assert-Throws {Test-MtChbundGraphValue -Uri '/synthetic' -Property state -Expected disabled} 'Graph error'
+$script:domainError=$false;$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled=$false});Assert-Equal (Test-MtChfinmaRemoteDomainForwarding) $true 'Default off'
+$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled=$true});Assert-Equal (Test-MtChfinmaRemoteDomainForwarding) $null 'Default on';Assert-Equal $script:detail.Investigate $true 'Forwarding flag'
+$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled=$false},[pscustomobject]@{DomainName='example.invalid';AutoForwardEnabled=$true});Assert-Equal (Test-MtChfinmaRemoteDomainForwarding) $null 'Specific domain on'
+$script:domains=@();Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Empty remote domain response'
+$script:domains=@([pscustomobject]@{DomainName='example.invalid';AutoForwardEnabled=$false});Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Default domain missing'
+$script:domains=@([pscustomobject]@{DomainName='*';AutoForwardEnabled='False'});Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Invalid Boolean'
+$script:domainError=$true;Assert-Throws {Test-MtChfinmaRemoteDomainForwarding} 'Exchange access error'
+$script:graphError=$false
+foreach ($value in @('disabled','existingExternalUserSharingOnly','externalUserSharingOnly','externalUserAndGuestSharing')) {
+    $script:graph=@{sharingCapability=$value}
+    foreach ($workload in @('SharePoint','OneDrive')) {
+        $script:detail=$null
+        $x=Test-MtChfinmaSharingCeiling -Workload $workload
+        $pass=if($workload -eq 'SharePoint'){$value -ne 'externalUserAndGuestSharing'}else{$value -in @('disabled','existingExternalUserSharingOnly')}
+        $expect=if($pass){$true}else{$null}
+        Assert-Equal $x $expect "$workload $value"
+        Assert-Equal $script:detail.Investigate (-not $pass) "$workload flag $value"
+    }
+}
+foreach ($case in @(@{},@{sharingCapability=$null},@{sharingCapability='unknownFutureValue'},@{sharingCapability=1})) {
+    $script:graph=$case
+    foreach ($workload in @('SharePoint','OneDrive')) {
+        $script:detail=$null
+        Assert-Equal (Test-MtChfinmaSharingCeiling -Workload $workload) $null 'Missing/unknown sharing ceiling'
+        Assert-Equal $script:detail.SkippedBecause 'Custom' 'Sharing skip'
+    }
+}
+$script:graphError=$true
+Assert-Throws {Test-MtChfinmaSharingCeiling -Workload SharePoint} 'Sharing Graph access error'
+Assert-Throws {Test-MtChfinmaSharingCeiling -Workload OneDrive} 'OneDrive Graph access error'
+# Mock Direct Connect API separately, including inherited partner policy, explicit override and pagination.
+function Invoke-MgGraphRequest { [CmdletBinding()]param([string]$Method,[string]$Uri,[string]$OutputType); if($Method -ne 'GET'){throw 'Unexpected method'}; if(-not $script:responses.ContainsKey($Uri)){throw 'Unexpected URI'}; $script:responses[$Uri] }
+$blocked = @{usersAndGroups=@{accessType='blocked';targets=@(@{target='AllUsers';targetType='user'})};applications=@{accessType='blocked';targets=@(@{target='AllApplications';targetType='application'})}}
+$allowed = @{usersAndGroups=@{accessType='allowed';targets=@(@{target='AllUsers';targetType='user'})};applications=@{accessType='allowed';targets=@(@{target='AllApplications';targetType='application'})}}
+$defaultUri='/v1.0/policies/crossTenantAccessPolicy/default';$partnersUri='/v1.0/policies/crossTenantAccessPolicy/partners';$nextUri='https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/partners?$skiptoken=next'
+$script:responses=@{};$script:responses[$defaultUri]=@{b2bDirectConnectInbound=$blocked;b2bDirectConnectOutbound=$blocked};$script:responses[$partnersUri]=@{value=@()}
+foreach($direction in @('Inbound','Outbound')){
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $true 'Default block; no partners'
+    $script:responses[$partnersUri]=@{value=@(@{tenantId='synthetic-1';b2bDirectConnectInbound=$null;b2bDirectConnectOutbound=$null});'@odata.nextLink'=$nextUri}
+    $script:responses[$nextUri]=@{value=@(@{tenantId='synthetic-2';b2bDirectConnectInbound=$blocked;b2bDirectConnectOutbound=$blocked})}
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $true 'Inherited and explicit block across pages'
+    $script:responses[$nextUri].value[0]['b2bDirectConnect'+$direction]=$allowed
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $null 'Partner override on second page';Assert-Equal $script:detail.Investigate $true 'Partner override flag'
+    $script:responses[$nextUri]=@{value=@(@{tenantId='synthetic-1';b2bDirectConnectInbound=$blocked;b2bDirectConnectOutbound=$blocked})}
+    Assert-Throws {Test-MtChbundDirectConnectBlock -Direction $direction} 'Duplicate partner'
+    $script:responses[$partnersUri]=@{value=@();'@odata.nextLink'='https://example.invalid/v1.0/policies/crossTenantAccessPolicy/partners'}
+    Assert-Throws {Test-MtChbundDirectConnectBlock -Direction $direction} 'Unexpected pagination host'
+    $script:responses[$partnersUri]=@{}
+    Assert-Throws {Test-MtChbundDirectConnectBlock -Direction $direction} 'Incomplete collection'
+    $script:responses[$partnersUri]=@{value=@()}
+    $script:responses[$defaultUri]['b2bDirectConnect'+$direction]=$allowed
+    Assert-Equal (Test-MtChbundDirectConnectBlock -Direction $direction) $null 'Default allowed'
+    $script:responses[$defaultUri]['b2bDirectConnect'+$direction]=$blocked
+}
+# Guarded consent and DKIM configuration cases; no tenant calls.
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktConsentRestriction.ps1"
+# Independent pack installation requires local copies. Keep their evidence predicate identical.
+$iktConsent = (Get-Content "$root/maester-pack-ch-ikt/helpers/Test-MtChiktConsentRestriction.ps1" -Raw).Replace('Test-MtChiktConsentRestriction','Test-MtChfinmaConsentRestriction')
+$finmaConsent = Get-Content "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaConsentRestriction.ps1" -Raw
+Assert-Equal $iktConsent $finmaConsent 'Consent implementation parity'
+$consentUri='/v1.0/policies/authorizationPolicy'
+$script:responses[$consentUri]=@{defaultUserRolePermissions=@{permissionGrantPoliciesAssigned=@()}}
+Assert-Equal (Test-MtChfinmaConsentRestriction) $true 'Consent empty explicit collection'
+$script:responses[$consentUri].defaultUserRolePermissions.permissionGrantPoliciesAssigned=@('ManagePermissionGrantsForOwnedResource.DeveloperConsent')
+Assert-Equal (Test-MtChfinmaConsentRestriction) $true 'Owned resource only'
+foreach($entry in @('ManagePermissionGrantsForSelf.microsoft-user-default-low','ManagePermissionGrantsForSelf.custom','unknown.policy')){
+    $script:responses[$consentUri].defaultUserRolePermissions.permissionGrantPoliciesAssigned=@($entry)
+    Assert-Equal (Test-MtChfinmaConsentRestriction) $null 'Consent review';Assert-Equal $script:detail.Investigate $true 'Consent flag'
+}
+$script:responses[$consentUri]=@{defaultUserRolePermissions=@{}}
+Assert-Throws {Test-MtChfinmaConsentRestriction} 'Consent missing'
+$script:responses[$consentUri]=@{defaultUserRolePermissions=@{permissionGrantPoliciesAssigned=$null}}
+Assert-Throws {Test-MtChfinmaConsentRestriction} 'Consent null'
+function Get-AcceptedDomain { [CmdletBinding()]param([string]$ResultSize); if($script:dkimError){throw 'Inventory denied'}; if($ResultSize -ne 'Unlimited'){throw 'Unexpected limit'}; $script:accepted }
+function Get-DkimSigningConfig { [CmdletBinding()]param(); $script:dkim }
+$script:dkimError=$false
+$script:accepted=@([pscustomobject]@{DomainName='example.invalid';InitialDomain=$false;IsCoExistenceDomain=$false;SendingFromDomainDisabled=$false})
+$script:dkim=@([pscustomobject]@{Domain='example.invalid';Enabled=$true;Status='Valid'})
+Assert-Equal (Test-MtChfinmaDkimConfiguration) $true 'DKIM enabled valid'
+$script:dkim[0].Enabled=$false;Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM disabled';Assert-Equal $script:detail.Investigate $true 'DKIM flag'
+$script:dkim=@();Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM missing'
+$script:accepted[0].SendingFromDomainDisabled=$true;Assert-Equal (Test-MtChfinmaDkimConfiguration) $null 'DKIM no applicable domains';Assert-Equal $script:detail.SkippedBecause 'Custom' 'DKIM skip'
+$script:accepted=@();Assert-Throws {Test-MtChfinmaDkimConfiguration} 'Empty domain inventory'
+$script:dkimError=$true;Assert-Throws {Test-MtChfinmaDkimConfiguration} 'Inventory error'
+# CH-IKT aggregation rejects missing, duplicate, mismatched and unknown native results.
+. "$root/maester-pack-ch-ikt/helpers/Invoke-MtChiktBuiltInCheck.ps1"
+function Get-MtSafeMarkdown { param([string]$Text); $Text }
+function Invoke-MtTest { [CmdletBinding()]param([string]$Id,[hashtable]$Parameter); $script:chiktRows[$Id] }
+$script:chiktRows=@{}
+function New-SyntheticChiktRow {param([string]$Id,[string]$Result); [pscustomobject]@{Id=$Id;Result=$Result;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic'}}}
+foreach($status in @('Passed','Failed','Investigate','Skipped','NotRun')){
+    $script:chiktRows['FAKE'] = @(New-SyntheticChiktRow -Id FAKE -Result $status)
+    $expected=if($status -eq 'Passed'){$true}elseif($status -eq 'Failed'){$false}else{$null}
+    Assert-Equal (Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence') $expected "CHIKT $status"
+}
+foreach($status in @('Error','Unknown')){
+    $script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id FAKE -Result $status)
+    Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} "CHIKT $status"
+}
+$script:chiktRows['FAKE']=@()
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} 'CHIKT missing'
+$script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id FAKE -Result Passed;New-SyntheticChiktRow -Id FAKE -Result Passed)
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} 'CHIKT duplicate'
+$script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id OTHER -Result Passed)
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE -Reading 'Synthetic evidence'} 'CHIKT mismatched'
+$script:chiktRows['FAKE']=@(New-SyntheticChiktRow -Id FAKE -Result Failed)
+$script:chiktRows['OTHER']=@(New-SyntheticChiktRow -Id OTHER -Result Error)
+Assert-Throws {Invoke-MtChiktBuiltInCheck -Id FAKE,OTHER -Reading 'Synthetic evidence'} 'CHIKT collection error must not be hidden by a failure'
+# Source-review corrections: migration and malware-policy metadata
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktMigratedSmsVoicePolicy.ps1"
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktMalwarePolicyMetadata.ps1"
+$authUri='/v1.0/policies/authenticationMethodsPolicy'
+$smsUri="$authUri/authenticationMethodConfigurations/sms"
+$voiceUri="$authUri/authenticationMethodConfigurations/voice"
+$script:responses[$authUri]=@{policyMigrationState='migrationComplete'}
+$script:responses[$smsUri]=@{id='Sms';state='disabled'}
+$script:responses[$voiceUri]=@{id='Voice';state='disabled'}
+Assert-Equal (Test-MtChiktMigratedSmsVoicePolicy) $true 'Both methods disabled; migrated'
+$script:responses[$authUri].policyMigrationState='migrationInProgress'
+Assert-Equal (Test-MtChiktMigratedSmsVoicePolicy) $null 'Legacy migration incomplete'
+Assert-Equal $script:detail.Investigate $true 'Migration review flag'
+$script:responses[$authUri].policyMigrationState='migrationComplete'
+$script:responses[$smsUri].state='enabled'
+Assert-Equal (Test-MtChiktMigratedSmsVoicePolicy) $null 'SMS enabled'
+$script:responses[$smsUri].state='disabled'
+$script:responses[$voiceUri]=@{}
+Assert-Throws {Test-MtChiktMigratedSmsVoicePolicy} 'Missing voice data'
+$script:responses[$authUri]=@{}
+Assert-Throws {Test-MtChiktMigratedSmsVoicePolicy} 'Missing migration state'
+function Get-MtExoThreatPolicyMalware { [CmdletBinding()]param(); if($script:malwareError){throw 'Inventory denied'}; $script:malwarePolicies }
+$script:malwareError=$false
+$script:malwarePolicies=@([pscustomobject]@{IsEnabled=$true;IsDefault=$true;EnableFileFilter=$true;QuarantineTag='AdminOnlyAccessPolicy'})
+Assert-Equal (Test-MtChiktMalwarePolicyMetadata) $true 'Default malware metadata matched'
+$script:malwarePolicies[0].EnableFileFilter=$false
+Assert-Equal (Test-MtChiktMalwarePolicyMetadata) $null 'File filter not enabled'
+Assert-Equal $script:detail.Investigate $true 'Filter review flag'
+$script:malwarePolicies[0].EnableFileFilter=$true
+$script:malwarePolicies[0].QuarantineTag='DifferentPolicy'
+Assert-Equal (Test-MtChiktMalwarePolicyMetadata) $null 'Other quarantine tag'
+$script:malwarePolicies[0].IsDefault=$false
+Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Default missing'
+$script:malwarePolicies=@()
+Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Empty inventory'
+$script:malwareError=$true
+Assert-Throws {Test-MtChiktMalwarePolicyMetadata} 'Inventory access denied'
+# Federal authentication migration and separate Authenticator OTP
+. "$root/maester-pack-ch-bund/helpers/Test-MtChbundMigratedMethod.ps1"
+$authUri='/v1.0/policies/authenticationMethodsPolicy'
+$otpUri='/beta/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/microsoftAuthenticator'
+foreach($method in @('sms','voice','softwareOath')){
+    $methodUri="$authUri/authenticationMethodConfigurations/$method"
+    $script:responses[$authUri]=@{policyMigrationState='migrationComplete'}
+    $script:responses[$methodUri]=@{id=$method;state='disabled'}
+    $script:responses[$otpUri]=@{id='MicrosoftAuthenticator';isSoftwareOathEnabled=$false}
+    Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $true "Migrated $method disabled"
+    $script:responses[$authUri].policyMigrationState='migrationInProgress'
+    Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null "Unmigrated $method"
+    $script:responses[$authUri].policyMigrationState='migrationComplete'
+    $script:responses[$methodUri].state='enabled'
+    Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null "Enabled $method"
+    $script:responses[$methodUri].state='disabled'
+    if($method -eq 'softwareOath'){
+        $script:responses[$otpUri].isSoftwareOathEnabled=$true
+        Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null 'Authenticator OTP remains enabled'
+        $script:responses[$otpUri]=@{id='MicrosoftAuthenticator'}
+        Assert-Equal (Test-MtChbundMigratedMethod -Method $method) $null 'Missing beta property requires review'
+    }
+    $script:responses[$methodUri]=@{}
+    Assert-Throws {Test-MtChbundMigratedMethod -Method $method} "Missing $method"
+}
+# Conservative shared guards; native pass alone is insufficient.
+$iktGuard=(Get-Content "$root/maester-pack-ch-ikt/helpers/Get-MtChiktReferenceScopeReview.ps1" -Raw).Replace('Get-MtChiktReferenceScopeReview','Get-MtChfinmaReferenceScopeReview')
+Assert-Equal $iktGuard (Get-Content "$root/maester-pack-ch-finma/helpers/Get-MtChfinmaReferenceScopeReview.ps1" -Raw) 'Shared scope guard parity'
+function Get-MtConditionalAccessPolicy { [CmdletBinding()]param(); $script:caPolicies }
+function Invoke-MtGraphRequest { [CmdletBinding()]param([string]$RelativeUri,[string]$ApiVersion,[string]$Filter,[hashtable]$QueryParameters); if($RelativeUri -like '*roleDefinitions'){$script:privRoles}elseif($RelativeUri -like '*roleAssignmentScheduleInstances'){$script:privInstances}else{throw 'Unexpected endpoint'} }
+$script:caPolicies=@([pscustomobject]@{id='synthetic';state='enabled';conditions=@{users=@{includeUsers=@('All');excludeUsers=@();excludeGroups=@();excludeRoles=@()};applications=@{includeApplications=@('All');excludeApplications=@()};clientAppTypes=@('other','exchangeActiveSync')};grantControls=@{builtInControls=@('block')}})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1) '' 'Legacy policy clean scope'
+$script:caPolicies[0].conditions.users.excludeGroups=@('synthetic')
+if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected exclusion review'}
+$script:caPolicies[0].conditions.users.excludeGroups=@()
+$script:caPolicies[0].conditions.locations=@{includeLocations=@('synthetic')}
+if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected location review'}
+$script:caPolicies=@()
+if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected empty CA review'}
+$script:privRoles=@([pscustomobject]@{id='role'})
+$script:privInstances=@()
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1)){throw 'Expected empty PIM review'}
+$script:privInstances=@([pscustomobject]@{roleDefinitionId='role';principalId='principal'})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1) '' 'Nonempty privileged inventory'
+$script:chiktRows['CISA.MS.AAD.1.1']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.1.1 -Result Passed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic') $null 'Native pass plus empty CA is investigate'
+Assert-Equal $script:detail.Investigate $true 'Guard investigation flag'
+$script:chiktRows['CISA.MS.AAD.1.1']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.1.1 -Result Failed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic') $null 'Scoped native failure is review'
+# Register-security-information uses the native Graph URN, not a display name.
+$script:caPolicies=@([pscustomobject]@{id='reg';state='enabled';conditions=@{users=@{includeUsers=@('All');excludeUsers=@();excludeGroups=@();excludeRoles=@()};applications=@{includeUserActions=@('urn:user:registersecurityinfo');excludeApplications=@()}};grantControls=@{builtInControls=@('compliantDevice')}})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10) '' 'Registration URN recognized'
+$script:caPolicies[0].conditions.users.excludeUsers=@('synthetic')
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10)){throw 'Expected registration scope review'}
+$script:caPolicies=@([pscustomobject]@{id='mfa';state='enabled';conditions=@{users=@{includeUsers=@('All')};applications=@{includeApplications=@('All')}};grantControls=@{authenticationStrength=@{id='custom';displayName='Multifactor authentication'}}})
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2)){throw 'Custom strength name must not establish built-in ID'}
+$script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000002'
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Known built-in MFA strength'
+$script:caPolicies += [pscustomobject]@{id='session';state='enabled';conditions=@{users=@{includeUsers=@('All')}};grantControls=$null}
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Unrelated session-only policy'
+Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."
+# Second-tranche predicate corrections: synthetic data only.
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktSharedMailboxAccounts.ps1"
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktTargetedMamPolicy.ps1"
+. "$root/maester-pack-ch-ikt/helpers/Test-MtChiktCollaborationAttachments.ps1"
+function Get-MtExo { [CmdletBinding()]param([string]$Request); if($Request -eq 'EXOSharedMailbox'){$script:mailboxes}elseif($Request -eq 'AtpPolicyForO365'){$script:atp}else{throw 'Unexpected EXO request'} }
+function Invoke-MtGraphRequest { [CmdletBinding()]param([string]$RelativeUri,[string[]]$UniqueId,[string[]]$Select); if($RelativeUri -ne 'users'){throw 'Unexpected endpoint'}; $script:mailboxUsers }
+$id1='00000000-0000-0000-0000-000000000001'
+$id2='00000000-0000-0000-0000-000000000002'
+$script:mailboxes=@(@{ExternalDirectoryObjectId=$id1},@{ExternalDirectoryObjectId=$id2})
+$script:mailboxUsers=@(@{id=$id1;accountEnabled=$false},@{id=$id2;accountEnabled=$false})
+Assert-Equal (Test-MtChiktSharedMailboxAccounts) $true 'Complete disabled shared mailbox accounts'
+$script:mailboxUsers[1].accountEnabled=$true
+Assert-Equal (Test-MtChiktSharedMailboxAccounts) $false 'Enabled shared mailbox account'
+$script:mailboxUsers[1].accountEnabled=$null
+Assert-Throws {Test-MtChiktSharedMailboxAccounts} 'Missing account state'
+$script:mailboxUsers=@(@{id=$id1;accountEnabled=$false})
+Assert-Throws {Test-MtChiktSharedMailboxAccounts} 'Incomplete directory response'
+$script:mailboxUsers=@(@{id=$id1;accountEnabled=$false},@{id=$id1;accountEnabled=$false})
+Assert-Throws {Test-MtChiktSharedMailboxAccounts} 'Duplicate directory response'
+$script:mailboxes=@()
+Assert-Equal (Test-MtChiktSharedMailboxAccounts) $null 'No shared mailboxes'
+Assert-Equal $script:detail.SkippedBecause 'Custom' 'Empty mailbox skip'
+$script:atp=@(@{EnableATPForSPOTeamsODB=$true;EnableSafeDocs=$false;AllowSafeDocsOpen=$true})
+Assert-Equal (Test-MtChiktCollaborationAttachments) $true 'Safe Attachments independent of Safe Docs'
+$script:atp[0].EnableATPForSPOTeamsODB=$false
+Assert-Equal (Test-MtChiktCollaborationAttachments) $false 'Safe Attachments off'
+$script:atp=@(@{EnableSafeDocs=$true})
+Assert-Throws {Test-MtChiktCollaborationAttachments} 'Missing ATP setting'
+$script:atp=@()
+Assert-Throws {Test-MtChiktCollaborationAttachments} 'Missing ATP policy'
+$script:responses=@{}
+foreach($platform in @('iOS','Android')){
+    $endpoint=if($platform -eq 'iOS'){'/beta/deviceAppManagement/iosManagedAppProtections'}else{'/beta/deviceAppManagement/androidManagedAppProtections'}
+    $uri=$endpoint+'?$expand=assignments'
+    $policy=@{id='synthetic';isAssigned=$true;assignments=@(@{target=@{'@odata.type'='#microsoft.graph.groupAssignmentTarget';groupId=$id1}});allowedOutboundDataTransferDestinations='managedApps';allowedOutboundClipboardSharingLevel='managedApps';saveAsBlocked=$true;dataBackupBlocked=$true;appDataEncryptionType='whenDeviceLocked';encryptAppData=$true;disableAppEncryptionIfDeviceEncryptionIsEnabled=$false}
+    $script:responses[$uri]=@{value=@($policy)}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $true "Matching $platform transfer"
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $true "Matching $platform encryption"
+    $policy.isAssigned=$false
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Contradictory assignment'
+    $policy.isAssigned=$true
+    $policy.assignments=@(@{target=@{'@odata.type'='#microsoft.graph.exclusionGroupAssignmentTarget';groupId=$id1}})
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Exclusion-only target'
+    $policy.assignments=@(@{target=@{'@odata.type'='#microsoft.graph.groupAssignmentTarget';groupId=$id1}})
+    $policy.saveAsBlocked=$null
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Missing transfer setting'
+    if($platform -eq 'Android'){
+        $policy.Remove('disableAppEncryptionIfDeviceEncryptionIsEnabled')
+        Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $null 'Missing waiver cannot pass'
+        $policy.disableAppEncryptionIfDeviceEncryptionIsEnabled=$true
+        Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $null 'Explicit waiver cannot pass'
+    }
+    $script:responses[$uri]=@{value=@();'@odata.nextLink'='https://example.invalid'+$endpoint}
+    Assert-Throws {Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer} 'Untrusted pagination URL'
+    $script:responses[$uri]=@{value=@()}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Empty MAM inventory is investigate'
+}
+Write-Host 'PASS: second-tranche CH-IKT predicate mocks'

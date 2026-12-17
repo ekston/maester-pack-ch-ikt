@@ -1,0 +1,987 @@
+{
+  "version": "0.4.0",
+  "items": [
+    {
+      "id": "CHFINMA.LOG.01",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Logging and monitoring",
+      "title": "What sources support detection of risks to critical data and assets?",
+      "source": "FINMA 2023/1 mn. 65 — confirm applicability",
+      "evidence": "Asset inventory, threat scenarios, log source matrix and coverage gaps",
+      "ownerHint": "Security architecture / SOC",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.LOG.02",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Logging and monitoring",
+      "title": "Is unified audit ingestion on?",
+      "source": "FINMA 2023/1 mn. 65 — confirm applicability",
+      "evidence": "Unified audit ingestion setting is an unadmitted evidence lead, not a FINMA requirement. Verify workload event ingestion and retention independently.",
+      "ownerHint": "M365 platform",
+      "tests": [
+        "MP.CHFINMA.1004"
+      ]
+    },
+    {
+      "id": "CHFINMA.LOG.03",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Logging and monitoring",
+      "title": "Are all required logs received?",
+      "source": "FINMA 2023/1 mn. 65 — confirm applicability",
+      "evidence": "End-to-end samples from Entra sign-ins, directory audit, Exchange, SharePoint, OneDrive and other relevant workloads; record timestamps and gaps Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "ownerHint": "SOC",
+      "tests": [
+        "MP.CHFINMA.1004"
+      ]
+    },
+    {
+      "id": "CHFINMA.LOG.04",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Logging and monitoring",
+      "title": "Can historical events be retrieved for the approved period?",
+      "source": "FINMA 2023/1 mn. 65 — confirm applicability",
+      "evidence": "Licence and retention policies per population/event type; SIEM/archive retention and a sample search/restore at the boundary Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "ownerHint": "SOC / records management",
+      "tests": [
+        "MP.CHFINMA.1004"
+      ]
+    },
+    {
+      "id": "CHFINMA.LOG.05",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Logging and monitoring",
+      "title": "Are log stores protected against unauthorised deletion?",
+      "source": "FINMA 2023/1 mn. 65 — confirm applicability",
+      "evidence": "Access assignments, segregation, retention and tamper-protection controls; controlled test",
+      "ownerHint": "SOC",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.LOG.06",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Logging and monitoring",
+      "title": "Does detection and response work?",
+      "source": "FINMA 2023/1 mn. 65 — confirm applicability",
+      "evidence": "Detection scenarios, alert routing and incident drill records",
+      "ownerHint": "SOC",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.DATA.01",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Critical data and DLP",
+      "title": "Which data is critical, confidential or subject to professional secrecy?",
+      "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability",
+      "evidence": "Approved classification, information inventory, data flows and owners",
+      "ownerHint": "Data owners / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.DATA.02",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Critical data and DLP",
+      "title": "Which routes can disclose it?",
+      "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability",
+      "evidence": "Matrix for Exchange, SharePoint, OneDrive, Teams, endpoint, browser, mobile, external SaaS and relevant AI/agent workflows",
+      "ownerHint": "Architecture",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.DATA.03",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Critical data and DLP",
+      "title": "Which controls protect each route?",
+      "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability",
+      "evidence": "Native Purview and/or third-party control design, active modes, included/excluded populations, labels and classifiers",
+      "ownerHint": "Security architecture",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.DATA.04",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Critical data and DLP",
+      "title": "Do policy actions work as intended?",
+      "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability",
+      "evidence": "Approved synthetic test cases covering block, warn, override, permitted transfers and false positives",
+      "ownerHint": "Data protection / test team",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.DATA.05",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Critical data and DLP",
+      "title": "Are bypasses handled?",
+      "source": "FINMA 2023/1 mn. 64, 75–78 — confirm applicability",
+      "evidence": "Exceptions, unmanaged clients, guest access, forwarding and alternate channels, monitoring and remediation",
+      "ownerHint": "Risk / SOC",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.EXT.01",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "External collaboration",
+      "title": "Who may invite external identities and share sensitive information?",
+      "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
+      "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "ownerHint": "IAM / business",
+      "tests": [
+        "MP.CHFINMA.1005",
+        "MP.CHFINMA.1006",
+        "MP.CHFINMA.1007"
+      ]
+    },
+    {
+      "id": "CHFINMA.EXT.02",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "External collaboration",
+      "title": "Are external collaborators confined to the intended resources?",
+      "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
+      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "ownerHint": "M365 platform",
+      "tests": [
+        "MP.CHFINMA.1005",
+        "MP.CHFINMA.1006",
+        "MP.CHFINMA.1007"
+      ]
+    },
+    {
+      "id": "CHFINMA.EXT.03",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "External collaboration",
+      "title": "Are legitimate exceptions governed?",
+      "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
+      "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "ownerHint": "Control owner",
+      "tests": [
+        "MP.CHFINMA.1005",
+        "MP.CHFINMA.1006",
+        "MP.CHFINMA.1007"
+      ]
+    },
+    {
+      "id": "CHFINMA.EXT.04",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "External collaboration",
+      "title": "Are historic links and unowned external accounts addressed?",
+      "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
+      "evidence": "Inventory, access review evidence and revocation samples Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "ownerHint": "M365 platform / IAM",
+      "tests": [
+        "MP.CHFINMA.1005",
+        "MP.CHFINMA.1006",
+        "MP.CHFINMA.1007"
+      ]
+    },
+    {
+      "id": "CHFINMA.OUT.01",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Outsourcing inventory",
+      "source": "FINMA 2018/3 mn. 14–15.1 — confirm scope",
+      "evidence": "Function and data flows, Microsoft/MSP and relevant subcontractors, recipients, accountable unit; inventory update history",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.02",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Due diligence and concentration",
+      "source": "FINMA 2018/3 mn. 16–17 — confirm scope",
+      "evidence": "Risk analysis, service specification, supplier assessment, dependency and concentration map (identity, tenant, productivity, security, backup)",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.03",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Provider change and orderly exit",
+      "source": "FINMA 2018/3 mn. 18–18.1 — confirm scope",
+      "evidence": "Documented migration/exit scenarios, export paths, data fidelity and identity dependencies, rehearsal results; consider 36.1/36.2",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.04",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Responsibilities and control",
+      "source": "FINMA 2018/3 mn. 19–21 — confirm scope",
+      "evidence": "Signed responsibilities, service levels, control ownership, monitoring, instruction rights; consider 36.3",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.05",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Accountability",
+      "source": "FINMA 2018/3 mn. 23 — confirm scope",
+      "evidence": "Named accountable institution role, approvals and oversight",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.06",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Security and emergency arrangements",
+      "source": "FINMA 2018/3 mn. 24–25 — confirm scope",
+      "evidence": "Contractual security requirements, monitoring, continuity framework; tenant tests can supply partial technical observations only",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.07",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Audit and supervision",
+      "source": "FINMA 2018/3 mn. 26–29 — confirm scope",
+      "evidence": "Enforceable inspection/audit rights, audit scope and independent assurance, regulator information access and evidence of ability to exercise rights",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.08",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Overseas outsourcing",
+      "source": "FINMA 2018/3 mn. 30–31 — confirm scope",
+      "evidence": "Enforceable audit access across jurisdictions, Swiss access to information required for restructuring or resolution; no blanket Switzerland-only storage inference",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHFINMA.OUT.09",
+      "pack": "CH-FINMA",
+      "mode": "Manual",
+      "topic": "Outsourcing",
+      "title": "Agreement and subcontractors",
+      "source": "FINMA 2018/3 mn. 32–35 — confirm scope",
+      "evidence": "Executed agreement, change notifications, flow-down obligations, termination rights, internal approval",
+      "ownerHint": "Outsourcing / risk",
+      "tests": []
+    },
+    {
+      "id": "CHBUND.REV.01",
+      "pack": "CH-BUND",
+      "mode": "Hybrid",
+      "topic": "Federal directives",
+      "title": "AR009 §2.11.2–3",
+      "source": "AR009 §2.11.2–3",
+      "evidence": "Lockbox request log, quarterly reports, approval records. Next: Define manual evidence checklist; consider audit-event extraction",
+      "ownerHint": "Control owner",
+      "tests": [
+        "MP.CHBUND.1001"
+      ]
+    },
+    {
+      "id": "CHBUND.REV.02",
+      "pack": "CH-BUND",
+      "mode": "Manual",
+      "topic": "Federal directives",
+      "title": "AR009 §2.10",
+      "source": "AR009 §2.10",
+      "evidence": "Classification decisions, labels, publication and effective policies, permitted processing. Next: Inventory labels and policy assignments; never infer absence of prohibited content",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHBUND.REV.03",
+      "pack": "CH-BUND",
+      "mode": "Manual",
+      "topic": "Federal directives",
+      "title": "AR009 §2.9",
+      "source": "AR009 §2.9",
+      "evidence": "Monitoring, recurring audits, annual compliance reports. Next: Collect configuration/log exports and process evidence",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHBUND.REV.04",
+      "pack": "CH-BUND",
+      "mode": "Hybrid",
+      "topic": "Federal directives",
+      "title": "AR009 Annex 1 §1.4.3",
+      "source": "AR009 Annex 1 §1.4.3",
+      "evidence": "Employee group membership, applicable authentication methods, migration state, CBA, exceptions and effective policy. Software OATH and Authenticator OTP are separate settings; verify authoritative German clause and applicability.",
+      "ownerHint": "Control owner",
+      "tests": [
+        "MP.CHBUND.1003",
+        "MP.CHBUND.1004",
+        "MP.CHBUND.1005"
+      ]
+    },
+    {
+      "id": "CHBUND.REV.05",
+      "pack": "CH-BUND",
+      "mode": "Hybrid",
+      "topic": "Federal directives",
+      "title": "AR009 Annex 1 §1.5.1",
+      "source": "AR009 Annex 1 §1.5.1",
+      "evidence": "Guest MFA, lifecycle, external tenant categorisation, resource access. Next: Verify CA coverage and review effective permissions; anonymous Teams meeting access is explicitly permitted",
+      "ownerHint": "Control owner",
+      "tests": [
+        "MP.CHBUND.1002"
+      ]
+    },
+    {
+      "id": "CHBUND.REV.06",
+      "pack": "CH-BUND",
+      "mode": "Manual",
+      "topic": "Federal directives",
+      "title": "AR009 Annex 2",
+      "source": "AR009 Annex 2",
+      "evidence": "Power Platform environments, connector rules and approved exceptions. Next: Obtain current official original, review API and permissions before mapping",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHBUND.REV.07",
+      "pack": "CH-BUND",
+      "mode": "Manual",
+      "topic": "Federal directives",
+      "title": "E031 v2.2 Annex A",
+      "source": "E031 v2.2 Annex A",
+      "evidence": "Permitted data use by device category and classification. Next: Build matrix, cross-check with current federal data handling guidance; validate labels, device/session policies and human process separately",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHBUND.REV.08",
+      "pack": "CH-BUND",
+      "mode": "Manual",
+      "topic": "Federal directives",
+      "title": "AR015 v1.0 §3.4.1",
+      "source": "AR015 v1.0 §3.4.1",
+      "evidence": "On-premises authoritative lifecycle and 60-minute disablement propagation. Next: Require source identity lifecycle timestamps; no claim from tenant snapshot alone",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHBUND.REV.09",
+      "pack": "CH-BUND",
+      "mode": "Manual",
+      "topic": "Federal directives",
+      "title": "AR015 privileged access",
+      "source": "AR015 privileged access",
+      "evidence": "Tenant-type specific rules, emergency accounts, role assignments and authentication. Next: Extract exact subclauses, then compare to PIM and CA tests",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.REV.01",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Validate access lifecycle and approvals",
+      "source": "IKT-Minimalstandard 2023: PR.AC-1, PR.AC-4",
+      "evidence": "Approved access process, request and revocation samples, privileged-role lifecycle and review records.",
+      "ownerHint": "Control owner",
+      "tests": [
+        "MP.CHIKT.1005",
+        "MP.CHIKT.1010"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.02",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Validate risk-based authentication and remote access",
+      "source": "IKT-Minimalstandard 2023: PR.AC-3, PR.AC-7",
+      "evidence": "Approved risk-based authentication design, population and exclusion review, sign-in samples, modern/legacy authentication method migration and recovery routes.",
+      "ownerHint": "Control owner",
+      "tests": [
+        "MP.CHIKT.1001",
+        "MP.CHIKT.1002",
+        "MP.CHIKT.1003",
+        "MP.CHIKT.1004",
+        "MP.CHIKT.1007",
+        "MP.CHIKT.1008",
+        "MP.CHIKT.1009"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.03",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Review monitoring and incident response",
+      "source": "IKT-Minimalstandard 2023: PR.PT-1, Respond",
+      "evidence": "Logging requirements, detection exercises, incident response plan and drill records",
+      "ownerHint": "Control owner",
+      "tests": [
+        "MP.CHIKT.1012"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.04",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard",
+      "title": "Review recovery and restoration",
+      "source": "IKT-Minimalstandard 2023: Recover",
+      "evidence": "Recovery plan, restoration exercises, objectives and evidence of results",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.REV.05",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard",
+      "title": "Review governance, risk and supplier management",
+      "source": "IKT-Minimalstandard 2023: Identify",
+      "evidence": "Policy approvals, risk register, supplier assessments and accountability",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.REV.06",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Verify individually attributable identities",
+      "source": "IKT-Minimalstandard 2023: PR.AC-6",
+      "evidence": "Shared mailbox sign-in evidence; account ownership and identity lifecycle records, including service accounts.",
+      "ownerHint": "Identity governance",
+      "tests": [
+        "MP.CHIKT.1011"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.07",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Verify actual encryption of stored data",
+      "source": "IKT-Minimalstandard 2023: PR.DS-1",
+      "evidence": "Intune encryption status and representative device/app samples; effective MAM scope, data classification, server/storage protection, integrity and availability. Existence of a targeted policy does not establish effective encryption.",
+      "ownerHint": "Endpoint / data security",
+      "tests": [
+        "MP.CHIKT.1013",
+        "MP.CHIKT.1020",
+        "MP.CHIKT.1021"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.08",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Validate malware detection across relevant channels",
+      "source": "IKT-Minimalstandard 2023: DE.CM-4",
+      "evidence": "Mail, collaboration storage and endpoint policy scope; representative detection tests and alert handling. The attachment-filter/quarantine indicator and Safe Attachments setting do not establish detection effectiveness.",
+      "ownerHint": "SOC / messaging",
+      "tests": [
+        "MP.CHIKT.1014",
+        "MP.CHIKT.1015",
+        "MP.CHIKT.1022",
+        "MP.CHIKT.1023",
+        "MP.CHIKT.1024"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.09",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Validate monitoring for unauthorised activity and applications",
+      "source": "IKT-Minimalstandard 2023: DE.CM-7",
+      "evidence": "Application consent and monitoring coverage, detection rules, investigation examples. Consent restriction is preventive and does not prove continuous monitoring.",
+      "ownerHint": "SOC / identity governance",
+      "tests": [
+        "MP.CHIKT.1016"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.10",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Validate vulnerability handling, including supported OS builds",
+      "source": "IKT-Minimalstandard 2023: PR.IP-12",
+      "evidence": "Approved vulnerability handling process, risk-based deadlines, patch and exception records. MP.CHIKT.1017 is an indicator only, not evidence of fulfilment.",
+      "ownerHint": "Vulnerability management",
+      "tests": [
+        "MP.CHIKT.1017"
+      ]
+    },
+    {
+      "id": "CHIKT.REV.11",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Review privileged role distribution (indicator only)",
+      "source": "IKT-Minimalstandard 2023: PR.AC-4",
+      "evidence": "Role design, separation of duties and approval records. MP.CHIKT.1006 reports a CISA ratio, not a BACS threshold; do not count it as measure coverage.",
+      "ownerHint": "Identity governance",
+      "tests": [
+        "MP.CHIKT.1006"
+      ]
+    },
+    {
+      "id": "CHIKT.CAT.ID.AM",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Asset inventory and data flows",
+      "source": "IKT-Minimalstandard 2023: ID.AM (category-level evidence prompt)",
+      "evidence": "Current asset, software and dependency inventory, data flows, scope and responsible owners. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.ID.BE",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Business environment and critical services",
+      "source": "IKT-Minimalstandard 2023: ID.BE (category-level evidence prompt)",
+      "evidence": "Critical services, business dependencies, resilience objectives and impact analysis. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.ID.RA",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Threat and vulnerability risk assessment",
+      "source": "IKT-Minimalstandard 2023: ID.RA (category-level evidence prompt)",
+      "evidence": "Threat scenarios, vulnerability assessments, risk register, accepted residual risks. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.PR.AT",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Awareness and training",
+      "source": "IKT-Minimalstandard 2023: PR.AT (category-level evidence prompt)",
+      "evidence": "Role-specific training plans, participation records and exercise outcomes. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.PR.IP",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Information protection procedures and baselines",
+      "source": "IKT-Minimalstandard 2023: PR.IP (category-level evidence prompt)",
+      "evidence": "Approved baseline, change and exception records, backup policy, lifecycle processes and vulnerability handling. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.PR.MA",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Authorised maintenance",
+      "source": "IKT-Minimalstandard 2023: PR.MA (category-level evidence prompt)",
+      "evidence": "Maintenance tickets, approvals, remote maintenance procedures and execution evidence. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.PR.PT",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Protective technology outside the logging scope",
+      "source": "IKT-Minimalstandard 2023: PR.PT (category-level evidence prompt)",
+      "evidence": "Removable media controls, network segmentation, minimal functionality and resilience evidence, including OT where applicable. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.DE.AE",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Anomalies and security events",
+      "source": "IKT-Minimalstandard 2023: DE.AE (category-level evidence prompt)",
+      "evidence": "Approved normal-behaviour baselines, alert thresholds, event analysis and incident impact classification. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.DE.DP",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Detection processes",
+      "source": "IKT-Minimalstandard 2023: DE.DP (category-level evidence prompt)",
+      "evidence": "Named detection roles, procedures, testing and improvement records. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.RS.CO",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Response communications",
+      "source": "IKT-Minimalstandard 2023: RS.CO (category-level evidence prompt)",
+      "evidence": "Reporting criteria, contact plans, notification and communications records. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.RS.AN",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Incident analysis",
+      "source": "IKT-Minimalstandard 2023: RS.AN (category-level evidence prompt)",
+      "evidence": "Forensic procedures, analysis samples and severity classification. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.RS.MI",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Incident mitigation",
+      "source": "IKT-Minimalstandard 2023: RS.MI (category-level evidence prompt)",
+      "evidence": "Containment, remediation and vulnerability handling records. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.RS.IM",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Response improvements",
+      "source": "IKT-Minimalstandard 2023: RS.IM (category-level evidence prompt)",
+      "evidence": "After-action reviews, improvements and follow-up actions. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.RC.IM",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Recovery improvements",
+      "source": "IKT-Minimalstandard 2023: RC.IM (category-level evidence prompt)",
+      "evidence": "Lessons learned, revised recovery plans and tracked actions. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.CAT.RC.CO",
+      "pack": "CH-IKT",
+      "mode": "Manual",
+      "topic": "ICT minimum standard — category review",
+      "title": "Recovery communications",
+      "source": "IKT-Minimalstandard 2023: RC.CO (category-level evidence prompt)",
+      "evidence": "Recovery status communication and stakeholder coordination evidence. Confirm scope and applicability; review individual measures in the official assessment.",
+      "ownerHint": "Control owner",
+      "tests": []
+    },
+    {
+      "id": "CHIKT.REV.12",
+      "pack": "CH-IKT",
+      "mode": "Hybrid",
+      "topic": "ICT minimum standard",
+      "title": "Validate data leakage protection and managed app transfer",
+      "source": "IKT-Minimalstandard 2023: PR.DS-5",
+      "evidence": "Approved data classification and transfer routes, DLP policy scope and actions, representative leakage tests and exceptions. MAM checks establish existence only; Purview configuration indicators do not count as measure coverage.",
+      "ownerHint": "Data protection / endpoint security",
+      "tests": [
+        "MP.CHIKT.1018",
+        "MP.CHIKT.1019",
+        "MP.CHIKT.1025",
+        "MP.CHIKT.1026"
+      ]
+    },
+    {
+      "id": "CHBUND.REV.10",
+      "pack": "CH-BUND",
+      "mode": "Hybrid",
+      "topic": "Federal directives",
+      "title": "Review B2B Direct Connect trust and exceptions",
+      "source": "AR009 Annex 1 §1.5 — authoritative German source and applicability pending independent verification",
+      "evidence": "Default and partner-specific policies, direction, intended collaboration population, justified exceptions and effective Teams shared-channel access. A complete block is a sufficient reference predicate, not proof of clause fulfilment.",
+      "ownerHint": "Identity / collaboration",
+      "tests": [
+        "MP.CHBUND.1006",
+        "MP.CHBUND.1007"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.01",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review privileged authentication and standing access",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Privileged role population, approved MFA strength, emergency access, activation and assignment design, review records and alternatives. Reference ambitions remain provisional.",
+      "ownerHint": "IAM / privileged access",
+      "tests": [
+        "MP.CHFINMA.1001",
+        "MP.CHFINMA.1003"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.02",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review legacy, device-code and registration authentication paths",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Effective Conditional Access and user/app scope, exclusions, device-code use cases, security-information registration flows and alternative controls.",
+      "ownerHint": "Identity security",
+      "tests": [
+        "MP.CHFINMA.1002",
+        "MP.CHFINMA.1009",
+        "MP.CHFINMA.1010"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.03",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review application consent and authorised approvals",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Default-user and administrative permission-grant policies, approvals, existing grants and app inventory; review approved alternatives.",
+      "ownerHint": "Identity governance",
+      "tests": [
+        "MP.CHFINMA.1008"
+      ]
+    },
+    {
+      "id": "CHFINMA.REV.04",
+      "pack": "CH-FINMA",
+      "mode": "Hybrid",
+      "topic": "Provisional reference ambitions",
+      "title": "Review email authentication and applicable sending domains",
+      "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
+      "evidence": "Applicable sending domains, DKIM configuration and actual message authentication evidence; review third-party senders, SPF and DMARC. The technical predicate does not test DNS or end-to-end mail delivery.",
+      "ownerHint": "Messaging security",
+      "tests": [
+        "MP.CHFINMA.1011"
+      ]
+    }
+  ],
+  "baseline": {
+    "maester": "3.0.0",
+    "commit": "e403c971f5ff7eea59d3b0cec92d7981a8d421d0",
+    "packs": {
+      "CHIKT": "0.1.2-rc.5",
+      "CHBUND": "0.1.2-rc.3",
+      "CHFINMA": "0.2.2-rc.2"
+    }
+  },
+  "testMetadata": {
+    "MP.CHIKT.1001": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1002": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1003": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1004": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1005": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1006": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1007": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1008": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1009": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1010": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1011": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1012": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1013": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1014": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1015": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1016": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1017": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1018": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1019": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1020": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1021": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1022": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1023": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1024": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1025": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHIKT.1026": {
+      "kind": "Indicator",
+      "version": "0.1.2-rc.5"
+    },
+    "MP.CHBUND.1001": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1002": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1003": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1004": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1005": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1006": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHBUND.1007": {
+      "kind": "Partial technical evidence",
+      "version": "0.1.2-rc.3"
+    },
+    "MP.CHFINMA.1001": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1002": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1003": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1004": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1005": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1006": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1007": {
+      "kind": "Unadmitted evidence lead",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1008": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1009": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1010": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    },
+    "MP.CHFINMA.1011": {
+      "kind": "Provisional reference ambition",
+      "version": "0.2.2-rc.2"
+    }
+  }
+}

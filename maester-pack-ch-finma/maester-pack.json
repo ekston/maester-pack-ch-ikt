@@ -1,0 +1,34 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-1.0.json",
+  "Id": "ekston.ch-finma",
+  "Guid": "efc66031-3b5a-4bda-a830-e6cac792cf1a",
+  "Name": "FINMA Circular 2023/1 — M365 reference hardening (preview)",
+  "Description": "Seven provisional reference ambitions and four unadmitted evidence leads. Informed by FINMA Circular 2023/1 (banks and other entities within scope); not a FINMA compliance benchmark or endorsement.",
+  "Version": "0.2.2-rc.2",
+  "Publisher": "ekston",
+  "License": "MIT",
+  "RequiresMaester": "=3.0.0",
+  "Code": "CHFINMA",
+  "Suites": [
+    "tests"
+  ],
+  "Helpers": [
+    "helpers"
+  ],
+  "Guide": "maester-pack.guide.json",
+  "Uses": {
+    "Services": [
+      "Graph",
+      "ExchangeOnline"
+    ],
+    "GraphScopes": [
+      "Policy.Read.All",
+      "Directory.Read.All",
+      "RoleManagement.Read.Directory",
+      "SharePointTenantSettings.Read.All"
+    ],
+    "TenantWrites": [],
+    "Network": [],
+    "Modules": []
+  }
+}

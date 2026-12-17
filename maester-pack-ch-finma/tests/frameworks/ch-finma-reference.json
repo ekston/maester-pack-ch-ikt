@@ -1,0 +1,44 @@
+{
+  "Framework": "ch-finma-reference",
+  "Name": "Community CH-FINMA reference hardening profile (not the FINMA circular)",
+  "Version": "0.2.2",
+  "Url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+  "Note": "IDs are community reference objectives, not regulatory clauses. No FINMA coverage or compliance percentage.",
+  "Requirements": [
+    {
+      "Id": "PRIV-MFA",
+      "Section": "Reference ambition",
+      "Category": "Identity and access"
+    },
+    {
+      "Id": "LEGACY-AUTH",
+      "Section": "Reference ambition",
+      "Category": "Identity and access"
+    },
+    {
+      "Id": "JIT-PRIV",
+      "Section": "Reference ambition",
+      "Category": "Identity and access"
+    },
+    {
+      "Id": "APP-CONSENT",
+      "Section": "Reference ambition",
+      "Category": "Workload identities"
+    },
+    {
+      "Id": "DEVICE-CODE",
+      "Section": "Reference ambition",
+      "Category": "Identity and access"
+    },
+    {
+      "Id": "MFA-REG-TRUST",
+      "Section": "Reference ambition",
+      "Category": "Identity and access"
+    },
+    {
+      "Id": "MAIL-DKIM",
+      "Section": "Reference ambition",
+      "Category": "Email protection"
+    }
+  ]
+}

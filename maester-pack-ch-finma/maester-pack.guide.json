@@ -1,0 +1,41 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
+  "Summary": "Seven provisional reference ambitions and four unadmitted evidence leads. Informed by FINMA Circular 2023/1 (banks and other entities within scope); not a FINMA compliance benchmark or endorsement.",
+  "Prerequisites": [
+    {
+      "Text": "Maester 3.0.0 is the release-candidate target; Entra P1 for Conditional Access, P2 or Identity Governance for PIM.",
+      "Command": "Install-Module Maester -RequiredVersion 3.0.0 -Scope CurrentUser"
+    },
+    {
+      "Text": "Install Exchange Online PowerShell for audit, forwarding and DKIM configuration checks.",
+      "Command": "Install-Module ExchangeOnlineManagement -Scope CurrentUser"
+    }
+  ],
+  "Connect": {
+    "Steps": [
+      {
+        "Text": "Connect to the intended development tenant for Graph and Exchange evidence, including SharePoint settings via Graph.",
+        "Command": "Connect-Maester -Service Graph,ExchangeOnline"
+      }
+    ],
+    "Notes": [
+      "The sharing checks use SharePointTenantSettings.Read.All; no PnP app registration or SharePoint write consent is required. Confirm service roles and the tenant identity."
+    ]
+  },
+  "Run": {
+    "Commands": [
+      {
+        "Text": "Run reference pack only after local installation.",
+        "Command": "Invoke-Maester -Pack CHFINMA -SkipBuiltIn"
+      }
+    ],
+    "Notes": [
+      "Four unadmitted evidence leads (1004–1007) retain their technical observations but have no reference-profile Control mapping; no source admission or policy recommendation inferred.",
+      "An Investigate finding is an architectural review prompt. A pass is a match to the reference predicate, not a regulatory conclusion. Reports may contain internal tenant data.",
+      "The guarded forwarding check treats all enabled remote domains as review prompts. Approved exceptions are evaluated in the Workbench, not a regulatory failure.",
+      "OneDrive uses a documented SharePoint ceiling as an upper bound. Where the bound is inconclusive, review the separate OneDrive setting manually.",
+      "New consent check reads the explicit default-role grant policy collection; review custom policies and existing grants separately.",
+      "DKIM checks Exchange configuration only; verify DNS, external gateways and message alignment separately. Get-AcceptedDomain and Get-DkimSigningConfig read permissions are needed."
+    ]
+  }
+}

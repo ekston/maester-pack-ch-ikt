@@ -1,0 +1,445 @@
+{
+  "measures": {
+    "PR.AC-1": "Establish a clearly defined procedure for granting and managing permissions and access data for users, devices and processes.",
+    "PR.AC-3": "Establish procedures by which to manage remote access.",
+    "PR.AC-4": "Define permission levels according to the principle of least privilege, as well as separation of functions.",
+    "PR.AC-6": "Ensure that digital identities are allocated to unambiguously authenticated individuals or processes.",
+    "PR.AC-7": "Users, devices, and other assets are authenticated (e.g., single-factor, multi-factor) commensurate with the risk of the transaction (e.g., individuals' security and privacy risks and other organizational risks).",
+    "PR.PT-1": "Define requirements for audits and log records. Produce and check the regular logs in accordance with those requirements and policies.",
+    "PR.DS-1": "Ensure that stored data is protected (against violations of confidentiality, integrity and availability).",
+    "PR.IP-12": "Develop and implement a procedure for dealing with identified vulnerabilities.",
+    "DE.CM-4": "Ensure that malware can be detected.",
+    "DE.CM-7": "Monitor your system continuously to ensure that activities or access by unauthorised persons, devices and software are detected.",
+    "PR.DS-5": "Ensure that appropriate action has been taken to prevent data leaks."
+  },
+  "tests": [
+    {
+      "n": 1001,
+      "fn": "AllUsersMfa",
+      "m": "PR.AC-7",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.5.2.2.2"
+      ],
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps",
+      "title": "Conditional Access requires MFA for all users",
+      "clause": "multi-factor authentication",
+      "reading": "A pass supports the multi-factor part of PR.AC-7 for sign-ins to cloud apps through Microsoft Entra ID: an enabled Conditional Access policy requires MFA for all users.",
+      "notshown": "It does not show that the strength of authentication was set against a risk assessment, which is what PR.AC-7 asks for, nor anything outside Entra ID.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All"
+      ]
+    },
+    {
+      "n": 1002,
+      "fn": "PrivilegedPhishingResistantMfa",
+      "m": "PR.AC-7",
+      "s": "partial",
+      "checks": [
+        "CISA.MS.AAD.3.6"
+      ],
+      "scope": "Microsoft Entra ID highly privileged roles",
+      "title": "Highly privileged roles must use phishing-resistant MFA",
+      "clause": "stronger authentication where the risk is higher",
+      "reading": "A pass supports PR.AC-7 for the accounts with the highest risk in Microsoft Entra ID: Conditional Access requires a phishing-resistant authentication strength for highly privileged roles.",
+      "notshown": "It does not show that the organisation classified these roles as high risk, and it covers only directory roles in Entra ID."
+    },
+    {
+      "n": 1003,
+      "fn": "LegacyAuthBlocked",
+      "m": "PR.AC-7",
+      "s": "partial",
+      "checks": [
+        "CISA.MS.AAD.1.1"
+      ],
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps",
+      "title": "Legacy authentication is blocked",
+      "clause": "authentication that cannot be bypassed with a weaker protocol",
+      "reading": "A pass supports PR.AC-7 in that sign-ins cannot fall back to legacy protocols that skip multi-factor authentication: a Conditional Access policy blocks legacy authentication.",
+      "notshown": "It does not show the risk assessment behind the authentication requirements.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All"
+      ]
+    },
+    {
+      "n": 1004,
+      "fn": "RiskBasedPolicies",
+      "m": "PR.AC-7",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.5.2.2.6",
+        "CIS.M365.5.2.2.7"
+      ],
+      "scope": "Microsoft Entra ID accounts with Identity Protection",
+      "title": "Sign-in risk and user risk policies are enabled",
+      "clause": "authentication commensurate with the risk of the transaction",
+      "reading": "A pass supports the risk-based part of PR.AC-7 for Microsoft Entra ID: Conditional Access acts on user risk and sign-in risk from Identity Protection.",
+      "notshown": "It does not show that the risk levels chosen match the organisation's own risk assessment. Needs Entra ID P2; skipped without it.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All"
+      ]
+    },
+    {
+      "n": 1005,
+      "fn": "NoStandingPrivilegedRoles",
+      "m": "PR.AC-4",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.5.3.1"
+      ],
+      "scope": "Microsoft Entra ID privileged directory roles",
+      "title": "Privileged directory roles are activated when needed, not assigned permanently",
+      "clause": "least privilege",
+      "reading": "A pass supports the least-privilege part of PR.AC-4 for Microsoft Entra directory roles: privileged roles are held through Privileged Identity Management activation, apart from up to two emergency access accounts listed in EmergencyAccessAccounts.",
+      "notshown": "It does not show separation of functions, that permission levels were defined, or anything about application or Azure resource roles. Needs Entra ID P2 or ID Governance; skipped without it."
+    },
+    {
+      "n": 1006,
+      "fn": "FineGrainedAdminRoles",
+      "m": "PR.AC-4",
+      "s": "indicator",
+      "checks": [
+        "CISA.MS.AAD.7.2"
+      ],
+      "scope": "Microsoft Entra ID directory roles",
+      "title": "Privileged users hold finer-grained roles instead of Global Administrator",
+      "clause": "least privilege",
+      "reading": "A pass indicates that administrators mostly hold roles narrower than Global Administrator in Microsoft Entra ID.",
+      "notshown": "Indicator only, not counted as coverage. The CISA check passes when Global Administrators are no more numerous than holders of other highly privileged roles; that ratio is CISA's, and the Swiss standard sets none. It does not show separation of functions."
+    },
+    {
+      "n": 1007,
+      "fn": "ManagedDeviceRequired",
+      "m": "PR.AC-3",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.5.2.2.9"
+      ],
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps from outside the network",
+      "title": "Conditional Access requires a managed device for access",
+      "clause": "control over remote access",
+      "reading": "A pass supports PR.AC-3 for access to cloud apps: Conditional Access requires a compliant or Entra hybrid joined device, which limits remote access to managed devices.",
+      "notshown": "It does not show the procedures PR.AC-3 asks for, and it does not cover VPN, remote desktop or on-premises remote access.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All"
+      ]
+    },
+    {
+      "n": 1008,
+      "fn": "DeviceCodeFlowBlocked",
+      "m": "PR.AC-3",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.5.2.2.12"
+      ],
+      "scope": "Microsoft Entra ID accounts, sign-in to cloud apps",
+      "title": "The device code sign-in flow is blocked",
+      "clause": "control over remote access",
+      "reading": "A pass supports PR.AC-3 in that a remote party cannot get a user's session through the device code flow: Conditional Access blocks it.",
+      "notshown": "It does not show the procedures PR.AC-3 asks for.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All"
+      ]
+    },
+    {
+      "n": 1009,
+      "fn": "WeakAuthMethodsDisabled",
+      "m": "PR.AC-7",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.5.2.3.5"
+      ],
+      "scope": "Microsoft Entra ID authentication methods policy",
+      "title": "SMS and voice call disabled in migrated authentication methods policy",
+      "clause": "authentication commensurate with risk",
+      "reading": "The tenant authentication methods policy reports migrationComplete, and its SMS and voice call configurations explicitly report disabled.",
+      "notshown": "Does not inspect email OTP, other authentication methods, actual sign-ins, external identity providers, or whether the institution's chosen authentication strength is proportionate to risk.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All"
+      ],
+      "implementation": "guarded-auth-methods"
+    },
+    {
+      "n": 1010,
+      "fn": "InactiveAccountsDisabled",
+      "m": "PR.AC-1",
+      "s": "partial",
+      "checks": [
+        "DISA.V-270204"
+      ],
+      "scope": "Microsoft Entra ID user accounts, members and guests",
+      "title": "No enabled account has gone longer without sign-in than the organisation allows",
+      "clause": "management of access data over the account lifecycle",
+      "reading": "A pass supports the lifecycle part of PR.AC-1 for Microsoft Entra ID user accounts: no enabled account has gone longer than the organisation's own period without an interactive sign-in.",
+      "notshown": "It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set.",
+      "setting": {
+        "name": "Chikt.InactiveDays",
+        "param": "InactiveDays",
+        "min": 1,
+        "max": 365,
+        "checkParam": "MaximumInactiveDays"
+      }
+    },
+    {
+      "n": 1011,
+      "fn": "SharedMailboxSignInBlocked",
+      "m": "PR.AC-6",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.1.2.2"
+      ],
+      "scope": "Exchange Online shared mailboxes and their Entra ID accounts",
+      "title": "Sign-in blocked for all returned shared mailbox accounts",
+      "clause": "identities allocated to individuals",
+      "reading": "Every enumerated Exchange Online shared mailbox resolves to exactly one Entra user with accountEnabled explicitly false.",
+      "notshown": "Does not establish that other identities are individually assigned, or that delegated access and existing sessions are appropriate.",
+      "implementation": "guarded-shared-mailbox"
+    },
+    {
+      "n": 1012,
+      "fn": "AuditLogEnabled",
+      "m": "PR.PT-1",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.3.1.1",
+        "CISA.MS.EXO.13.1"
+      ],
+      "scope": "Microsoft 365 unified audit log and Exchange Online mailboxes",
+      "title": "Unified audit logging and mailbox auditing are on",
+      "clause": "produce logs",
+      "reading": "A pass supports the producing-logs part of PR.PT-1 for Microsoft 365: the unified audit log records activity and mailbox auditing is enabled.",
+      "notshown": "It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs.",
+      "perm": [
+        "ExchangeOnline:Cmdlet:Get-AdminAuditLogConfig",
+        "ExchangeOnline:Cmdlet:Get-OrganizationConfig"
+      ]
+    },
+    {
+      "n": 1013,
+      "fn": "BitLockerConfigured",
+      "m": "PR.DS-1",
+      "s": "partial",
+      "checks": [
+        "MT.1123"
+      ],
+      "scope": "Windows devices managed by Intune",
+      "title": "BitLocker full disk encryption is configured in Intune",
+      "clause": "protection of stored data (confidentiality)",
+      "reading": "A pass supports the confidentiality part of PR.DS-1 for Windows devices managed by Intune: a policy configures BitLocker full disk encryption.",
+      "notshown": "A policy is not the outcome: it does not show that each device is encrypted. It covers neither integrity nor availability of stored data, nor servers or cloud storage."
+    },
+    {
+      "n": 1014,
+      "fn": "MailMalwareScanned",
+      "m": "DE.CM-4",
+      "s": "indicator",
+      "checks": [
+        "CISA.MS.EXO.10.1",
+        "CISA.MS.EXO.10.2"
+      ],
+      "scope": "Exchange Online mail flow",
+      "title": "Exchange malware-policy attachment filter and quarantine configuration (indicator)",
+      "clause": "mail protection configuration indicator",
+      "reading": "The returned malware-policy inventory includes an enabled default policy, and every policy identified as enabled by the Maester inventory helper has attachment file filtering enabled and the AdminOnlyAccessPolicy quarantine tag.",
+      "notshown": "This is configuration metadata only, not proof that malware is detected, every recipient is covered, or messages are actually quarantined. The Maester helper infers enabled state from policy and rule metadata. No Control mapping or measure coverage.",
+      "implementation": "guarded-malware-metadata"
+    },
+    {
+      "n": 1015,
+      "fn": "SafeAttachmentsEnabled",
+      "m": "DE.CM-4",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.2.1.4"
+      ],
+      "scope": "Exchange Online mail with Defender for Office 365",
+      "title": "The highest-priority Safe Attachments policy is enabled",
+      "clause": "malware can be detected",
+      "reading": "A pass supports DE.CM-4 for Exchange Online mail: attachments are detonated in Safe Attachments, which detects malware that signatures miss.",
+      "notshown": "It covers mail only. Needs Defender for Office 365 Plan 1 or higher; skipped without it."
+    },
+    {
+      "n": 1016,
+      "fn": "UserConsentRestricted",
+      "m": "DE.CM-7",
+      "s": "indicator",
+      "checks": [
+        "CIS.M365.5.1.5.1"
+      ],
+      "scope": "Microsoft Entra ID applications",
+      "title": "Default-user app consent restriction (indicator)",
+      "clause": "unauthorised software",
+      "reading": "The explicit default-user permission-grant policy collection is empty or contains only the documented owned-resource DeveloperConsent policy.",
+      "notshown": "This does not inspect existing grants, other role assignments or effective exceptions. Prevention is not continuous monitoring; indicator only, with no Control mapping or measure coverage.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All"
+      ],
+      "implementation": "guarded-app-consent"
+    },
+    {
+      "n": 1017,
+      "fn": "FeatureUpdatesSupported",
+      "m": "PR.IP-12",
+      "s": "indicator",
+      "checks": [
+        "MT.1102"
+      ],
+      "scope": "Windows devices managed by Intune feature update policies",
+      "title": "Windows feature update policies do not target end-of-support builds",
+      "clause": "dealing with identified vulnerabilities",
+      "reading": "A pass indicates that Windows devices under Intune feature update policies are kept on builds that still receive security updates.",
+      "notshown": "Indicator only, not counted as coverage: PR.IP-12 asks for a vulnerability handling procedure, which no tenant setting shows."
+    },
+    {
+      "n": 1018,
+      "fn": "IosAppDataBoundary",
+      "m": "PR.DS-5",
+      "s": "partial",
+      "checks": [
+        "MT.1239"
+      ],
+      "scope": "Intune iOS app protection policies",
+      "title": "Matching targeted iOS app data transfer policy exists",
+      "clause": "data leakage prevention",
+      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
+      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.",
+      "perm": [
+        "Graph:Scope:DeviceManagementApps.Read.All"
+      ],
+      "implementation": "guarded-mam-ios-transfer"
+    },
+    {
+      "n": 1019,
+      "fn": "AndroidAppDataBoundary",
+      "m": "PR.DS-5",
+      "s": "partial",
+      "checks": [
+        "MT.1245"
+      ],
+      "scope": "Intune Android app protection policies",
+      "title": "Matching targeted Android app data transfer policy exists",
+      "clause": "data leakage prevention",
+      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
+      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.",
+      "perm": [
+        "Graph:Scope:DeviceManagementApps.Read.All"
+      ],
+      "implementation": "guarded-mam-android-transfer"
+    },
+    {
+      "n": 1020,
+      "fn": "IosAppDataEncryption",
+      "m": "PR.DS-1",
+      "s": "partial",
+      "checks": [
+        "MT.1240"
+      ],
+      "scope": "Intune iOS app protection policies",
+      "title": "Matching targeted iOS app encryption policy exists",
+      "clause": "stored-data confidentiality",
+      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals and an explicit accepted app-data encryption mode.",
+      "notshown": "Does not establish effective device encryption, app or population coverage, or protection while unlocked. Accepted modes differ; legacy default policies are not inspected.",
+      "perm": [
+        "Graph:Scope:DeviceManagementApps.Read.All"
+      ],
+      "implementation": "guarded-mam-ios-encryption"
+    },
+    {
+      "n": 1021,
+      "fn": "AndroidAppDataEncryption",
+      "m": "PR.DS-1",
+      "s": "partial",
+      "checks": [
+        "MT.1246"
+      ],
+      "scope": "Intune Android app protection policies",
+      "title": "Matching targeted Android app encryption policy exists",
+      "clause": "stored-data confidentiality",
+      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, explicitly requires app data encryption and explicitly does not waive it when device encryption is enabled.",
+      "notshown": "Does not establish effective encryption or app and population coverage. Device encryption may be an accepted alternative; legacy default policies are not inspected.",
+      "perm": [
+        "Graph:Scope:DeviceManagementApps.Read.All"
+      ],
+      "implementation": "guarded-mam-android-encryption"
+    },
+    {
+      "n": 1022,
+      "fn": "CollaborationMalwareDetection",
+      "m": "DE.CM-4",
+      "s": "partial",
+      "checks": [
+        "CIS.M365.2.1.5"
+      ],
+      "scope": "Microsoft 365 ATP policy for SharePoint, OneDrive and Teams",
+      "title": "Collaboration Safe Attachments tenant setting is enabled",
+      "clause": "malware detection capability",
+      "reading": "Exactly one returned Microsoft 365 ATP policy explicitly enables Safe Attachments for SharePoint, OneDrive and Teams.",
+      "notshown": "Does not test Safe Documents, actual scanning, item-level coverage, licence eligibility for every user or malware detection effectiveness.",
+      "implementation": "guarded-collaboration-attachments"
+    },
+    {
+      "n": 1023,
+      "fn": "EndpointRealtimeMonitoring",
+      "m": "DE.CM-4",
+      "s": "partial",
+      "checks": [
+        "MT.1153"
+      ],
+      "scope": "Intune-managed Defender Antivirus policies for MDE-managed Windows devices",
+      "title": "Defender Antivirus real-time monitoring policy is configured",
+      "clause": "malware detection capability",
+      "reading": "With native default EffectivePolicy and OnlyAssigned options, at least one evaluated policy enables real-time monitoring and none explicitly disables it.",
+      "notshown": "Native settings can change the predicate. Does not prove effective coverage, exclusions or sensor state. Native check skips without applicable devices or policies.",
+      "perm": [
+        "Graph:Scope:DeviceManagementConfiguration.Read.All",
+        "Graph:Scope:DeviceManagementManagedDevices.Read.All"
+      ]
+    },
+    {
+      "n": 1024,
+      "fn": "EndpointScriptScanning",
+      "m": "DE.CM-4",
+      "s": "partial",
+      "checks": [
+        "MT.1152"
+      ],
+      "scope": "Intune-managed Defender Antivirus policies for MDE-managed Windows devices",
+      "title": "Defender Antivirus script scanning policy is configured",
+      "clause": "malware detection capability",
+      "reading": "With native default EffectivePolicy and OnlyAssigned options, at least one evaluated policy enables script scanning and none explicitly disables it.",
+      "notshown": "Native settings can change the predicate. Does not prove effective coverage, exclusions or detection outcomes. Native check skips without applicable devices or policies.",
+      "perm": [
+        "Graph:Scope:DeviceManagementConfiguration.Read.All",
+        "Graph:Scope:DeviceManagementManagedDevices.Read.All"
+      ]
+    },
+    {
+      "n": 1025,
+      "fn": "PurviewDlpPresence",
+      "m": "PR.DS-5",
+      "s": "indicator",
+      "checks": [
+        "CIS.M365.3.2.1"
+      ],
+      "scope": "Microsoft Purview DLP policy metadata",
+      "title": "Enabled non-Copilot Purview DLP policy exists",
+      "clause": "data leakage prevention",
+      "reading": "At least one non-Copilot DLP policy has Mode Enable.",
+      "notshown": "Policy presence does not demonstrate blocking rules, data coverage or effective enforcement. Indicator only; other DLP tools may be appropriate."
+    },
+    {
+      "n": 1026,
+      "fn": "TeamsDlpPresence",
+      "m": "PR.DS-5",
+      "s": "indicator",
+      "checks": [
+        "CIS.M365.3.2.2"
+      ],
+      "scope": "Microsoft Purview DLP policy metadata for Teams",
+      "title": "Enabled Teams DLP policy covers all accounts in policy metadata",
+      "clause": "data leakage prevention",
+      "reading": "At least one enabled non-Copilot policy includes Teams, specifies All accounts without Teams location exceptions and is not administrative-unit scoped.",
+      "notshown": "Does not prove restrictive rule actions or enforcement. Indicator only. Scoped policies or other controls may be appropriate."
+    }
+  ]
+}

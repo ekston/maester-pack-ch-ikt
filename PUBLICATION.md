@@ -1,0 +1,57 @@
+# Publication candidate — Swiss Maester
+
+16 December 2026 · development branch `consolidate/swiss-maester` · draft PR #1
+
+This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It is not a compliance assessment. The first publication should be an explicitly labelled preview for review, not a stable claim of validated coverage. The release stays on the existing monorepo. Do not move the original CH-IKT v0.1.0 tag.
+
+## Candidate content
+
+| Pack directory | Code | Candidate version | Test IDs |
+|---|---|---|---:|
+| maester-pack-ch-ikt | CHIKT | 0.1.2-rc.5 | 26 |
+| maester-pack-ch-bund | CHBUND | 0.1.2-rc.3 | 7 |
+| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.2 | 11 |
+
+Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares the guarded consent predicate with CH-FINMA 1008. CH-BUND and CH-IKT support selected, scoped technical evidence; CH-FINMA describes provisional reference ambitions. 44 test rows do not mean 44 distinct configuration observations or full coverage.
+
+## Acceptance checklist
+
+- [x] Original combined 44-ID installed run (15 Dec): zero execution errors; six skipped; not all predicates exercised.
+- [x] Consent correction passed structure, generation and offline mocks (run 5); documentation checkpoint passed run 7.
+- [x] Native `Test-MtPack` scan at code checkpoint 321e3ee: all three packs valid, Low risk, zero errors, warnings and findings; all four CI jobs passed ([run 11](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49803867771)). Re-run on final publication commit.
+- [x] Combined installed-pack retest of corrected CH-IKT 1016 and CH-BUND 1006/1007: 44 unique IDs, all three expected versions and digests, no execution errors. See [runtime acceptance](validation/runtime-acceptance-2026-12-16.md).
+- [x] Six unexercised predicates documented and explicitly retained as preview limitations; no tenant changes solely for validation. Full predicate coverage remains a separate gate.
+- [x] RC5 code checkpoint `e403c97`: structure, deterministic generation, offline PowerShell mocks and native pack scan jobs passed ([run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005)).
+- [x] Fresh installed 44-ID runtime acceptance of all three corrected packs; all three installed digests match run 33, zero errors. [RC5 runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md). Positive targeted MAM and several positive CA/PIM branches remain synthetic only.
+- [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record. Reviewer pack: [validation/reviewer-pack](validation/reviewer-pack/README.md). Author-side [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md): 1004 and 1006 match at predicate level; CIS does not corroborate the 1005 or 1007 predicates.
+- [x] Author-side verification of the seven federal source clauses, applicability and edition relationship against German PDF page images. [Federal source check](validation/federal-source-verification-2026-12-16.md). Independent review and broader manual routes remain open. No general Swiss obligation.
+- [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.
+- [x] Workbench catalogue 0.4.0 links all 44 IDs, classifies indicators/evidence leads and preserves 59 review IDs; adds six prompts.
+- [x] Workbench 0.5 browser CI: Chromium, Firefox and WebKit passed actual file-URL import, migration and export; existing Chromium regressions and all four pack jobs passed. [Run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162), a99c8c8.
+- [x] Workbench 0.6 redesigned workflow and persistence regression passed all seven jobs ([run 53](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49889252070), b85f4fd). All pack code unchanged.
+- [x] Workbench 0.6-rc.2 import hardening: stable stored runs across reload and timestamps require an offset; regressions added. ea74c74 passed all seven jobs ([run 49926483017](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49926483017)). Catalogue, project format and pack code unchanged.
+- [ ] Actual local desktop verification with a real report and saved project, kept private. See [local Workbench acceptance](validation/workbench-local-acceptance.md). Update draft article only once baseline and source caveats are reconciled.
+
+## Review / distribution sequence
+
+1. Freeze a specific commit, not a moving branch. Share its source archive with reviewers; include limitations. Keep the draft PR open during review.
+2. Once gates are satisfied, merge reviewed changes. Create a uniquely named immutable GitHub release/tag (suggested monorepo tag `swiss-maester-v0.9.0-rc.1` for a preview only; verify actual prerelease versions and registry selection first). Do not move historical tags. The connector does not provide release creation; use GitHub UI or gh CLI after approval.
+3. Verify local install and documented repository/folder install paths against Maester 3.0.0. Pack manifests are at the roots of their respective directories. The tag/release selector is repository-wide, not per folder. Default resolution ignores GitHub prereleases; use an explicit preview tag and test all three remote installations after the cooldown. Do not assume the release tag equals the individual manifest version. Maester enforces a cooldown for new remote releases; do not instruct users to bypass it.
+4. On [Maester Packs](https://packs.maester.cloud/publish), sign in as repository administrator. Select the repository and then the specific pack folder, Check, inspect findings, and Publish. Repeat for all three directories. The index is optional and separate from installing from GitHub. Do not list an unreviewed stable release.
+5. Publish the article and companion links when approved. Preview and stable labels must be explicit.
+
+Upstream reference: [Maester 3.0.0 writing a pack](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/writing-a-pack.md#publishing-your-pack), [pack installation](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/index.md), [native validation command](https://github.com/maester365/maester/blob/3.0.0/powershell/public/packs/Test-MtPack.ps1).
+
+See [author review checkpoint](validation/author-review-checkpoint.md) and [44-row reviewer register](validation/review-register.json). Independent reviewer decisions remain pending.
+
+## Independent review follow-up
+
+The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No publication until blockers are resolved.
+
+CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Graph beta OTP read and installed execution confirmed at RC5; official source verification remains.
+
+RC4 CH-IKT and RC2 CH-FINMA add shared conservative CA/PIM guards; offline and combined runtime passed at RC5, subject to branch coverage limitations. Scope guard is not effective policy simulation; potentially relevant exclusions require manual review.
+
+CH-FINMA RC2 now distinguishes seven provisional ambitions from four unadmitted evidence leads (1004–1007); these have no Control mapping and are excluded from the reference framework. All eleven technical IDs remain discoverable. This is not stable source admission.
+
+CH-IKT RC5 corrects 1011 and 1018–1022 with guarded local reads. All IDs and declared permissions retained. The 20:14 installed run validates execution of these predicates; positive populated MAM cases remain synthetic only. Final independent source checks and Workbench synchronisation remain open.

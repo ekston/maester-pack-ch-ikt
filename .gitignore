@@ -1,2 +1,12 @@
+__pycache__/
+*.pyc
 .DS_Store
-*.zip
+.venv/
+maester-config.json
+maester-config.*.json
+maester-packs.lock.json
+**/dev-tenant-results/
+**/test-results/
+TestResults-*.json
+TestResults-*.html
+*-assurance-project.json

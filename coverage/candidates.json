@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "0.1",
+  "catalogVersion": "3.0.0",
+  "status": "research-only",
+  "candidates": [
+    {
+      "id": "CAND.data-dlp",
+      "domain": "Data protection",
+      "pack": "CHIKT",
+      "anchor": "PR.DS-5",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 23
+      },
+      "testIds": [
+        "CIS.M365.3.2.1",
+        "CIS.M365.3.2.2"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "DLP policy presence; review actual rule actions, locations, exclusions and test events.",
+      "review": "Verify predicate, licensing, Purview connection and approved data handling rules.",
+      "status": "candidate",
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1025",
+        "MP.CHIKT.1026"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
+    },
+    {
+      "id": "CAND.mobile-data-boundary",
+      "domain": "Data protection",
+      "pack": "CHIKT",
+      "anchor": "PR.DS-5",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 23
+      },
+      "testIds": [
+        "MT.1239",
+        "MT.1245"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "App-to-app data transfer settings for managed iOS and Android apps only.",
+      "review": "Verify policy settings, managed app coverage, assignment, exceptions and observed behaviour.",
+      "status": "candidate",
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1018",
+        "MP.CHIKT.1019"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
+    },
+    {
+      "id": "CAND.mobile-encryption",
+      "domain": "Data protection",
+      "pack": "CHIKT",
+      "anchor": "PR.DS-1",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 23
+      },
+      "testIds": [
+        "MT.1240",
+        "MT.1246"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Encryption setting for managed app data; not every file or device.",
+      "review": "Review actual encryption predicate, scope and device state.",
+      "status": "candidate",
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1020",
+        "MP.CHIKT.1021"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
+    },
+    {
+      "id": "CAND.sharing-boundary",
+      "domain": "External collaboration",
+      "pack": "CHIKT",
+      "anchor": "PR.DS-5",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 23
+      },
+      "testIds": [
+        "CISA.MS.SHAREPOINT.1.1",
+        "CISA.MS.SHAREPOINT.1.2"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Tenant sharing limits as one leakage prevention mechanism.",
+      "review": "Reuse CHFINMA.1006/1007 evidence only where the requested predicate matches; no blanket external-sharing prohibition.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.teams-file-boundary",
+      "domain": "External collaboration",
+      "pack": "CHIKT",
+      "anchor": "PR.DS-5",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 23
+      },
+      "testIds": [
+        "CIS.M365.8.1.1"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Approved third-party file sharing mechanisms in Teams.",
+      "review": "Review policy scope, legitimate services and alternative controls; requires Teams connection.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.mobile-threat-protection",
+      "domain": "Endpoint security",
+      "pack": "CHIKT",
+      "anchor": "DE.CM-5",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 28
+      },
+      "testIds": [
+        "MT.1231",
+        "MT.1235",
+        "MT.1098"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Mobile threat protection integration and policy criteria are evidence leads, not proof of active malware detection.",
+      "review": "Verify provider, platform capability, device onboarding and test detection; do not equate risk policy with malware detection.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.endpoint-malware",
+      "domain": "Endpoint security",
+      "pack": "CHIKT",
+      "anchor": "DE.CM-4",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 28
+      },
+      "testIds": [
+        "MT.1153",
+        "MT.1152",
+        "MT.1160"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Defender scanning and monitoring settings.",
+      "review": "Check policy implementation versus actual endpoint telemetry, signatures and exclusions.",
+      "status": "candidate",
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1023",
+        "MP.CHIKT.1024"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
+    },
+    {
+      "id": "CAND.collaboration-malware",
+      "domain": "Threat protection",
+      "pack": "CHIKT",
+      "anchor": "DE.CM-4",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 28
+      },
+      "testIds": [
+        "CIS.M365.2.1.5",
+        "CIS.M365.7.3.1"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Malware scanning and download prevention in M365 collaboration workloads.",
+      "review": "Verify native predicates and detection scope; download restriction by itself is not detection.",
+      "status": "candidate",
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHIKT.1022"
+      ],
+      "implementationStatus": "partial research route implemented in RC; independent review and runtime pending"
+    },
+    {
+      "id": "CAND.office-macro",
+      "domain": "Endpoint security",
+      "pack": "CHIKT",
+      "anchor": "PR.IP-1",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 24
+      },
+      "testIds": [
+        "ASD.ISM-1488",
+        "ASD.ISM-1672"
+      ],
+      "mode": "hybrid",
+      "strength": "indicator candidate",
+      "scope": "Macro hardening can support a security baseline review.",
+      "review": "Compare to organisation-approved baseline and coverage; baseline documentation and maintenance required.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.office-asr",
+      "domain": "Endpoint security",
+      "pack": "CHIKT",
+      "anchor": "PR.IP-1",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 24
+      },
+      "testIds": [
+        "ASD.ISM-1667",
+        "ASD.ISM-1668",
+        "ASD.ISM-1669",
+        "ASD.ISM-1673",
+        "MT.1178"
+      ],
+      "mode": "hybrid",
+      "strength": "indicator candidate",
+      "scope": "ASR configurations can support a baseline review.",
+      "review": "Review individual rules, enforcement modes, exclusions and effective endpoint settings.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.local-privilege",
+      "domain": "Identity",
+      "pack": "CHIKT",
+      "anchor": "PR.AC-4",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 21
+      },
+      "testIds": [
+        "CIS.M365.5.1.4.3",
+        "CIS.M365.5.1.4.4",
+        "MT.1177"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Local administrator assignment limits and password rotation.",
+      "review": "Check join paths, other local admins, LAPS scope and separation of duties; LAPS alone does not establish least privilege.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.privilege-review",
+      "domain": "Identity",
+      "pack": "CHIKT",
+      "anchor": "PR.AC-1",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 21
+      },
+      "testIds": [
+        "CIS.M365.5.3.2",
+        "CIS.M365.5.3.3"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Configured guest and privileged entitlement reviews.",
+      "review": "Inspect review populations, completion, revocation evidence and lifecycle procedure.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.app-privilege",
+      "domain": "Workload identity",
+      "pack": "CHIKT",
+      "anchor": "PR.AC-4",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 21
+      },
+      "testIds": [
+        "MT.1027",
+        "MT.1252"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Selected privileged application assignments and Exchange RBAC scoping.",
+      "review": "Review underlying test scope, service principal credential type, exemptions and privileges outside Exchange.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.audit-sources",
+      "domain": "Monitoring",
+      "pack": "CHIKT",
+      "anchor": "PR.PT-1",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 26
+      },
+      "testIds": [
+        "MT.1100",
+        "DISA.V-267334"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Intune diagnostic settings and log transfer configuration.",
+      "review": "Check destination, actual log arrival, retention, approved frequency and review; DISA interval is not a Swiss requirement.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.vulnerability-patching",
+      "domain": "Endpoint security",
+      "pack": "CHIKT",
+      "anchor": "PR.IP-12",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 24
+      },
+      "testIds": [
+        "ASD.ISM-1695"
+      ],
+      "mode": "hybrid",
+      "strength": "indicator candidate",
+      "scope": "Windows patch configuration/outcome evidence for vulnerability handling.",
+      "review": "Verify exact predicate and adopted patch SLA; Australian one-month target is not a BACS requirement.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.backup-restore",
+      "domain": "Resilience",
+      "pack": "CHIKT",
+      "anchor": "PR.IP-4",
+      "source": {
+        "url": "https://www.ncsc.admin.ch/dam/ncsc/en/dokumente/infos-unternehmen/IKT-Minimalstandards/IKT-Minimalstandard-2023-EN.pdf.download.pdf/IKT-Minimalstandard-2023-EN.pdf",
+        "page": 24
+      },
+      "testIds": [],
+      "mode": "manual",
+      "strength": "manual candidate",
+      "scope": "Backup scope, independent recovery path and tested restoration.",
+      "review": "Require backup job evidence and restore exercise records; retention is not backup.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.publish-web",
+      "domain": "Power Platform",
+      "pack": "CHBUND",
+      "anchor": "AR009-A2 2.3.1",
+      "source": {
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/8aIesU1OhbTO/ar009-microsoft365.pdf",
+        "page": 6
+      },
+      "testIds": [
+        "CIS.M365.9.1.4"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Limit public publishing of Power BI reports (recommendation in directive, not a prohibition).",
+      "review": "Confirm Fabric API setting maps to Power BI Pro and federal tenant scope; distinguish restriction from disabling.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.fabric-labels",
+      "domain": "Power Platform",
+      "pack": "CHBUND",
+      "anchor": "AR009-A2 2.3.3",
+      "source": {
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/8aIesU1OhbTO/ar009-microsoft365.pdf",
+        "page": 6
+      },
+      "testIds": [
+        "CIS.M365.9.1.6"
+      ],
+      "mode": "hybrid",
+      "strength": "partial candidate",
+      "scope": "Sensitivity label enablement in Power BI context.",
+      "review": "Confirm API scope and effective labelling; directive applies to type-1 tenant context.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.connector-governance",
+      "domain": "Power Platform",
+      "pack": "CHBUND",
+      "anchor": "AR009-A2 3.3.1–2",
+      "source": {
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/8aIesU1OhbTO/ar009-microsoft365.pdf",
+        "page": 8
+      },
+      "testIds": [],
+      "mode": "hybrid",
+      "strength": "manual candidate",
+      "scope": "Approved data policies and standard connector restrictions for specified levels.",
+      "review": "Inventory environments, connector classifications, approvals, actual data policies and exception routes; verify read-only API.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.power-platform-alm",
+      "domain": "Power Platform",
+      "pack": "CHBUND",
+      "anchor": "AR009-A2 3.4.1–2",
+      "source": {
+        "url": "https://www.bk.admin.ch/dam/de/sd-web/8aIesU1OhbTO/ar009-microsoft365.pdf",
+        "page": 8
+      },
+      "testIds": [],
+      "mode": "manual",
+      "strength": "manual candidate",
+      "scope": "Lifecycle management and approval gates.",
+      "review": "Collect approved stage model, solution deployment and approval records.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.app-consent",
+      "domain": "Workload identity",
+      "pack": "CHFINMA",
+      "anchor": "2023/1 64 (candidate)",
+      "source": {
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "page": null
+      },
+      "testIds": [
+        "CISA.MS.AAD.5.2",
+        "CISA.MS.AAD.5.3",
+        "CIS.M365.5.1.5.1",
+        "CIS.M365.5.1.5.2"
+      ],
+      "mode": "hybrid",
+      "strength": "advisory candidate",
+      "scope": "Consider limiting consent and requiring accountable approval workflow.",
+      "review": "Corroborate independently (ASD system access guidance is a lead); assess delegated grants, permissions and existing consent.",
+      "status": "candidate",
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHFINMA.1008"
+      ],
+      "implementationStatus": "Guarded default-user consent RC; separate workflow remains manual; independent review and runtime pending."
+    },
+    {
+      "id": "CAND.device-trust",
+      "domain": "Endpoint security",
+      "pack": "CHFINMA",
+      "anchor": "2023/1 64 (candidate)",
+      "source": {
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "page": null
+      },
+      "testIds": [
+        "CIS.M365.4.1",
+        "CIS.M365.5.2.2.9",
+        "CISA.MS.AAD.3.7"
+      ],
+      "mode": "hybrid",
+      "strength": "advisory candidate",
+      "scope": "Consider managed/compliant device access and default non-compliance.",
+      "review": "Independent corroboration and risk-tier scope; permitted BYOD and app-protection alternatives.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.mail-auth",
+      "domain": "Threat protection",
+      "pack": "CHFINMA",
+      "anchor": "2023/1 64 (candidate)",
+      "source": {
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "page": null
+      },
+      "testIds": [
+        "CISA.MS.EXO.2.2",
+        "CISA.MS.EXO.3.1",
+        "CISA.MS.EXO.4.2"
+      ],
+      "mode": "hybrid",
+      "strength": "advisory candidate",
+      "scope": "Consider aligned SPF, DKIM, DMARC enforcement for applicable sending domains.",
+      "review": "Independent corroboration; verify DNS, alignment, domain roles and phased enforcement; no blanket p=reject before validation.",
+      "status": "candidate",
+      "countsAsCoverage": false,
+      "implementedRcIds": [
+        "MP.CHFINMA.1011"
+      ],
+      "implementationStatus": "DKIM configuration RC only; SPF, DMARC, DNS and actual signing remain manual; independent review and runtime pending."
+    },
+    {
+      "id": "CAND.mail-link-protection",
+      "domain": "Threat protection",
+      "pack": "CHFINMA",
+      "anchor": "2023/1 64 (candidate)",
+      "source": {
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "page": null
+      },
+      "testIds": [
+        "CISA.MS.EXO.15.1",
+        "CISA.MS.EXO.15.2",
+        "ORCA.113"
+      ],
+      "mode": "hybrid",
+      "strength": "advisory candidate",
+      "scope": "Consider URL reputation checks and malicious download protection.",
+      "review": "Independent corroboration; review actual policy precedence, exceptions and alternative gateway capabilities.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.data-leakage",
+      "domain": "Data protection",
+      "pack": "CHFINMA",
+      "anchor": "2023/1 76 (candidate)",
+      "source": {
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "page": null
+      },
+      "testIds": [
+        "CIS.M365.3.2.1",
+        "CIS.M365.3.3.1",
+        "MT.1175"
+      ],
+      "mode": "hybrid",
+      "strength": "advisory candidate",
+      "scope": "Consider data-classification and leakage controls including AI surfaces.",
+      "review": "Source admission gate; do not invent a FINMA mandate for native Purview. Third-party DLP, policy effects and classification remain manual.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.teams-federation",
+      "domain": "External collaboration",
+      "pack": "CHFINMA",
+      "anchor": "2023/1 64, 76 (candidate)",
+      "source": {
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "page": null
+      },
+      "testIds": [
+        "CIS.M365.8.2.1",
+        "CIS.M365.8.2.2",
+        "CIS.M365.8.2.4"
+      ],
+      "mode": "hybrid",
+      "strength": "advisory candidate",
+      "scope": "Consider controls on external and unmanaged Teams identities.",
+      "review": "Independent corroboration, business requirements, tenant versus policy scope and alternative restrictions.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    },
+    {
+      "id": "CAND.audit-retention",
+      "domain": "Monitoring",
+      "pack": "CHFINMA",
+      "anchor": "2023/1 65 (candidate)",
+      "source": {
+        "url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en",
+        "page": null
+      },
+      "testIds": [
+        "CIS.M365.3.1.1",
+        "MT.1172"
+      ],
+      "mode": "hybrid",
+      "strength": "advisory candidate",
+      "scope": "Audit ingestion is a prerequisite, not proof of retrievable history.",
+      "review": "Reuse existing CHFINMA.1004; manual verification of required retention, searchability and SIEM retrieval; separate source admission for any numeric target.",
+      "status": "candidate",
+      "countsAsCoverage": false
+    }
+  ]
+}

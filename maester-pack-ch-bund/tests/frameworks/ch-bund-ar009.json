@@ -1,0 +1,14 @@
+{
+  "Framework": "ch-bund-ar009",
+  "Name": "AR009 (Swiss federal M365, selected clauses)",
+  "Version": "1.1",
+  "Url": "https://www.bk.admin.ch/dam/de/sd-web/rPZgMlJ8QDdE/ar009-microsoft365-1-1.pdf",
+  "Note": "Initial selected clauses only. This is not a complete enumeration or a compliance score.",
+  "Requirements": [
+    {
+      "Id": "2.11.1",
+      "Section": "Architecture",
+      "Category": "AR009"
+    }
+  ]
+}

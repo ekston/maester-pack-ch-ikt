@@ -1,0 +1,82 @@
+name: Offline pack acceptance
+on:
+  push:
+    branches: [consolidate/swiss-maester]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m venv .venv && .venv/bin/pip install 'jsonschema==4.25.1'
+      - run: .venv/bin/python validation/validate.py
+  generation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: maester365/maester
+          ref: c176c6631ed37fcd3bfbc8ae2182d45a05888a3c
+          path: .upstream-maester
+          persist-credentials: false
+      - run: python3 validation/check-generation.py .upstream-maester
+  powershell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: pwsh -NoProfile -File validation/offline-powershell.ps1
+
+  native-pack-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Maester module
+        shell: pwsh
+        run: Install-Module Maester -RequiredVersion 3.0.0 -Repository PSGallery -Scope CurrentUser -Force -ErrorAction Stop
+      - name: Validate with the native pack scanner (no tenant)
+        shell: pwsh
+        run: ./validation/native-pack-scan.ps1
+
+  workbench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m venv .venv && .venv/bin/pip install 'playwright==1.57.0'
+      - run: .venv/bin/python workbench/build.py && git diff --exit-code -- workbench/index.html
+      - run: .venv/bin/python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: File URL and migration regression
+        env:
+          BROWSER_ENGINE: ${{ matrix.browser }}
+        run: |
+          .venv/bin/python workbench/rc5-browser-test.py
+          .venv/bin/python workbench/storage-test.py
+      - name: Existing Chromium regressions
+        if: matrix.browser == 'chromium'
+        run: |
+          export CHROMIUM_PATH=$(.venv/bin/python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          for test in smoke-test.py regression-test.py security-test.py combined-test.py; do
+            .venv/bin/python "workbench/$test" || exit 1
+          done

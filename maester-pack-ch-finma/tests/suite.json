@@ -1,0 +1,14 @@
+{
+  "Id": "CHFINMA",
+  "Name": "Swiss financial-sector M365 reference hardening",
+  "Upstream": {
+    "Name": "Community CH-FINMA reference profile; informed by FINMA 2023/1",
+    "Url": "https://www.finma.ch/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2023-01-20221207.pdf?sc_lang=en"
+  },
+  "Frameworks": [
+    {
+      "Key": "ch-finma-reference",
+      "Version": "0.2.2"
+    }
+  ]
+}
