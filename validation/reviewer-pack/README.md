@@ -11,6 +11,7 @@ Read in this order:
 1. [Reviewer brief](../independent-review.md), especially *Final targeted re-review*.
 2. [Review reconciliation](../review-reconciliation.md): what earlier reviews found and what changed.
 3. [RC5 runtime acceptance](../runtime-acceptance-rc5-2026-12-16.md) and [federal source verification](../federal-source-verification-2026-12-16.md).
+4. For CH-FINMA 1004–1007, the [author-side CIS v7.0.0 cross-check](../cis-m365-v7-crosscheck-2026-12-17.md). Verify it against your own licensed copy.
 
 [review-register.json](../review-register.json) was prepared at 321e3ee, before RC5. Treat it as history and do not record decisions in it.
 
