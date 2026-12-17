@@ -15,7 +15,7 @@ Read in this order:
 
 [review-register.json](../review-register.json) was prepared at 321e3ee, before RC5. Treat it as history and do not record decisions in it.
 
-Scoped briefs, each self-contained and pinned to d18dee6: [A CH-IKT sources](briefs/A-ch-ikt-sources.md), [B CH-BUND sources](briefs/B-ch-bund-sources.md), [C CH-FINMA sources](briefs/C-ch-finma-sources.md), [D predicate code](briefs/D-predicate-code.md). All return the same CSV columns.
+Scoped briefs, each self-contained and pinned to d18dee6: [A CH-IKT sources](briefs/A-ch-ikt-sources.md), [B CH-BUND sources](briefs/B-ch-bund-sources.md), [C CH-FINMA sources](briefs/C-ch-finma-sources.md), [D predicate code](briefs/D-predicate-code.md). All return the same CSV columns. For smaller agents, [light briefs](briefs/light/) hold the facts inline with pinned public links, and split the code review per pack. `python3 validation/reviewer-pack/build_briefs.py --zip OUTDIR` regenerates them and builds self-contained zip bundles for capable agents; keep the zips out of the repository.
 
 ## Checklist
 

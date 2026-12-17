@@ -39,7 +39,7 @@ CH-FINMA RC adds four reference checks, including two guarded local reads. No ad
 
 CH-IKT RC2 aligns the consent indicator with the guarded FINMA default-role predicate. No ID or coverage-count changes; targeted live retest required.
 
-For release preparation and review, see [publication checklist](PUBLICATION.md) and [independent reviewer brief](validation/independent-review.md). The current source is a development candidate, not a published stable release.
+For taking over development, see [HANDOVER.md](HANDOVER.md). For release preparation and review, see [publication checklist](PUBLICATION.md) and [independent reviewer brief](validation/independent-review.md). The current source is a development candidate, not a published stable release.
 
 Source-review RC3 changes two CH-IKT checks (1009 and 1014); prior 04190ed remains the tested baseline. RC3 targeted runtime acceptance pending.
 
