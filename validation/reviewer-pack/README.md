@@ -15,6 +15,8 @@ Read in this order:
 
 [review-register.json](../review-register.json) was prepared at 321e3ee, before RC5. Treat it as history and do not record decisions in it.
 
+Scoped briefs, each self-contained and pinned to d18dee6: [A CH-IKT sources](briefs/A-ch-ikt-sources.md), [B CH-BUND sources](briefs/B-ch-bund-sources.md), [C CH-FINMA sources](briefs/C-ch-finma-sources.md), [D predicate code](briefs/D-predicate-code.md). All return the same CSV columns.
+
 ## Checklist
 
 [checklist.csv](checklist.csv) has one row per test ID, with the claim class, source locator, built-in checks, help file and what changed since the register. Read each row's help file and test at the frozen commit, not the summary.
