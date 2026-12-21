@@ -33,7 +33,8 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Final-digest installed acceptance for the 21 Dec metadata batch: [report and installed-store checkpoint](validation/runtime-acceptance-2026-12-21.md) matches all 44 IDs and all 153 pack files; operator confirmed authorised same development tenant and no custom lock override. Historical acceptance only; the consolidated review batch changes all three digests. Report-to-digest provenance is corroborative, not cryptographic.
 - [x] Actual local desktop verification with a real report and saved project, kept private: Safari file-URL import, classifications, fictional review record, reload and backup recovery passed. [Local Workbench acceptance](validation/workbench-local-acceptance.md). Browser/window-close persistence and real older-project migration were not exercised. Update draft article only once baseline and source caveats are reconciled.
 
-- [ ] Consolidated RC5 reviewer correction candidate: fresh CI, installed 44-ID runtime acceptance and catalogue 0.4.1 browser regression. The earlier runtime checkpoints are historical; do not release or list the corrected packs before retest. [Review D and batch disposition](validation/review-rc5-D-reconciliation-2026-12-21.md).
+- [x] Consolidated RC5 reviewer correction candidate: all seven CI jobs passed (including catalogue 0.4.1 browser regressions); installed 44-ID runtime acceptance passed at `7c7202e`, with all three installed digests independently matched. [Runtime acceptance](validation/runtime-acceptance-consolidated-2026-12-21.md), [review disposition](validation/review-rc5-D-reconciliation-2026-12-21.md).
+- [ ] Repeat actual local desktop Workbench acceptance with catalogue 0.4.1 and the new private report (44 tests, 65 prompts, five unadmitted evidence leads, six indicators); see runbook step 2. Earlier desktop acceptance is historical.
 
 ## Review / distribution sequence
 
@@ -45,13 +46,13 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 
 Upstream reference: [Maester 3.0.0 writing a pack](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/writing-a-pack.md#publishing-your-pack), [pack installation](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/index.md), [native validation command](https://github.com/maester365/maester/blob/3.0.0/powershell/public/packs/Test-MtPack.ps1).
 
-See [author review checkpoint](validation/author-review-checkpoint.md) and [44-row reviewer register](validation/review-register.json). Independent reviewer decisions remain pending.
+See [author review checkpoint](validation/author-review-checkpoint.md) and [44-row reviewer register](validation/review-register.json). Independent reviewer findings have been reconciled for the corrected preview candidate; recommendation-level source independence and licensed CIS verification remain open. See [review disposition](validation/review-rc5-D-reconciliation-2026-12-21.md).
 
 ## Listing decision (recommendation, 21 Dec 2026)
 
 The 15 Dec red-team review recommended not listing and shipping the mapping as a crosswalk or article. Its reasons: the pack mostly relabels built-in checks, a report under a Swiss federal standard's name reads as a scorecard, and Maester updates can break wrapped IDs.
 
-Since then CH-IKT has guarded checks of its own, and the README states that no test is a direct link, that a pass count is not a score, and that there is no maintenance commitment. Still open: the independent review. A packs.maester.cloud listing is the step that most resembles endorsement and is the hardest to withdraw quietly.
+Since then CH-IKT has guarded checks of its own, and the README states that no test is a direct link, that a pass count is not a score, and that there is no maintenance commitment. Still open: recommendation-level source admission, including licensed CIS verification where required. A packs.maester.cloud listing is the step that most resembles endorsement and is the hardest to withdraw quietly.
 
 Recommendation, pending the owner's decision:
 
@@ -63,7 +64,7 @@ Step-by-step: [RUNBOOK.md](RUNBOOK.md).
 
 ## Workbench status (21 Dec 2026)
 
-0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. The 21 Dec scoped desktop check passed in actual Safari on a real report with save/reload and backup restore (runbook step 2). Browser/window-close persistence and real older-project migration remain untested. Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
+0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. The 21 Dec scoped desktop check passed in actual Safari on a real report with save/reload and backup restore (runbook step 2). Browser/window-close persistence and real older-project migration remain untested. The corrected catalogue 0.4.1 passed browser CI; repeat local desktop acceptance against the new report before preview release. Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
 
 ## Independent review follow-up
 
@@ -73,6 +74,6 @@ CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Graph bet
 
 RC4 CH-IKT and RC2 CH-FINMA add shared conservative CA/PIM guards; offline and combined runtime passed at RC5, subject to branch coverage limitations. Scope guard is not effective policy simulation; potentially relevant exclusions require manual review.
 
-CH-FINMA RC2 now distinguishes seven provisional ambitions from four unadmitted evidence leads (1004–1007); these have no Control mapping and are excluded from the reference framework. All eleven technical IDs remain discoverable. This is not stable source admission.
+CH-FINMA RC3 distinguishes six provisional ambitions from five unadmitted evidence leads (1004–1008); these have no Control mapping and are excluded from the reference framework. All eleven technical IDs remain discoverable. This is not stable source admission.
 
 CH-IKT RC5 corrects 1011 and 1018–1022 with guarded local reads. All IDs and declared permissions retained. The 20:14 installed run validates execution of these predicates; positive populated MAM cases remain synthetic only. Final independent source checks and Workbench synchronisation remain open.

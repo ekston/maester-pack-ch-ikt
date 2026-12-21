@@ -31,11 +31,11 @@ pwsh -NoProfile -File ./validation/Invoke-SwissRuntimeAcceptance.ps1 -SummariseO
 
 After a successful run, open the checked-out `workbench/index.html` in the actual desktop browser and import `report.json` locally. Follow step 2 below and report only browser/version, whether each check passed, and any sanitised issue. The maintainer handles the GitHub acceptance record, digest comparison against the release candidate, reviewer reconciliation and release preparation.
 
-The summary has synthetic regression coverage (`python3 validation/test-runtime-acceptance.py`). The 21 Dec connected runtime and scoped local browser gates passed using the existing report, not the helper; see the [runtime checkpoint](validation/runtime-acceptance-2026-12-21.md) and [local Workbench record](validation/workbench-local-acceptance.md). The helper's connected path itself has not yet been exercised. Section 1 below is the underlying manual procedure, for troubleshooting or if the helper cannot run.
+The summary has synthetic regression coverage (`python3 validation/test-runtime-acceptance.py`). The 21 Dec connected runtime and scoped local browser gates passed using the existing report, not the helper; see the [runtime checkpoint](validation/runtime-acceptance-2026-12-21.md) and [local Workbench record](validation/workbench-local-acceptance.md). The helper's connected path subsequently passed for the consolidated candidate at `7c7202e`; see the [new runtime checkpoint](validation/runtime-acceptance-consolidated-2026-12-21.md). A new tenant run is not required for the local browser check. Section 1 below is the underlying manual procedure, for troubleshooting or if the helper cannot run.
 
 ## 1. Installed runtime re-run (about 10 min)
 
-The consolidated review batch changes predicates, metadata and help. It invalidates the 21 Dec installed-digest acceptance for the previous pack versions. Wait for candidate CI before running against an authorised development tenant.
+The consolidated review batch changes predicates, metadata and help. It invalidates the 21 Dec installed-digest acceptance for the previous pack versions. Wait for candidate CI before running against an authorised development tenant. This step is complete for `7c7202e`; repeat only if pack content changes or fresh acceptance is otherwise required.
 
 ```powershell
 # Start in the parent of the freshly cloned swiss-maester directory.
@@ -81,7 +81,7 @@ Full procedure: [validation/workbench-local-acceptance.md](validation/workbench-
 
 1. Download `workbench/index.html` with GitHub's Download raw file. Open the local file in Safari.
 2. Import `report.json` from the quick-path helper, or `test-results/*.json` from the manual step 1 (the main results JSON, not the HTML or an affected-objects export). Expect 44 tests and 65 prompts.
-3. In Technical findings, search "Unadmitted evidence lead" (4 rows) and "Indicator" (6 rows).
+3. In Technical findings, search "Unadmitted evidence lead" (5 rows) and "Indicator" (6 rows).
 4. Edit one item with a fictional note and owner, enable Remember on this browser, close and reopen. The note must persist.
 5. Export project and reopen the export. Skip the catalogue 0.3 migration step unless an old saved project exists.
 6. Record browser version and the outcome of import, save, reopen and export. No real notes or tenant names.
