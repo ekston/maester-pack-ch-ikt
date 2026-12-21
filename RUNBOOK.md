@@ -8,6 +8,31 @@
 - A fresh clone of `main`: `git clone https://github.com/ekston/maester-pack-ch-ikt swiss-maester`. An older single-pack copy of CH-IKT will load the wrong version.
 - Development tenant only. Nothing from the run goes into Git (see [HANDOVER.md](HANDOVER.md), rules).
 
+## Quick path for the operator
+
+The release maintainer reviews the source and CI first. The operator should only run the approved development-tenant acceptance and check the local Workbench. The following helper automates the native scan, project-scoped installation, digest match, combined run and privacy-allowlisted acceptance summary.
+
+From the root of a fresh Git checkout of the reviewed commit, in a private approved local directory (not a shared or synchronised repository containing reports):
+
+```powershell
+pwsh -NoProfile -File ./validation/Invoke-SwissRuntimeAcceptance.ps1
+```
+
+The helper requires PowerShell 7, Git, Maester 3.0.0 and ExchangeOnlineManagement. It checks that the pack folders are unmodified, scans all 44 IDs without a tenant connection, and installs local packs into a new project directory next to the checkout. Read Maester's three pack approval prompts. No automatic approval is used. To choose a different approved location outside the source checkout, supply `-RunDirectory <new-directory>` (it must not exist yet).
+
+- At the prompt, type `DEVELOPMENT` only if authorised to use the development tenant. Sign in to Microsoft Graph and Exchange Online as requested. Review the read scopes; do not grant unapproved permissions.
+- Privately verify that the two services are connected to the same authorised development tenant. Type `SAME TENANT` only if verified.
+- The script runs the 44 checks and writes `report.json` and `acceptance-summary.json` in the private run directory it prints. The former can contain tenant information. Keep it local, and **share only `acceptance-summary.json`** after reviewing it. The summary is built from a fixed allowlist of public pack metadata, validated digests, aggregate counts and structural checks; it is not a proof of compliance or a signature.
+- If a step stops, do not alter tenant settings or permissions to force a pass. If the summary exists, hand back only the summary; otherwise report the step and a sanitised error. The maintainer can troubleshoot. If report generation completed but the summary was interrupted, use the offline-only recovery command:
+
+```powershell
+pwsh -NoProfile -File ./validation/Invoke-SwissRuntimeAcceptance.ps1 -SummariseOnly -RunDirectory '/path/to/private-run-directory'
+```
+
+After a successful run, open the checked-out `workbench/index.html` in the actual desktop browser and import `report.json` locally. Follow step 2 below and report only browser/version, whether each check passed, and any sanitised issue. The maintainer handles the GitHub acceptance record, digest comparison against the release candidate, reviewer reconciliation and release preparation.
+
+The summary has synthetic regression coverage (`python3 validation/test-runtime-acceptance.py`). The connected run and local browser gate still need real acceptance. Section 1 below is the underlying manual procedure, for troubleshooting or if the helper cannot run.
+
 ## 1. Installed runtime re-run (about 10 min)
 
 The pre-listing batch (PR 4) changed documentation and manifest metadata only. No test or helper code changed, but installed digests did, so the RC5 runtime record no longer covers the shipped files.
@@ -55,7 +80,7 @@ Record the source commit, counts, versions and the three lock-file digests in a 
 Full procedure: [validation/workbench-local-acceptance.md](validation/workbench-local-acceptance.md). Short form:
 
 1. Download `workbench/index.html` with GitHub's Download raw file. Open the local file in Safari.
-2. Import `test-results/*.json` from step 1 (the JSON, not the HTML). Expect 44 tests and 65 prompts.
+2. Import `report.json` from the quick-path helper, or `test-results/*.json` from the manual step 1 (the main results JSON, not the HTML or an affected-objects export). Expect 44 tests and 65 prompts.
 3. In Technical findings, search "Unadmitted evidence lead" (4 rows) and "Indicator" (6 rows).
 4. Edit one item with a fictional note and owner, enable Remember on this browser, close and reopen. The note must persist.
 5. Export project and reopen the export. Skip the catalogue 0.3 migration step unless an old saved project exists.

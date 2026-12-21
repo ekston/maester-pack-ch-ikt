@@ -38,6 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - run: pwsh -NoProfile -File validation/offline-powershell.ps1
+      - run: python3 validation/test-runtime-acceptance.py
 
   native-pack-scan:
     runs-on: ubuntu-latest
