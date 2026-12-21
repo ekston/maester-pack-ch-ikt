@@ -6,9 +6,11 @@ Maps Maester checks to the Swiss [IKT-Minimalstandard 2023](https://www.bacs.adm
 
 ## What it covers
 
-9 of the standard's 108 measures have at least one direct or partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.DS-5, PR.PT-1, DE.CM-4. Six tests are indicators and count as no coverage. See [docs/coverage.md](docs/coverage.md) for every test, the clause it answers, its strength and its scope.
+This pack is a mapping aid, not an assessment. 9 of the standard's 108 measures have at least one partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.DS-5, PR.PT-1, DE.CM-4. No test is a direct link. Six tests are indicators and count as no coverage. See [docs/coverage.md](docs/coverage.md) for every test, the clause it answers, its strength and its scope.
 
 **A measure with a test is not a measure that is covered.** Most measures are processes: a tenant setting shows that a control exists, not that the process behind it works.
+
+**Reading the report.** A pass count is not a score and does not map to the standard's 0 to 4 maturity scale. Several tests on one measure are not additive: the PR.AC-7 tests all evidence that MFA is enforced, not that authentication is commensurate with risk. If you also run the default Maester suite, the wrapped built-in checks appear twice, once under their own ID and once under MP.CHIKT.
 
 Link strength, copied from the [NSM GP-IKT pack](https://github.com/alventech/maester-pack-nsm-gp-ikt):
 
@@ -66,3 +68,7 @@ MP.CHIKT.1016 now uses the same guarded default-role consent predicate as CH-FIN
 1019–1026 and other existing IDs unchanged. MP.CHIKT.1009 now checks migration state and SMS/voice only, mapped to PR.AC-7; email OTP is explicitly out of scope. 1014 is an unmapped indicator of attachment-filter/quarantine metadata with an empty/default-policy guard. No new scopes. Six indicators and 20 partial tests; nine measures remain mapped. Code changes reopen targeted live acceptance. See the review reconciliation.
 
 RC4 adds conservative scope and empty privileged-inventory guards to selected native checks. Native reference failures for these checks become Investigate; native verdict retained. An exclusion is not necessarily a misconfiguration; the guard deliberately asks for manual assessment rather than attempting effective CA simulation.
+
+## Maintenance
+
+No maintenance or support commitment; updates happen when they happen. The pack is pinned to Maester 3.0.0. A Maester release that renames a wrapped built-in check turns that test into an error, not a pass, until the pack is updated. A revision of the standard (for example one aligned with NIST CSF 2.0) would need a new framework key and is not planned here.

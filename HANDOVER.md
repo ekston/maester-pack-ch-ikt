@@ -4,9 +4,9 @@
 
 ## State
 
-- Three Maester 3.0.0 packs at release-candidate stage: CH-IKT 0.1.2-rc.5 (26 IDs), CH-BUND 0.1.2-rc.3 (7), CH-FINMA 0.2.2-rc.2 (11). Pack code is frozen at `e403c97` for the independent review; only the CH-IKT CHANGELOG has changed since.
+- Three Maester 3.0.0 packs at release-candidate stage: CH-IKT 0.1.2-rc.5 (26 IDs), CH-BUND 0.1.2-rc.3 (7), CH-FINMA 0.2.2-rc.2 (11). Pack code is frozen at `e403c97` for the independent review. Since then only documentation and manifest metadata changed (21 Dec pre-listing batch: wording, Homepage/Support, CHANGELOGs, LICENSE holder); test and helper code is unchanged, but the installed digests are not.
 - Assurance Workbench 0.6-rc.2, catalogue 0.4.0 (65 prompts, all 44 IDs linked).
-- Nothing is published. No tag, no Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
+- GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
 - Blocking gates: independent source/predicate review (reviewer pack is ready, decisions pending) and local desktop Workbench acceptance with a real report. Both are human tasks; see PUBLICATION.md.
 
 ## Branches
@@ -84,11 +84,8 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 1. Collect the reviewer CSVs (`validation/reviewer-pack/checklist.csv` columns) and record decisions in `validation/review-register.json`. FINMA 1004–1007 stay unadmitted evidence leads unless a reviewer verifies independent support; the [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md) found support for 1004 and 1006 only.
 2. Check the possible false Failed for CH-FINMA 1004 and CH-IKT 1012 when the Security & Compliance module is imported after Exchange Online (noted in the cross-check). Fix with the next pack batch if confirmed.
 3. Final-RC pack batch, one digest change:
-   - CH-BUND manifest Description still says "Unreleased".
-   - CH-BUND and CH-FINMA manifests lack Homepage and Support.
-   - CH-BUND has no CHANGELOG; the CH-IKT CHANGELOG has a stale "0.1.0 (unreleased)" heading.
-   - Copyright holder differs between LICENSE files ("Phillip (ekston)" vs "ekston").
-   - Any accepted reviewer changes.
+   - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
+   - Open: any accepted reviewer changes; a result-text disclaimer if wanted (test code change).
 4. Re-run CI, native scan and installed runtime acceptance on the batch; record the result as the RC5 records do.
 5. Local desktop Workbench acceptance ([procedure](validation/workbench-local-acceptance.md)).
 6. Freeze, tag and publish per PUBLICATION.md steps 1–5.
