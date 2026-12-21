@@ -25,7 +25,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Fresh installed 44-ID runtime acceptance of all three corrected packs; all three installed digests match run 33, zero errors. [RC5 runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md). Positive targeted MAM and several positive CA/PIM branches remain synthetic only.
 - [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record. Reviewer pack: [validation/reviewer-pack](validation/reviewer-pack/README.md). Author-side [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md): 1004 and 1006 match at predicate level; CIS does not corroborate the 1005 or 1007 predicates.
 - [x] Author-side verification of the seven federal source clauses, applicability and edition relationship against German PDF page images. [Federal source check](validation/federal-source-verification-2026-12-16.md). Independent review and broader manual routes remain open. No general Swiss obligation.
-- [ ] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data. No raw reports, credentials or personal machine paths.
+- [x] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data (21 Dec pre-listing batch, PR 4: wording, Homepage/Support, CHANGELOGs, LICENSE holder; all seven CI jobs passed at 7c24d76). Repeat on the final tagged commit.
 - [x] Workbench catalogue 0.4.0 links all 44 IDs, classifies indicators/evidence leads and preserves 59 review IDs; adds six prompts.
 - [x] Workbench 0.5 browser CI: Chromium, Firefox and WebKit passed actual file-URL import, migration and export; existing Chromium regressions and all four pack jobs passed. [Run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162), a99c8c8.
 - [x] Workbench 0.6 redesigned workflow and persistence regression passed all seven jobs ([run 53](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49889252070), b85f4fd). All pack code unchanged.
@@ -43,6 +43,24 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 Upstream reference: [Maester 3.0.0 writing a pack](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/writing-a-pack.md#publishing-your-pack), [pack installation](https://github.com/maester365/maester/blob/3.0.0/website/docs/packs/index.md), [native validation command](https://github.com/maester365/maester/blob/3.0.0/powershell/public/packs/Test-MtPack.ps1).
 
 See [author review checkpoint](validation/author-review-checkpoint.md) and [44-row reviewer register](validation/review-register.json). Independent reviewer decisions remain pending.
+
+## Listing decision (recommendation, 21 Dec 2026)
+
+The 15 Dec red-team review recommended not listing and shipping the mapping as a crosswalk or article. Its reasons: the pack mostly relabels built-in checks, a report under a Swiss federal standard's name reads as a scorecard, and Maester updates can break wrapped IDs.
+
+Since then CH-IKT has guarded checks of its own, and the README states that no test is a direct link, that a pass count is not a score, and that there is no maintenance commitment. Still open: the independent review. A packs.maester.cloud listing is the step that most resembles endorsement and is the hardest to withdraw quietly.
+
+Recommendation, pending the owner's decision:
+
+1. Publish a GitHub **pre-release** `swiss-maester-v0.9.0-rc.1` after runbook steps 1 and 2. Maester ignores pre-releases unless the tag is named.
+2. Publish the article around the mapping and the Workbench, linking that tag.
+3. Defer the Maester Packs index until reviewer decisions are recorded.
+
+Step-by-step: [RUNBOOK.md](RUNBOOK.md).
+
+## Workbench status (21 Dec 2026)
+
+0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. Not yet opened on a desktop with a real report and saved project (runbook step 2). Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
 
 ## Independent review follow-up
 

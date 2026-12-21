@@ -1,6 +1,6 @@
 # Developer handover
 
-17 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and [APPROACH.md](APPROACH.md) for assessment semantics.
+17 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
 
 ## State
 
@@ -86,9 +86,9 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 3. Final-RC pack batch, one digest change:
    - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
    - Open: any accepted reviewer changes; a result-text disclaimer if wanted (test code change).
-4. Re-run CI, native scan and installed runtime acceptance on the batch; record the result as the RC5 records do.
-5. Local desktop Workbench acceptance ([procedure](validation/workbench-local-acceptance.md)).
-6. Freeze, tag and publish per PUBLICATION.md steps 1–5.
+4. Installed runtime acceptance on the batch: [RUNBOOK.md](RUNBOOK.md) step 1. CI and native scan passed at 7c24d76.
+5. Local desktop Workbench acceptance: RUNBOOK.md step 2.
+6. Pre-release tag, v0.1.0 note, and (after review) the index: RUNBOOK.md steps 3–5.
 
 Not scheduled: the Workbench 0.7 redesign in [DESIGN-REVIEW.md](workbench/DESIGN-REVIEW.md) is a proposal only, and the draft article was removed from the tree (recover it from history at `09c446c`).
 
