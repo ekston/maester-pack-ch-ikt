@@ -10,7 +10,7 @@
 
 ## Quick path for the operator
 
-The release maintainer reviews the source and CI first. The operator should only run the approved development-tenant acceptance and check the local Workbench. The following helper automates the native scan, project-scoped installation, digest match, combined run and privacy-allowlisted acceptance summary.
+The release maintainer reviews the source and CI first. If a fresh report and matching installed candidate already exist, hand them off for provenance verification instead of repeating the run. See the [21 Dec checkpoint](validation/runtime-acceptance-2026-12-21.md). The operator should only run the approved development-tenant acceptance when needed and check the local Workbench. The following helper automates the native scan, project-scoped installation, digest match, combined run and privacy-allowlisted acceptance summary.
 
 From the root of a fresh Git checkout of the reviewed commit, in a private approved local directory (not a shared or synchronised repository containing reports):
 
