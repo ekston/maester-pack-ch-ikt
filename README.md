@@ -4,11 +4,11 @@ A community project for Swiss Microsoft 365 architects and security teams. Indep
 
 | Pack | Code | Assessment mode | Current version | Tests |
 | --- | --- | --- | --- | ---: |
-| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.5 | 26 |
-| [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.3 | 7 |
-| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.2 | 11 |
+| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.6 | 26 |
+| [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.4 | 7 |
+| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.3 | 11 |
 
-**Release candidate, not a stable public release.** The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.
+**Unpublished review candidate, not a stable public release.** New pack digests require fresh installed validation; previous RC5 acceptance is historical. The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.
 
 ## Run locally (Maester 3.0.0)
 
@@ -27,7 +27,7 @@ Review each manifest and Maester approval prompt; verify the same authorised ten
 
 ## Follow up
 
-Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence and assign actions. Optionally remember the current assessment locally on an approved browser/device; export a JSON backup for portability and recovery. No server or uploads. Workbench catalogue 0.4.0 has 65 starter prompts and links all 44 tested IDs, with explicit indicator and evidence-lead classifications. Older project versions migrate without changing saved decisions. All three browser engines passed the actual-file-URL regression ([run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162)). Local desktop real-report check remains. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
+Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence and assign actions. Optionally remember the current assessment locally on an approved browser/device; export a JSON backup for portability and recovery. No server or uploads. Workbench catalogue 0.4.1 has 65 starter prompts and links all 44 tested IDs, with explicit indicator and evidence-lead classifications. Older project versions migrate without changing saved decisions. All three browser engines passed the actual-file-URL regression ([run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162)). Local desktop real-report check remains. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
 
 ## Development and review
 
@@ -45,6 +45,6 @@ Source-review RC3 changes two CH-IKT checks (1009 and 1014); prior 04190ed remai
 
 Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication checklist for current versions.
 
-CH-FINMA RC2 contains seven provisional ambitions and four explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.
+CH-FINMA RC3 contains six provisional ambitions and five explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.
 
 CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; [Combined installed runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md) passed with 44 unique IDs, all three digests matching and zero execution errors. Independent source review and local desktop real-report acceptance remain.

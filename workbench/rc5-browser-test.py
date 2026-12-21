@@ -52,14 +52,14 @@ with sync_playwright() as pw:
     state['records']['CHIKT.REV.07']['evidenceSignature']='old-v0.3-signature'
     for t in state['runs'][0]['tests']:t.pop('tags',None)
     page.get_by_role('button',name='New',exact=True).click()
-    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.0.',exact=False).wait_for()
+    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.1.',exact=False).wait_for()
     page.get_by_role('textbox',name='Search').fill('actual encryption')
     assert 'Technical evidence changed' in page.locator('tbody').inner_text()
     assert 'Closed' in page.locator('tbody').inner_text()
     assert save()['records']['CHIKT.REV.07']['owner']=='Endpoint team'
     page.get_by_role('button',name='Technical findings').click()
     page.get_by_role('textbox',name='Search').fill('Unadmitted evidence lead')
-    assert page.locator('tbody tr').count()==4
+    assert page.locator('tbody tr').count()==5
     assert 'Current catalogue: Unadmitted evidence lead' in page.locator('tbody').inner_text()
     page.get_by_role('textbox',name='Search').fill('Indicator')
     assert page.locator('tbody tr').count()==6

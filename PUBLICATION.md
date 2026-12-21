@@ -8,9 +8,9 @@ This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It 
 
 | Pack directory | Code | Candidate version | Test IDs |
 |---|---|---|---:|
-| maester-pack-ch-ikt | CHIKT | 0.1.2-rc.5 | 26 |
-| maester-pack-ch-bund | CHBUND | 0.1.2-rc.3 | 7 |
-| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.2 | 11 |
+| maester-pack-ch-ikt | CHIKT | 0.1.2-rc.6 | 26 |
+| maester-pack-ch-bund | CHBUND | 0.1.2-rc.4 | 7 |
+| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.3 | 11 |
 
 Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares the guarded consent predicate with CH-FINMA 1008. CH-BUND and CH-IKT support selected, scoped technical evidence; CH-FINMA describes provisional reference ambitions. 44 test rows do not mean 44 distinct configuration observations or full coverage.
 
@@ -30,8 +30,10 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Workbench 0.5 browser CI: Chromium, Firefox and WebKit passed actual file-URL import, migration and export; existing Chromium regressions and all four pack jobs passed. [Run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162), a99c8c8.
 - [x] Workbench 0.6 redesigned workflow and persistence regression passed all seven jobs ([run 53](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49889252070), b85f4fd). All pack code unchanged.
 - [x] Workbench 0.6-rc.2 import hardening: stable stored runs across reload and timestamps require an offset; regressions added. ea74c74 passed all seven jobs ([run 49926483017](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49926483017)). Catalogue, project format and pack code unchanged.
-- [x] Final-digest installed acceptance for the 21 Dec metadata batch: [report and installed-store checkpoint](validation/runtime-acceptance-2026-12-21.md) matches all 44 IDs and all 153 pack files; operator confirmed authorised same development tenant and no custom lock override. No rerun of unchanged packs is needed. Report-to-digest provenance is corroborative, not cryptographic.
+- [x] Final-digest installed acceptance for the 21 Dec metadata batch: [report and installed-store checkpoint](validation/runtime-acceptance-2026-12-21.md) matches all 44 IDs and all 153 pack files; operator confirmed authorised same development tenant and no custom lock override. Historical acceptance only; the consolidated review batch changes all three digests. Report-to-digest provenance is corroborative, not cryptographic.
 - [x] Actual local desktop verification with a real report and saved project, kept private: Safari file-URL import, classifications, fictional review record, reload and backup recovery passed. [Local Workbench acceptance](validation/workbench-local-acceptance.md). Browser/window-close persistence and real older-project migration were not exercised. Update draft article only once baseline and source caveats are reconciled.
+
+- [ ] Consolidated RC5 reviewer correction candidate: fresh CI, installed 44-ID runtime acceptance and catalogue 0.4.1 browser regression. The earlier runtime checkpoints are historical; do not release or list the corrected packs before retest. [Review D and batch disposition](validation/review-rc5-D-reconciliation-2026-12-21.md).
 
 ## Review / distribution sequence
 

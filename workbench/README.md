@@ -42,6 +42,10 @@ Added normalised timestamp checks, scalar control mapping support, reason-code d
 
 The catalogue is 0.3.0: 59 prompts, including 26 CH-IKT prompts (existing five retained, six measure/indicator follow-ups and 15 additional category prompts). All 17 CH-IKT test IDs now have a review link; indicators are explicitly contextual, never coverage. Earlier 0.1.0/0.2.0 projects retain their IDs and decisions. On first report import into an empty project, profiles are selected from recognised test IDs; these selections are editable and not an applicability assessment. No subsequent import overrides them. Category prompts are not an exhaustive measure-by-measure assessment.
 
+## Catalogue 0.4.1 — consolidated review candidate
+
+All 65 review prompts and 44 technical IDs retained. CHFINMA 1008 is now an unadmitted evidence lead; no reference-framework mapping. The new pack versions require fresh installed acceptance. Prior project decisions remain preserved; review changed evidence.
+
 ## 0.5-rc.1 — RC5 catalogue sync
 
 Catalogue 0.4.0 pins the installed-accepted pack baseline e403c97 (Maester 3.0.0). 65 prompts: 27 CH-IKT, 10 CH-BUND, 28 CH-FINMA. All 59 pre-existing review IDs remain; six new prompts cover data leakage, Direct Connect and provisional FINMA architecture ambitions. SMS/voice evidence belongs to risk-based authentication, not account lifecycle. Current catalogue classifications distinguish partial technical evidence, six CH-IKT indicators, seven provisional FINMA reference ambitions and four unadmitted FINMA evidence leads. No regulatory coverage or compliance scoring. Recognised report tags are retained separately, not inferred from a newer catalogue. Source and applicability remain provisional where noted. Projects from 0.1.0–0.3.0 migrate with stable IDs, actions, notes and run history; changed linked evidence is flagged for re-review, never auto-closed. Save a new project copy. Unknown future versions rejected.

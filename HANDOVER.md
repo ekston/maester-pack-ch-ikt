@@ -4,10 +4,10 @@
 
 ## State
 
-- Three Maester 3.0.0 packs at release-candidate stage: CH-IKT 0.1.2-rc.5 (26 IDs), CH-BUND 0.1.2-rc.3 (7), CH-FINMA 0.2.2-rc.2 (11). Pack code is frozen at `e403c97` for the independent review. Since then only documentation and manifest metadata changed (21 Dec pre-listing batch: wording, Homepage/Support, CHANGELOGs, LICENSE holder); test and helper code is unchanged, but the installed digests are not.
-- Assurance Workbench 0.6-rc.2, catalogue 0.4.0 (65 prompts, all 44 IDs linked).
+- Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.3 (11). All four AI-assisted reviews of frozen RC5 received. This batch changes pack digests; fresh installed acceptance required.
+- Assurance Workbench 0.6-rc.2, catalogue 0.4.1 (65 prompts, all 44 IDs linked).
 - GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
-- Blocking gate: independent source/predicate review (all 44 reviewer decisions pending). Final-digest installed runtime and scoped local desktop Workbench acceptance recorded 21 Dec; repeat runtime after any pack-folder change. Pre-release and index decisions remain open. See PUBLICATION.md and RUNBOOK.md.
+- Blocking gates: independent recommendation-level source review (no stable FINMA admission), candidate CI and fresh installed runtime acceptance. Historical 21 Dec acceptance does not validate the changed pack digests. Workbench 0.4.1 catalogue migration and classifications need browser regression.
 
 ## Branches
 
@@ -81,12 +81,12 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 
 ## Open work, in order
 
-1. Collect the reviewer CSVs (`validation/reviewer-pack/checklist.csv` columns); preserve the historical pre-RC5 register and record current RC5 decisions separately. [Review A intake](validation/review-rc5-A-reconciliation-2026-12-21.md): one confirmed wording defect, four already-guarded claims and one known residual caveat; insufficient provenance for independent approval. [Review B intake](validation/review-rc5-B-reconciliation-2026-12-21.md): all four proposed documentation corrections confirmed against frozen code; three scoped accepts corroborated; no core predicate change established. [Review C intake](validation/review-rc5-C-reconciliation-2026-12-21.md): source findings independently cross-checked by maintainer against pinned CISA/ASD/FINMA and code; reviewer lacked repository/CIS access. Four leads remain withheld, 1008 classification reconsideration queued, no weakening of admission rule. Await D. FINMA 1004–1007 stay unadmitted evidence leads unless a reviewer verifies independent support; the [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md) found support for 1004 and 1006 only.
+1. All four targeted RC5 reviews received. See [A](validation/review-rc5-A-reconciliation-2026-12-21.md), [B](validation/review-rc5-B-reconciliation-2026-12-21.md), [C](validation/review-rc5-C-reconciliation-2026-12-21.md) and [D / consolidated candidate](validation/review-rc5-D-reconciliation-2026-12-21.md). Preserve raw returns privately. FINMA 1004–1008 remain unmapped; independent source review remains outstanding.
 2. Audit-log session-shadowing checked 21 Dec against pinned Maester 3.0.0: normal EXO + Security & Compliance connection is mitigated upstream; the unqualified fallback can still return a misleading value when no eligible EXO module exports the command. CH-IKT 1012 may fail; CH-FINMA 1004 would Investigate, not fail. No pack change proposed from synthetic evidence alone. The 21 Dec runtime acceptance used the authorised development tenant with both Graph and EXO connected; optional IPPS was not exercised. No claim that the fallback defect was reproduced on a live tenant. See [audit-log session verification](validation/audit-log-session-verification-2026-12-21.md).
 3. Final-RC pack batch, one digest change:
    - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
-   - Open: any accepted reviewer changes; a result-text disclaimer if wanted (test code change).
-4. Done for the unchanged batch: [21 Dec runtime checkpoint](validation/runtime-acceptance-2026-12-21.md) verified the 44-row report and all 153 installed pack files against main; operator confirmed the authorised development tenant and run-lock provenance. Use the [runtime helper](RUNBOOK.md#quick-path-for-the-operator) after any further pack change.
+   - Review correction batch implemented in draft; see D reconciliation for residual limitations and retest requirements.
+4. Fresh installed validation required after corrected-pack CI. The [21 Dec runtime checkpoint](validation/runtime-acceptance-2026-12-21.md) is historical. Use [runtime helper](RUNBOOK.md) with a clean project-scoped run, compare native scan digests, and assess any verdict changes without changing tenant settings.
 5. Done with scoped limitations: [21 Dec real-report Workbench acceptance](validation/workbench-local-acceptance.md#21-december-2026--real-report-desktop-record). Safari local import, reload and backup recovery passed; browser/window-close persistence and real older-project migration not exercised.
 6. Pre-release tag, v0.1.0 note, and (after review) the index: RUNBOOK.md steps 3–5.
 

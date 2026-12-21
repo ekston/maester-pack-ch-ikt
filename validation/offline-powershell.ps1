@@ -26,12 +26,13 @@ function Get-RemoteDomain { [CmdletBinding()]param(); if ($script:domainError) {
 function Assert-Equal($actual,$expected,$label) { if ($null -eq $expected) {if ($null -ne $actual) {throw "$label expected null"}} elseif ($actual -ne $expected) {throw "$label expected $expected, got $actual"} }
 function Assert-Throws([scriptblock]$action,[string]$label) { $caught=$false;try { $null=& $action } catch { $caught=$true }; if(-not $caught){throw "$label expected error"} }
 foreach ($status in @('Passed','Failed','Investigate','Skipped','NotRun')) {
-    $script:rows = @([pscustomobject]@{Result=$status;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic detail'}})
+    $script:rows = @([pscustomobject]@{Id='FAKE';Result=$status;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic detail'}})
     $script:detail=$null;$x=Invoke-MtChbundBuiltIn -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}elseif($status -eq 'Failed'){$false}else{$null};Assert-Equal $x $expect "BUND $status";Assert-Equal $script:detail.Investigate ($status -eq 'Investigate') "BUND flag $status"
     $script:detail=$null;$x=Invoke-MtChfinmaReferenceCheck -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}else{$null};Assert-Equal $x $expect "FINMA $status";Assert-Equal $script:detail.Investigate ($status -in @('Failed','Investigate')) "FINMA flag $status"
     if ($status -in @('Skipped','NotRun')) {Assert-Equal $script:detail.SkippedBecause 'Custom' "skip $status"}
 }
-foreach ($case in @('Error','Unknown')) {$script:rows=@([pscustomobject]@{Result=$case});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} "FINMA $case";Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} "BUND $case"}
+foreach ($case in @('Error','Unknown')) {$script:rows=@([pscustomobject]@{Id='FAKE';Result=$case});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} "FINMA $case";Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} "BUND $case"}
+$script:rows=@([pscustomobject]@{Id='WRONG';Result='Passed'});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Mismatched FINMA result';Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} 'Mismatched BUND result'
 $script:rows=@();Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Missing native result';Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} 'Missing native result BUND'
 $script:rows=@([pscustomobject]@{Result='Passed'},[pscustomobject]@{Result='Passed'});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Duplicate native results'
 $script:graphError=$false
@@ -229,8 +230,11 @@ if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected e
 $script:privRoles=@([pscustomobject]@{id='role'})
 $script:privInstances=@()
 if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1)){throw 'Expected empty PIM review'}
-$script:privInstances=@([pscustomobject]@{roleDefinitionId='role';principalId='principal'})
-Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1) '' 'Nonempty privileged inventory'
+$script:privInstances=@([pscustomobject]@{roleDefinitionId='role';principalId='principal';assignmentType='Activated'})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1) '' 'Nonempty privileged inventory with activated assignment'
+$script:privInstances[0].assignmentType='Assigned'
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1)){throw 'Permanent emergency assignment must be reviewed'}
+$script:privInstances[0].assignmentType='Activated'
 $script:chiktRows['CISA.MS.AAD.1.1']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.1.1 -Result Passed)
 Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic') $null 'Native pass plus empty CA is investigate'
 Assert-Equal $script:detail.Investigate $true 'Guard investigation flag'
@@ -245,6 +249,18 @@ $script:caPolicies=@([pscustomobject]@{id='mfa';state='enabled';conditions=@{use
 if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2)){throw 'Custom strength name must not establish built-in ID'}
 $script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000002'
 Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Known built-in MFA strength'
+$script:caPolicies[0].conditions.applications.applicationFilter=@{mode='exclude';rule='synthetic'}
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2)){throw 'Excluded app filter must require review'}
+$script:caPolicies[0].conditions.applications.Remove('applicationFilter')
+$script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000004'
+$script:caPolicies[0].grantControls.operator='OR'
+foreach($field in @('termsOfUse','customAuthenticationFactors','builtInControls')){
+    $script:caPolicies[0].grantControls[$field]=@('synthetic')
+    if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.3.6)){throw "Alternative grant $field must require review"}
+    $script:caPolicies[0].grantControls.Remove($field)
+}
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.3.6) '' 'Strength alone'
+$script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000002'
 $script:caPolicies += [pscustomobject]@{id='session';state='enabled';conditions=@{users=@{includeUsers=@('All')}};grantControls=$null}
 Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Unrelated session-only policy'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."
@@ -286,6 +302,13 @@ foreach($platform in @('iOS','Android')){
     $script:responses[$uri]=@{value=@($policy)}
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $true "Matching $platform transfer"
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $true "Matching $platform encryption"
+    $policy.assignments+=@{target=@{'@odata.type'='#microsoft.graph.exclusionGroupAssignmentTarget';groupId=$id2}}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Included plus excluded target'
+    $policy.assignments=@($policy.assignments[0])
+    $other=$policy.Clone();$other.id='other';$other.saveAsBlocked=$false
+    $script:responses[$uri]=@{value=@($policy,$other)}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Conflicting second assigned policy'
+    $script:responses[$uri]=@{value=@($policy)}
     $policy.isAssigned=$false
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Contradictory assignment'
     $policy.isAssigned=$true
@@ -306,3 +329,20 @@ foreach($platform in @('iOS','Android')){
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Empty MAM inventory is investigate'
 }
 Write-Host 'PASS: second-tranche CH-IKT predicate mocks'
+
+# Review D regressions for native positive-evidence guards.
+function Get-MtRoleMember { [CmdletBinding()]param([string]$RoleId); $script:gaMembers }
+$script:gaMembers=@()
+$script:chiktRows['CISA.MS.AAD.7.2']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.7.2 -Result Passed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.7.2 -Reading 'Synthetic') $null 'Zero observed GA users cannot pass'
+$script:gaMembers=@(@{id=$id1;'@odata.type'='#microsoft.graph.user'})
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.7.2 -Reading 'Synthetic') $true 'Nonempty GA user evidence'
+function Invoke-MtGraphRequest { [CmdletBinding()]param([string]$RelativeUri,[string]$Filter,[string[]]$Select); if($RelativeUri -ne 'users'){throw 'Unexpected endpoint'}; $script:enabledUsers }
+$script:enabledUsers=@()
+$script:chiktRows['DISA.V-270204']=@(New-SyntheticChiktRow -Id DISA.V-270204 -Result Passed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic') $null 'Empty enabled user inventory'
+$script:enabledUsers=@(@{id=$id1;accountEnabled=$true})
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic') $null 'Missing inactivity timestamps'
+$script:enabledUsers[0].createdDateTime='2026-12-20T00:00:00Z'
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic') $true 'Complete enabled user evidence'
+Write-Host 'PASS: Review D positive-evidence guard regressions'

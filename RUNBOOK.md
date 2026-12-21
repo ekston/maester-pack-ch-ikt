@@ -5,7 +5,7 @@
 ## 0. Prerequisites
 
 - PowerShell 7, Maester **3.0.0** exactly (`Get-Module Maester -ListAvailable`), ExchangeOnlineManagement.
-- A fresh clone of `main`: `git clone https://github.com/ekston/maester-pack-ch-ikt swiss-maester`. An older single-pack copy of CH-IKT will load the wrong version.
+- A fresh clone of the repository: `git clone https://github.com/ekston/maester-pack-ch-ikt swiss-maester`. Check out the exact reviewed candidate commit supplied by the maintainer after CI, not a moving branch or an older single-pack copy.
 - Development tenant only. Nothing from the run goes into Git (see [HANDOVER.md](HANDOVER.md), rules).
 
 ## Quick path for the operator
@@ -35,7 +35,7 @@ The summary has synthetic regression coverage (`python3 validation/test-runtime-
 
 ## 1. Installed runtime re-run (about 10 min)
 
-The pre-listing batch (PR 4) changed documentation and manifest metadata only. No test or helper code changed, but installed digests did, so the RC5 runtime record no longer covers the shipped files.
+The consolidated review batch changes predicates, metadata and help. It invalidates the 21 Dec installed-digest acceptance for the previous pack versions. Wait for candidate CI before running against an authorised development tenant.
 
 ```powershell
 # Start in the parent of the freshly cloned swiss-maester directory.
@@ -55,7 +55,7 @@ Get-MtPack | Format-Table Code, Id, Version, Status, Reason
     Format-Table Code, Version, Digest
 ```
 
-Use a new empty run directory outside the repository; do not reuse a directory containing an old Maester config or lock. Do not set a custom pack-lock override. Review the scan and approval prompts. Expect CHIKT 0.1.2-rc.5, CHBUND 0.1.2-rc.3 and CHFINMA 0.2.2-rc.2, all Ready; stop if any version, ID or digest differs. Compare the lock digests with the native pack scan of the exact source commit above. `Get-MtPack` reports readiness and versions but does not expose the digest in 3.0.0. Install and run from the same project folder so the lock resolution cannot silently select an older user-scoped pack.
+Use a new empty run directory outside the repository; do not reuse a directory containing an old Maester config or lock. Do not set a custom pack-lock override. Review the scan and approval prompts. Expect CHIKT 0.1.2-rc.6, CHBUND 0.1.2-rc.4 and CHFINMA 0.2.2-rc.3, all Ready; stop if any version, ID or digest differs. Compare the lock digests with the native pack scan of the exact source commit above. `Get-MtPack` reports readiness and versions but does not expose the digest in 3.0.0. Install and run from the same project folder so the lock resolution cannot silently select an older user-scoped pack.
 
 ```powershell
 Connect-Maester -Service Graph, ExchangeOnline
