@@ -71,4 +71,4 @@ RC4 adds conservative scope and empty privileged-inventory guards to selected na
 
 ## Maintenance
 
-Best effort, no support commitment. The pack is pinned to Maester 3.0.0. A Maester release that renames a wrapped built-in check turns that test into an error, not a pass, until the pack is updated. A revision of the standard (for example one aligned with NIST CSF 2.0) would need a new framework key and is not planned here.
+No maintenance or support commitment; updates happen when they happen. The pack is pinned to Maester 3.0.0. A Maester release that renames a wrapped built-in check turns that test into an error, not a pass, until the pack is updated. A revision of the standard (for example one aligned with NIST CSF 2.0) would need a new framework key and is not planned here.
