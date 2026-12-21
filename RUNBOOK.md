@@ -8,7 +8,9 @@
 - A fresh clone of `main`: `git clone https://github.com/ekston/maester-pack-ch-ikt swiss-maester`. An older single-pack copy of CH-IKT will load the wrong version.
 - Development tenant only. Nothing from the run goes into Git (see [HANDOVER.md](HANDOVER.md), rules).
 
-## 1. Installed runtime re-run (about 10 min)
+## 1. Installed runtime re-run (about 10 min) — done 21 Dec
+
+Result: [validation/runtime-acceptance-2026-12-21.md](validation/runtime-acceptance-2026-12-21.md). Repeat only if pack files change.
 
 The pre-listing batch (PR 4) changed documentation and manifest metadata only. No test or helper code changed, but installed digests did, so the RC5 runtime record no longer covers the shipped files.
 
@@ -28,7 +30,7 @@ Connect-Maester -Service Graph, ExchangeOnline
 Invoke-Maester -Pack CHIKT, CHBUND, CHFINMA -SkipBuiltIn -OutputFolder ./test-results
 ```
 
-*Verify* that `-Pack` accepts several codes in one call; otherwise run each code separately. Do not add `-IncludePreview`.
+`-Pack` accepts several codes in one call (confirmed 21 Dec). Do not add `-IncludePreview`.
 
 Pass criteria, against [the RC5 record](validation/runtime-acceptance-rc5-2026-12-16.md):
 

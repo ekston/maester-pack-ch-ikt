@@ -86,7 +86,7 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 3. Final-RC pack batch, one digest change:
    - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
    - Open: any accepted reviewer changes; a result-text disclaimer if wanted (test code change).
-4. Installed runtime acceptance on the batch: [RUNBOOK.md](RUNBOOK.md) step 1. CI and native scan passed at 7c24d76.
+4. Done 21 Dec: installed runtime acceptance on the batch, identical to RC5 ([record](validation/runtime-acceptance-2026-12-21.md)). CI and native scan passed at 7c24d76.
 5. Local desktop Workbench acceptance: RUNBOOK.md step 2.
 6. Pre-release tag, v0.1.0 note, and (after review) the index: RUNBOOK.md steps 3–5.
 
