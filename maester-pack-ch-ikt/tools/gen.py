@@ -132,9 +132,11 @@ fw = json.load(open(os.path.join(tdir, 'frameworks', KEY + '.json'), encoding='u
 order = [r['Id'] for r in fw['Requirements']]
 rows.sort(key=lambda r: (order.index(r[0]), r[1]))
 covered = sorted({r[0] for r in rows if r[3] != 'indicator'}, key=order.index)
+direct = [r for r in rows if r[3] == 'direct']
 os.makedirs(os.path.join(pack, 'docs'), exist_ok=True)
 cov = ['# Coverage', '', 'Generated from `tools/catalogue.json`. Do not edit by hand.', '',
-       '%d of 108 measures have at least one direct or partial test: %s. Indicator tests carry no `Control` and are not counted.' % (len(covered), ', '.join(covered)), '',
+       '%d of 108 measures have at least one partial test: %s. %s Indicator tests carry no `Control` and are not counted.' % (len(covered), ', '.join(covered), 'No test is a direct link.' if not direct else '%d tests are direct links.' % len(direct)), '',
+       'Several tests on one measure are not additive. They usually evidence the same clause from different angles; the measure\'s other clauses stay untested.', '',
        '**A measure with a test is not a measure that is covered.** Each test evidences one clause within one scope. Measures without a test are not assessed by this pack.', '',
        '| Measure | Test | Checks | Strength | Scope |', '| --- | --- | --- | --- | --- |']
 cov += ['| %s | %s %s | %s | %s | %s |' % (m, i, ti, ch, s, sc) for m, i, ti, s, sc, ch in rows]
@@ -149,7 +151,7 @@ manifest = {
     "Id": "ekston.ch-ikt-minimalstandard",
     "Guid": guid,
     "Name": "Swiss ICT minimum standard 2023, technical evidence",
-    "Description": "Maps Maester checks to the Swiss IKT-Minimalstandard 2023: %d of 108 measures have a direct or partial test, all on the Microsoft 365 side. A result is technical evidence for the clause its test names; it never says that an organisation meets the standard, and it gives no maturity score. Not made, reviewed or endorsed by BACS or BWL." % len(covered),
+    "Description": "Mapping aid from Maester checks to the Swiss IKT-Minimalstandard 2023: %d of 108 measures have a partial test, none a direct one, all on the Microsoft 365 side. A result is technical evidence for the clause its test names; it never says that an organisation meets the standard, and it gives no maturity score. Not made, reviewed or endorsed by BACS or BWL." % len(covered),
     "Version": "0.1.2-rc.5",
     "Publisher": "ekston",
     "License": "MIT",

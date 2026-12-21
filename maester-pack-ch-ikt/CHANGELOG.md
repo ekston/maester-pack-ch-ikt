@@ -14,9 +14,14 @@
 
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased
 
-- First release: 17 tests, 9 of 108 measures with a direct or partial test, all wrapping Maester built-in checks.
+- Wording: 9 of 108 measures have a partial test and none a direct one (README, manifest, guide, coverage). The pack is described as a mapping aid.
+- README: how to read the report (no score, no additive counting, duplicates with the default suite) and a maintenance statement.
+
+## 0.1.0 (2026-12-15)
+
+- First release: 17 tests, 9 of 108 measures with a partial test (none direct), all wrapping Maester built-in checks.
 - Framework file `ch-ikt-2023` with the 108 measure IDs of the IKT-Minimalstandard 2023, no measure text.
 - Setting `Chikt.InactiveDays`, no default.
 - Merged from the ChatGPT scaffold (15 Dec 2026): `Permission` on tests where the built-in check's calls are known; Exchange cmdlet permissions documented from Microsoft Learn; category evidence routes in `docs/evidence-routes.md`, replacing the "two thirds organisational" estimate with a category count (41 of 108).

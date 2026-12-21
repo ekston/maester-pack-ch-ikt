@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2-rc.2 — unpublished
+
+Reconstructed from the 16 Dec 2026 commits; the version was bumped without a changelog entry.
+
+- Conservatively guard native Conditional Access and PIM reference passes; align guard candidates with the pinned CA predicates.
+- Exclude uncorroborated evidence leads from the reference framework and label them as evidence leads at runtime.
+- Add Homepage and Support to the manifest.
+
 ## 0.2.1-rc.2 — unpublished
 
 - Replace PnP-dependent sharing checks with a guarded Graph read and documented OneDrive upper-bound inference.

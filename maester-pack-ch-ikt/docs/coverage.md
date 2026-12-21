@@ -2,7 +2,9 @@
 
 Generated from `tools/catalogue.json`. Do not edit by hand.
 
-9 of 108 measures have at least one direct or partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.DS-5, PR.PT-1, DE.CM-4. Indicator tests carry no `Control` and are not counted.
+9 of 108 measures have at least one partial test: PR.AC-1, PR.AC-3, PR.AC-4, PR.AC-6, PR.AC-7, PR.DS-1, PR.DS-5, PR.PT-1, DE.CM-4. No test is a direct link. Indicator tests carry no `Control` and are not counted.
+
+Several tests on one measure are not additive. They usually evidence the same clause from different angles; the measure's other clauses stay untested.
 
 **A measure with a test is not a measure that is covered.** Each test evidences one clause within one scope. Measures without a test are not assessed by this pack.
 
