@@ -5,7 +5,7 @@ function Test-MtChiktInactiveAccountsDisabled {
 
     .DESCRIPTION
     A pass supports the lifecycle part of PR.AC-1 for Microsoft Entra ID user accounts: no enabled account has gone longer than the organisation's own period without an interactive sign-in.
-    It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set.
+    It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set. A native pass with an empty or incomplete enabled-user inventory becomes Investigate.
 
     .LINK
     https://www.bacs.admin.ch/dam/en/sd-web/dJRSfIeFXoTP/ikt-minimalstandard-2023-en.pdf
@@ -24,6 +24,7 @@ function Test-MtChiktInactiveAccountsDisabled {
         Control = 'ch-ikt-2023:PR.AC-1',
         Service = 'Graph',
         License = 'AAD_PREMIUM',
+        Permission = ('Graph:Scope:AuditLog.Read.All', 'Graph:Scope:Directory.Read.All'),
         Tag = ('CHIKT', 'CHIKT-Partial'),
         Lifecycle = 'Preview',
         Author = 'ekston'

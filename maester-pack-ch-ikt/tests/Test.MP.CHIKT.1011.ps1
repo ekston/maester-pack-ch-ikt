@@ -23,6 +23,7 @@ function Test-MtChiktSharedMailboxSignInBlocked {
         Mitre = 'T1078.004',
         Control = 'ch-ikt-2023:PR.AC-6',
         Service = ('ExchangeOnline', 'Graph'),
+        Permission = ('ExchangeOnline:Cmdlet:Get-EXOMailbox', 'Graph:Scope:Directory.Read.All'),
         Tag = ('CHIKT', 'CHIKT-Partial'),
         Author = 'ekston'
     )]

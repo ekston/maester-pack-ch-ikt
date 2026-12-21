@@ -8,8 +8,8 @@
 
 ## Candidate sources (corroboration not established)
 
-- [CISA MS.EXO.1.1v2 (March 2025)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo11v2): Disables automatic external forwarding, with specifically approved domains permitted.
-- [CIS M365 Foundations v7.0.0 §6.2.1](https://www.cisecurity.org/benchmark/microsoft_365): Recommends blocking external forwarding mechanisms; broader than the selected remote-domain predicate.
+- [CISA MS.EXO.1.1v2 (March 2025)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/exo.md#msexo11v2): Disables automatic external forwarding, with specifically approved domains permitted.
+- [CIS M365 Foundations v7.0.0 §6.2.1](https://www.cisecurity.org/benchmark/microsoft_365): Contextual comparison only: CIS addresses other external forwarding mechanisms, not the exact remote-domain configuration examined here.
 
 Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts.
 
@@ -17,7 +17,7 @@ Unadmitted evidence lead; no reference-profile coverage. Source independence and
 
 **Limitations:** Does not inspect mailbox forwarding, inbox rules, transport rules, outbound spam policies, connectors or other systems. A documented approved domain may be appropriate. No data is returned as a pass without a usable default remote domain.
 
-**Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict.
+**Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 
 #### Remediation action
 

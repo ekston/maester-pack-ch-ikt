@@ -23,6 +23,7 @@ function Test-MtChiktFeatureUpdatesSupported {
         Mitre = 'None',
         Service = 'Graph',
         License = 'INTUNE_A',
+        Permission = ('Graph:Scope:DeviceManagementConfiguration.Read.All'),
         Tag = ('CHIKT', 'CHIKT-Indicator'),
         Author = 'ekston'
     )]

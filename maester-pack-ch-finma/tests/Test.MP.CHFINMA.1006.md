@@ -8,16 +8,16 @@
 
 ## Candidate sources (corroboration not established)
 
-- [CISA MS.SHAREPOINT.1.1v1 (June 2023)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint11v1): Recommends existing guests or internal only; both exclude anonymous Anyone links.
+- [CISA MS.SHAREPOINT.1.1v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/sharepoint.md#mssharepoint11v1): Recommends existing guests or internal only; both exclude anonymous Anyone links.
 - [CIS M365 Foundations v7.0.0 §7.2.3](https://www.cisecurity.org/benchmark/microsoft_365): Allows new and existing guests, existing guests, or internal only; all exclude Anyone links.
 
 Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.
 
 **Scope:** SharePoint tenant sharing ceiling, read directly via Microsoft Graph v1.0 /admin/sharepoint/settings. Allows authenticated new guests under the common minimum.
 
-**Limitations:** Does not inspect individual sites, existing links, recipient authorisation, guest lifecycle, Teams shared channels, or sensitive-data protection. CISA is stricter than this common minimum. Missing or unrecognised values are skipped, not a pass.
+**Limitations:** Does not inspect individual sites, existing links, recipient authorisation, guest lifecycle, Teams shared channels, or sensitive-data protection. CISA is stricter than this common minimum. Missing or unrecognised values are skipped, not a pass. A tenant allowing authenticated new guests can match this observation while not meeting the stricter CISA recommendation.
 
-**Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict.
+**Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 
 #### Remediation action
 

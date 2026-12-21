@@ -23,7 +23,7 @@ function Test-MtChfinmaPrivilegedMfa {
         Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-Partial'),
         Author = 'ekston',
         License = 'AAD_PREMIUM',
-        Permission = 'Graph:Scope:Policy.Read.All'
+        Permission = ('Graph:Scope:Policy.Read.All', 'Graph:Scope:RoleManagement.Read.Directory')
     )]
     [CmdletBinding()]
     [OutputType([bool])]

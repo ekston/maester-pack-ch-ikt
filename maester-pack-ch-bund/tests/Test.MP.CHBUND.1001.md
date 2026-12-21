@@ -10,7 +10,7 @@ Reuses [CIS.M365.1.3.6](https://maester.dev/docs/tests/CIS.M365.1.3.6).
 
 **Limitations:** Does not establish that approvals are appropriately authorised, that all applicable requests are logged, or that quarterly reporting occurs. Microsoft access outside Lockbox scope is not assessed.
 
-**Non-pass:** A failed built-in check indicates the Lockbox setting was not confirmed enabled; inspect the underlying result and licence. It is not a finding on the whole clause.
+**Non-pass:** A failed built-in check indicates the Lockbox setting was not confirmed enabled; inspect the underlying result. Missing licence or unavailable service may result in Skipped (no verdict). It is not a finding on the whole clause.
 
 #### Remediation action
 

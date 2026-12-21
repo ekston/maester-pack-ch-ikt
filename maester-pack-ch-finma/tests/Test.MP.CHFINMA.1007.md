@@ -1,4 +1,4 @@
-# Restrict OneDrive sharing to existing guests or internal users
+# Infer OneDrive sharing upper bound from SharePoint
 
 **Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved.** Not a FINMA requirement or approved institutional policy.
 
@@ -8,7 +8,7 @@
 
 ## Candidate sources (corroboration not established)
 
-- [CISA MS.SHAREPOINT.1.2v1 (June 2023)](https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint12v1): Recommends existing guests or internal only.
+- [CISA MS.SHAREPOINT.1.2v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/sharepoint.md#mssharepoint12v1): Recommends existing guests or internal only.
 - [CIS M365 Foundations v7.0.0 §7.2.4 (L2)](https://www.cisecurity.org/benchmark/microsoft_365): Recommends internal-only OneDrive sharing; that stronger setting also satisfies the chosen ceiling.
 
 Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.
@@ -17,7 +17,7 @@ Unadmitted evidence lead; no reference-profile coverage. Source independence and
 
 **Limitations:** The separate OneDrive configuration is not read. If SharePoint is limited to existing guests or internal users, OneDrive must be at least as restrictive under documented service semantics. If SharePoint is more permissive, the OneDrive setting remains unknown; investigate it manually, do not infer a deviation. No assertion about actual file access, existing links, guest authorisation or CIS L2 internal-only configuration. Missing or unrecognised Graph values are skipped.
 
-**Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict.
+**Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 
 #### Remediation action
 

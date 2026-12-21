@@ -24,6 +24,7 @@ function Test-MtChiktBitLockerConfigured {
         Control = 'ch-ikt-2023:PR.DS-1',
         Service = 'Graph',
         License = 'INTUNE_A',
+        Permission = ('Graph:Scope:DeviceManagementConfiguration.Read.All'),
         Tag = ('CHIKT', 'CHIKT-Partial'),
         Author = 'ekston'
     )]

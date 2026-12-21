@@ -1,3 +1,8 @@
+## 0.2.2-rc.3 (2026-12-21) — unpublished review candidate
+
+- Consolidated RC5 reviewer corrections; installed runtime acceptance pending for the new digest.
+- Guard CA/PIM scope, align source claims, and move 1008 to unmapped evidence lead pending recommendation-level source review.
+
 # Changelog
 
 ## 0.2.2-rc.2 — unpublished

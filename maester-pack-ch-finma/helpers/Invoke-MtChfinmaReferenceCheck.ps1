@@ -5,6 +5,7 @@ function Invoke-MtChfinmaReferenceCheck {
     $rows = @(Invoke-MtTest -Id $Id -ErrorAction Stop)
     if ($rows.Count -ne 1 -or $null -eq $rows[0]) { throw "Expected one underlying result for $Id; received $($rows.Count)." }
     $row = $rows[0]
+    if ([string]$row.Id -ne $Id) { throw "Underlying result ID does not match $Id." }
     $classification = if ($EvidenceLead) { 'Unadmitted evidence lead only; no reference-profile mapping.' } else { 'Advisory reference ambition only.' }
     $detail = "Underlying test: $Id ($($row.Result)). $classification Not a FINMA compliance verdict."
     if ($row.ResultDetail.TestResult) { $detail += "`n`n$($row.ResultDetail.TestResult)" }

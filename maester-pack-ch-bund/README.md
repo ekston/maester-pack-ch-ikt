@@ -1,6 +1,6 @@
 # Swiss federal Microsoft 365 directives – technical evidence for Maester
 
-**Unpublished release candidate 0.1.2-rc.3.** Not made, reviewed, or endorsed by the Swiss Confederation. AR009 applies to its defined federal office automation tenants and providers. Outside that scope this is a voluntary reference, not a Swiss legal obligation.
+**Unpublished release candidate 0.1.2-rc.4.** Not made, reviewed, or endorsed by the Swiss Confederation. AR009 applies to its defined federal office automation tenants and providers. Outside that scope this is a voluntary reference, not a Swiss legal obligation.
 
 This selected subset includes seven tests (one built-in wrapper and six Graph-based checks) mapped to four AR009/Annex 1 clauses. Each is partial evidence. No full-document coverage or compliance score is claimed. E031 and AR015 are research inputs for later increments; their requirements are not assessed by this scaffold.
 

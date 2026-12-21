@@ -21,11 +21,6 @@
       "Category": "Identity and access"
     },
     {
-      "Id": "APP-CONSENT",
-      "Section": "Reference ambition",
-      "Category": "Workload identities"
-    },
-    {
       "Id": "DEVICE-CODE",
       "Section": "Reference ambition",
       "Category": "Identity and access"

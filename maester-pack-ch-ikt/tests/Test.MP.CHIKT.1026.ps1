@@ -20,6 +20,7 @@ function Test-MtChiktTeamsDlpPresence {
         Severity = 'Medium',
         Service = 'SecurityCompliance',
         License = 'COMMUNICATIONS_DLP',
+        Permission = ('SecurityCompliance:Cmdlet:Get-DlpCompliancePolicy'),
         Tag = ('CHIKT', 'CHIKT-Indicator'),
         Author = 'ekston'
     )]

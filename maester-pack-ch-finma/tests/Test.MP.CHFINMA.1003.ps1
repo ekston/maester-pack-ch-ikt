@@ -22,7 +22,8 @@ function Test-MtChfinmaStandingPrivilege {
         Service = 'Graph',
         Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-Partial'),
         Author = 'ekston',
-        License = ('AAD_PREMIUM_P2', 'Entra_Identity_Governance')
+        License = ('AAD_PREMIUM_P2', 'Entra_Identity_Governance'),
+        Permission = ('Graph:Scope:RoleManagement.Read.Directory', 'Graph:Scope:Directory.Read.All')
     )]
     [CmdletBinding()]
     [OutputType([bool])]

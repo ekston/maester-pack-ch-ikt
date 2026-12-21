@@ -6,18 +6,18 @@
 
 **Rationale:** Reducing standing privileges limits exposure when an administrative identity is compromised and supports task-based access.
 
-## Independent corroboration
+## Sources under review
 
-- [CISA MS.AAD.7.4v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md): Discourages permanent active assignments for highly privileged roles, with stated emergency, service account and group-PIM exceptions.
+- [CISA MS.AAD.7.4v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md): Discourages permanent active assignments for highly privileged roles, with stated emergency, service account and group-PIM exceptions.
 - [ASD ISM-1649 rev. 1 (June 2025)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Calls for just-in-time administration of systems and resources.
 
-Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.
+Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration.
 
 **Scope:** Entra directory role assignments read by the CIS Maester check; native PIM reference implementation, not a test of all PAM approaches.
 
-**Limitations:** The CIS predicate may be more restrictive than CISA exceptions. It does not verify approval quality, activation duration, application or Azure resource roles, group-PIM paths or external PAM effectiveness. Native 3.0.0 iterates returned assignments and can match an empty evaluated set; confirm collection completeness and actual privileged role population manually before relying on a pass.
+**Limitations:** Native 3.0.0 accepts up to two listed emergency access users with permanent Global Administrator assignments and time-limited service principal assignments. The pack reports permanent assignments, including these native-accepted emergency accounts, as Investigate; approved emergency access should be retained. Empty or incomplete privileged inventories also require review. Does not verify approval quality, activation duration, application or Azure resource roles, group-PIM paths, or external PAM effectiveness. The CIS implementation differs from CISA 7.4, which allows stated emergency, service-account, group-PIM and alternative PAM exceptions.
 
-**Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict.
+**Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 
 #### Remediation action
 

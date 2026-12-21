@@ -1,7 +1,7 @@
 function Test-MtChfinmaTrustedRegistration {
     <#
     .SYNOPSIS
-    Advisory reference ambition: Require trusted devices when registering security information.
+    Advisory reference ambition: Require managed devices when registering security information.
     .DESCRIPTION
     Informed by FINMA 2023/1 margin nos. 64; not a regulatory prescription.
     .LINK
@@ -9,7 +9,7 @@ function Test-MtChfinmaTrustedRegistration {
     #>
     [MaesterTest(
         Id = 'MP.CHFINMA.1010',
-        Title = 'Require trusted devices when registering security information (reference ambition)',
+        Title = 'Require managed devices when registering security information (reference ambition)',
         Product = 'entra',
         Feature = 'conditional-access',
         Area = 'authentication',

@@ -42,7 +42,11 @@
       "title": "Highly privileged roles must use phishing-resistant MFA",
       "clause": "stronger authentication where the risk is higher",
       "reading": "A pass supports PR.AC-7 for the accounts with the highest risk in Microsoft Entra ID: Conditional Access requires a phishing-resistant authentication strength for highly privileged roles.",
-      "notshown": "It does not show that the organisation classified these roles as high risk, and it covers only directory roles in Entra ID."
+      "notshown": "It does not show that the organisation classified these roles as high risk, and it covers only directory roles in Entra ID.",
+      "perm": [
+        "Graph:Scope:Policy.Read.All",
+        "Graph:Scope:RoleManagement.Read.Directory"
+      ]
     },
     {
       "n": 1003,
@@ -90,8 +94,12 @@
       "scope": "Microsoft Entra ID privileged directory roles",
       "title": "Privileged directory roles are activated when needed, not assigned permanently",
       "clause": "least privilege",
-      "reading": "A pass supports the least-privilege part of PR.AC-4 for Microsoft Entra directory roles: privileged roles are held through Privileged Identity Management activation, apart from up to two emergency access accounts listed in EmergencyAccessAccounts.",
-      "notshown": "It does not show separation of functions, that permission levels were defined, or anything about application or Azure resource roles. Needs Entra ID P2 or ID Governance; skipped without it."
+      "reading": "A pass supports the least-privilege part of PR.AC-4 for the evaluated Microsoft Entra directory role inventory: users and groups activate roles through PIM, while service principals may hold time-limited assignments. Permanent emergency access assignments accepted by the native check require manual review in this pack.",
+      "notshown": "It does not show separation of functions, that permission levels were defined, or anything about application or Azure resource roles. Needs Entra ID P2 or ID Governance; skipped without it. Keep approved emergency access; Investigate is not a reason to remove it.",
+      "perm": [
+        "Graph:Scope:RoleManagement.Read.Directory",
+        "Graph:Scope:Directory.Read.All"
+      ]
     },
     {
       "n": 1006,
@@ -104,8 +112,12 @@
       "scope": "Microsoft Entra ID directory roles",
       "title": "Privileged users hold finer-grained roles instead of Global Administrator",
       "clause": "least privilege",
-      "reading": "A pass indicates that administrators mostly hold roles narrower than Global Administrator in Microsoft Entra ID.",
-      "notshown": "Indicator only, not counted as coverage. The CISA check passes when Global Administrators are no more numerous than holders of other highly privileged roles; that ratio is CISA's, and the Swiss standard sets none. It does not show separation of functions."
+      "reading": "A pass indicates that the native ratio of evaluated Global Administrator user principals to other highly privileged role user principals is no more than one, with at least one Global Administrator user observed.",
+      "notshown": "Indicator only, not counted as coverage. The CISA check passes when Global Administrators are no more numerous than holders of other highly privileged roles; that ratio is CISA's, and the Swiss standard sets none. It does not show separation of functions. The role helper expands returned members of assigned groups; this is not an effective privilege or identity coverage assessment.",
+      "perm": [
+        "Graph:Scope:RoleManagement.Read.Directory",
+        "Graph:Scope:Directory.Read.All"
+      ]
     },
     {
       "n": 1007,
@@ -171,14 +183,18 @@
       "title": "No enabled account has gone longer without sign-in than the organisation allows",
       "clause": "management of access data over the account lifecycle",
       "reading": "A pass supports the lifecycle part of PR.AC-1 for Microsoft Entra ID user accounts: no enabled account has gone longer than the organisation's own period without an interactive sign-in.",
-      "notshown": "It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set.",
+      "notshown": "It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set. A native pass with an empty or incomplete enabled-user inventory becomes Investigate.",
       "setting": {
         "name": "Chikt.InactiveDays",
         "param": "InactiveDays",
         "min": 1,
         "max": 365,
         "checkParam": "MaximumInactiveDays"
-      }
+      },
+      "perm": [
+        "Graph:Scope:AuditLog.Read.All",
+        "Graph:Scope:Directory.Read.All"
+      ]
     },
     {
       "n": 1011,
@@ -193,7 +209,11 @@
       "clause": "identities allocated to individuals",
       "reading": "Every enumerated Exchange Online shared mailbox resolves to exactly one Entra user with accountEnabled explicitly false.",
       "notshown": "Does not establish that other identities are individually assigned, or that delegated access and existing sessions are appropriate.",
-      "implementation": "guarded-shared-mailbox"
+      "implementation": "guarded-shared-mailbox",
+      "perm": [
+        "ExchangeOnline:Cmdlet:Get-EXOMailbox",
+        "Graph:Scope:Directory.Read.All"
+      ]
     },
     {
       "n": 1012,
@@ -208,7 +228,7 @@
       "title": "Unified audit logging and mailbox auditing are on",
       "clause": "produce logs",
       "reading": "A pass supports the producing-logs part of PR.PT-1 for Microsoft 365: the unified audit log records activity and mailbox auditing is enabled.",
-      "notshown": "It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs.",
+      "notshown": "It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs. Relies on the pinned Maester Exchange Online cmdlet resolution; ambiguous Exchange/Security & Compliance connections require review.",
       "perm": [
         "ExchangeOnline:Cmdlet:Get-AdminAuditLogConfig",
         "ExchangeOnline:Cmdlet:Get-OrganizationConfig"
@@ -226,7 +246,10 @@
       "title": "BitLocker full disk encryption is configured in Intune",
       "clause": "protection of stored data (confidentiality)",
       "reading": "A pass supports the confidentiality part of PR.DS-1 for Windows devices managed by Intune: a policy configures BitLocker full disk encryption.",
-      "notshown": "A policy is not the outcome: it does not show that each device is encrypted. It covers neither integrity nor availability of stored data, nor servers or cloud storage."
+      "notshown": "A policy is not the outcome: it does not show that each device is encrypted. It covers neither integrity nor availability of stored data, nor servers or cloud storage.",
+      "perm": [
+        "Graph:Scope:DeviceManagementConfiguration.Read.All"
+      ]
     },
     {
       "n": 1014,
@@ -242,7 +265,13 @@
       "clause": "mail protection configuration indicator",
       "reading": "The returned malware-policy inventory includes an enabled default policy, and every policy identified as enabled by the Maester inventory helper has attachment file filtering enabled and the AdminOnlyAccessPolicy quarantine tag.",
       "notshown": "This is configuration metadata only, not proof that malware is detected, every recipient is covered, or messages are actually quarantined. The Maester helper infers enabled state from policy and rule metadata. No Control mapping or measure coverage.",
-      "implementation": "guarded-malware-metadata"
+      "implementation": "guarded-malware-metadata",
+      "perm": [
+        "ExchangeOnline:Cmdlet:Get-MalwareFilterPolicy",
+        "ExchangeOnline:Cmdlet:Get-MalwareFilterRule",
+        "ExchangeOnline:Cmdlet:Get-EOPProtectionPolicyRule"
+      ],
+      "serviceOverride": "ExchangeOnline"
     },
     {
       "n": 1015,
@@ -255,8 +284,14 @@
       "scope": "Exchange Online mail with Defender for Office 365",
       "title": "The highest-priority Safe Attachments policy is enabled",
       "clause": "malware can be detected",
-      "reading": "A pass supports DE.CM-4 for Exchange Online mail: attachments are detonated in Safe Attachments, which detects malware that signatures miss.",
-      "notshown": "It covers mail only. Needs Defender for Office 365 Plan 1 or higher; skipped without it."
+      "reading": "A pass supports configuration evidence for DE.CM-4 in Exchange Online: the policy selected by the native check has Safe Attachments enabled, action Block and the expected quarantine policy.",
+      "notshown": "Does not establish actual detonation, recipient coverage, policy precedence across the population, or malware detection outcomes. Needs Defender for Office 365 Plan 1 or higher; skipped without it.",
+      "perm": [
+        "ExchangeOnline:Cmdlet:Get-SafeAttachmentPolicy",
+        "ExchangeOnline:Cmdlet:Get-SafeAttachmentRule",
+        "ExchangeOnline:Cmdlet:Get-ATPProtectionPolicyRule",
+        "ExchangeOnline:Cmdlet:Get-ATPBuiltInProtectionRule"
+      ]
     },
     {
       "n": 1016,
@@ -288,7 +323,10 @@
       "title": "Windows feature update policies do not target end-of-support builds",
       "clause": "dealing with identified vulnerabilities",
       "reading": "A pass indicates that Windows devices under Intune feature update policies are kept on builds that still receive security updates.",
-      "notshown": "Indicator only, not counted as coverage: PR.IP-12 asks for a vulnerability handling procedure, which no tenant setting shows."
+      "notshown": "Indicator only, not counted as coverage: PR.IP-12 asks for a vulnerability handling procedure, which no tenant setting shows.",
+      "perm": [
+        "Graph:Scope:DeviceManagementConfiguration.Read.All"
+      ]
     },
     {
       "n": 1018,
@@ -301,8 +339,8 @@
       "scope": "Intune iOS app protection policies",
       "title": "Matching targeted iOS app data transfer policy exists",
       "clause": "data leakage prevention",
-      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
-      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.",
+      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals without exclusions, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
+      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation. Every other returned assigned or ambiguous policy must be resolved before a pass; the test does not simulate effective assignments.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
       ],
@@ -319,8 +357,8 @@
       "scope": "Intune Android app protection policies",
       "title": "Matching targeted Android app data transfer policy exists",
       "clause": "data leakage prevention",
-      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
-      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation.",
+      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals without exclusions, restricts outbound transfer and clipboard sharing, and blocks Save As and app backup.",
+      "notshown": "Does not establish effective assignments, app coverage, exceptions, conflicts, allowed transfer routes or protection of all users. Legacy default policies are outside this observation. Every other returned assigned or ambiguous policy must be resolved before a pass; the test does not simulate effective assignments.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
       ],
@@ -337,8 +375,8 @@
       "scope": "Intune iOS app protection policies",
       "title": "Matching targeted iOS app encryption policy exists",
       "clause": "stored-data confidentiality",
-      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals and an explicit accepted app-data encryption mode.",
-      "notshown": "Does not establish effective device encryption, app or population coverage, or protection while unlocked. Accepted modes differ; legacy default policies are not inspected.",
+      "reading": "At least one returned targeted iOS app protection policy has consistent inclusion-assignment signals without exclusions and an explicit accepted app-data encryption mode.",
+      "notshown": "Does not establish effective device encryption, app or population coverage, or protection while unlocked. Accepted modes differ; legacy default policies are not inspected. Every other returned assigned or ambiguous policy must be resolved before a pass; the test does not simulate effective assignments.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
       ],
@@ -355,8 +393,8 @@
       "scope": "Intune Android app protection policies",
       "title": "Matching targeted Android app encryption policy exists",
       "clause": "stored-data confidentiality",
-      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals, explicitly requires app data encryption and explicitly does not waive it when device encryption is enabled.",
-      "notshown": "Does not establish effective encryption or app and population coverage. Device encryption may be an accepted alternative; legacy default policies are not inspected.",
+      "reading": "At least one returned targeted Android app protection policy has consistent inclusion-assignment signals without exclusions, explicitly requires app data encryption and explicitly does not waive it when device encryption is enabled.",
+      "notshown": "Does not establish effective encryption or app and population coverage. Device encryption may be an accepted alternative; legacy default policies are not inspected. Every other returned assigned or ambiguous policy must be resolved before a pass; the test does not simulate effective assignments.",
       "perm": [
         "Graph:Scope:DeviceManagementApps.Read.All"
       ],
@@ -375,7 +413,11 @@
       "clause": "malware detection capability",
       "reading": "Exactly one returned Microsoft 365 ATP policy explicitly enables Safe Attachments for SharePoint, OneDrive and Teams.",
       "notshown": "Does not test Safe Documents, actual scanning, item-level coverage, licence eligibility for every user or malware detection effectiveness.",
-      "implementation": "guarded-collaboration-attachments"
+      "implementation": "guarded-collaboration-attachments",
+      "perm": [
+        "ExchangeOnline:Cmdlet:Get-AtpPolicyForO365"
+      ],
+      "serviceOverride": "ExchangeOnline"
     },
     {
       "n": 1023,
@@ -425,7 +467,10 @@
       "title": "Enabled non-Copilot Purview DLP policy exists",
       "clause": "data leakage prevention",
       "reading": "At least one non-Copilot DLP policy has Mode Enable.",
-      "notshown": "Policy presence does not demonstrate blocking rules, data coverage or effective enforcement. Indicator only; other DLP tools may be appropriate."
+      "notshown": "Policy presence does not demonstrate blocking rules, data coverage or effective enforcement. Indicator only; other DLP tools may be appropriate.",
+      "perm": [
+        "SecurityCompliance:Cmdlet:Get-DlpCompliancePolicy"
+      ]
     },
     {
       "n": 1026,
@@ -439,7 +484,10 @@
       "title": "Enabled Teams DLP policy covers all accounts in policy metadata",
       "clause": "data leakage prevention",
       "reading": "At least one enabled non-Copilot policy includes Teams, specifies All accounts without Teams location exceptions and is not administrative-unit scoped.",
-      "notshown": "Does not prove restrictive rule actions or enforcement. Indicator only. Scoped policies or other controls may be appropriate."
+      "notshown": "Does not prove restrictive rule actions or enforcement. Indicator only. Scoped policies or other controls may be appropriate.",
+      "perm": [
+        "SecurityCompliance:Cmdlet:Get-DlpCompliancePolicy"
+      ]
     }
   ]
 }

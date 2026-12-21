@@ -21,7 +21,8 @@ function Test-MtChiktMailMalwareScanned {
         UserImpact = 'Low',
         ImplementationCost = 'Low',
         Mitre = ('T1566.001', 'T1204.002'),
-        Service = ('ExchangeOnline', 'Graph'),
+        Service = 'ExchangeOnline',
+        Permission = ('ExchangeOnline:Cmdlet:Get-MalwareFilterPolicy', 'ExchangeOnline:Cmdlet:Get-MalwareFilterRule', 'ExchangeOnline:Cmdlet:Get-EOPProtectionPolicyRule'),
         Tag = ('CHIKT', 'CHIKT-Indicator'),
         Author = 'ekston'
     )]
