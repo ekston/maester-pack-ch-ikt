@@ -7,7 +7,7 @@
 - Three Maester 3.0.0 packs at release-candidate stage: CH-IKT 0.1.2-rc.5 (26 IDs), CH-BUND 0.1.2-rc.3 (7), CH-FINMA 0.2.2-rc.2 (11). Pack code is frozen at `e403c97` for the independent review. Since then only documentation and manifest metadata changed (21 Dec pre-listing batch: wording, Homepage/Support, CHANGELOGs, LICENSE holder); test and helper code is unchanged, but the installed digests are not.
 - Assurance Workbench 0.6-rc.2, catalogue 0.4.0 (65 prompts, all 44 IDs linked).
 - GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
-- Blocking gates: independent source/predicate review (reviewer pack is ready, decisions pending) and local desktop Workbench acceptance with a real report. Both are human tasks; see PUBLICATION.md.
+- Blocking gates: independent source/predicate review (all 44 reviewer decisions pending), installed runtime acceptance of the final digests, and local desktop Workbench acceptance with a real report. See PUBLICATION.md and RUNBOOK.md.
 
 ## Branches
 
@@ -82,7 +82,7 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 ## Open work, in order
 
 1. Collect the reviewer CSVs (`validation/reviewer-pack/checklist.csv` columns) and record decisions in `validation/review-register.json`. FINMA 1004–1007 stay unadmitted evidence leads unless a reviewer verifies independent support; the [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md) found support for 1004 and 1006 only.
-2. Check the possible false Failed for CH-FINMA 1004 and CH-IKT 1012 when the Security & Compliance module is imported after Exchange Online (noted in the cross-check). Fix with the next pack batch if confirmed.
+2. Audit-log session-shadowing checked 21 Dec against pinned Maester 3.0.0: normal EXO + Security & Compliance connection is mitigated upstream; the unqualified fallback can still return a misleading value when no eligible EXO module exports the command. CH-IKT 1012 may fail; CH-FINMA 1004 would Investigate, not fail. No pack change proposed from synthetic evidence alone. Verify on a correctly connected development tenant during the next runtime acceptance. See [audit-log session verification](validation/audit-log-session-verification-2026-12-21.md).
 3. Final-RC pack batch, one digest change:
    - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
    - Open: any accepted reviewer changes; a result-text disclaimer if wanted (test code change).

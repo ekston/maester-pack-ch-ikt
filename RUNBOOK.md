@@ -13,29 +13,42 @@
 The pre-listing batch (PR 4) changed documentation and manifest metadata only. No test or helper code changed, but installed digests did, so the RC5 runtime record no longer covers the shipped files.
 
 ```powershell
-cd swiss-maester
-Install-MtPack ./maester-pack-ch-ikt   -Force
-Install-MtPack ./maester-pack-ch-bund  -Force
-Install-MtPack ./maester-pack-ch-finma -Force
-Get-MtPack | Format-Table Id, Version, Status, Reason
+# Start in the parent of the freshly cloned swiss-maester directory.
+git -C ./swiss-maester rev-parse HEAD
+if ($env:MAESTER_PACK_LOCK) { throw 'Start a session without a custom pack-lock override.' }
+if (Test-Path ./swiss-run) { throw 'Choose a fresh run directory.' }
+New-Item -ItemType Directory -Path ./swiss-run
+Set-Location ./swiss-run
+'{}' | Set-Content ./maester-config.json
+Import-Module Maester -RequiredVersion 3.0.0
+Install-MtPack ../swiss-maester/maester-pack-ch-ikt -Scope Project
+Install-MtPack ../swiss-maester/maester-pack-ch-bund -Scope Project
+Install-MtPack ../swiss-maester/maester-pack-ch-finma -Scope Project
+Get-MtPack | Format-Table Code, Id, Version, Status, Reason
+(Get-Content ./maester-packs.lock.json -Raw | ConvertFrom-Json).Packs |
+    Where-Object { $_.Code -in @('CHIKT','CHBUND','CHFINMA') } |
+    Format-Table Code, Version, Digest
 ```
 
-Expect ch-ikt 0.1.2-rc.5, ch-bund 0.1.2-rc.3 and ch-finma 0.2.2-rc.2, all Ready. If CH-IKT 0.1.0 still shows, run `Uninstall-MtPack ekston.ch-ikt-minimalstandard` and reinstall; one 16 Dec run picked up the old version.
+Use a new empty run directory outside the repository; do not reuse a directory containing an old Maester config or lock. Do not set a custom pack-lock override. Review the scan and approval prompts. Expect CHIKT 0.1.2-rc.5, CHBUND 0.1.2-rc.3 and CHFINMA 0.2.2-rc.2, all Ready; stop if any version, ID or digest differs. Compare the lock digests with the native pack scan of the exact source commit above. `Get-MtPack` reports readiness and versions but does not expose the digest in 3.0.0. Install and run from the same project folder so the lock resolution cannot silently select an older user-scoped pack.
 
 ```powershell
-mkdir ../swiss-run; cd ../swiss-run
 Connect-Maester -Service Graph, ExchangeOnline
+Test-MtConnection -Service Graph
+Test-MtConnection -Service ExchangeOnline
 Invoke-Maester -Pack CHIKT, CHBUND, CHFINMA -SkipBuiltIn -OutputFolder ./test-results
 ```
 
-*Verify* that `-Pack` accepts several codes in one call; otherwise run each code separately. Do not add `-IncludePreview`.
+Both connection checks must return True, and the services must be authorised for the same development tenant (verify locally). Maester 3.0.0 declares `-Pack` as an array, so the combined invocation is supported. Do not add `-IncludePreview`.
 
 Pass criteria, against [the RC5 record](validation/runtime-acceptance-rc5-2026-12-16.md):
 
-- 44 distinct test IDs, 0 errors, 0 NotRun.
-- Totals near 12 Passed / 4 Failed / 22 Investigate / 6 Skipped. Differences are expected only from tenant changes since 16 Dec.
+- 44 distinct expected test IDs, 0 errors, 0 NotRun, all three expected installed digests.
+- Historical baseline: 12 Passed / 4 Failed / 22 Investigate / 6 Skipped in the 16 Dec development tenant. These are not target counts or a compliance score; explain changes in tenant configuration, permissions, applicability and connection state.
 
-Record counts, versions and the three `Get-MtPack` digests in a new `validation/runtime-acceptance-<date>.md`. No raw reports, tenant IDs or local paths.
+For the audit checks CHIKT 1012 and CHFINMA 1004, review the underlying `CIS.M365.3.1.1` result as well as the enclosing result. If a non-match is unexpected or Security & Compliance is connected, follow the read-only [audit-log session verification](validation/audit-log-session-verification-2026-12-21.md). The optional Security & Compliance connection may also exercise the two DLP indicators omitted from the baseline; do not change tenant settings merely to obtain a pass.
+
+Record the source commit, counts, versions and the three lock-file digests in a new `validation/runtime-acceptance-<date>.md`. No raw reports, tenant IDs, lock files or local paths.
 
 ## 2. Workbench local acceptance (about 15 min)
 
