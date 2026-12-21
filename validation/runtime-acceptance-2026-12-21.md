@@ -1,6 +1,6 @@
 # Installed runtime checkpoint — 21 December 2026
 
-**Report inspection and local installed-store verification. Pending operator attestation of the development tenant and the lock used for this run.** This is not a compliance assessment or independent source review. No raw report, tenant identifiers, session details, or local paths are retained here.
+**Accepted for the unchanged candidate, 21 December 2026: report inspection, installed-store verification and operator attestation.** This is not a compliance assessment or independent source review. No raw report, tenant identifiers, session details, or local paths are retained here.
 
 The supplied Maester 3.0.0 report uses schema 2.1, selected only the named Swiss packs and is not a dry run. Graph and Exchange Online report Connected. It includes all 44 expected test IDs exactly once, without any extra rows. The three packages report Ready and Low risk with the candidate versions. Zero errors or NotRun results.
 
@@ -25,10 +25,10 @@ Independently recomputed the Maester 3.0.0 folder digest from the installed file
 | CH-BUND | 32 | `sha256:67cd7ba3d7fcdbc3ed42535de6badc4ba6f798ef32bca9988fc687bcb353d4e4` |
 | CH-FINMA | 45 | `sha256:3dff08819405e5e898d370ee8d54f12f764728fda9ce5fa92cf7052771249ca6` |
 
-The report contains version and readiness metadata but no installed digest or package commit. The invocation uses the three codes and `-SkipBuiltIn`, with no explicit pack-lock override; the local lock predates the report. This is strong provenance evidence, not a direct report-to-digest binding. Confirm that the report came from the authorised development tenant, both services targeted that tenant, and no different pack lock was selected.
+The report contains version and readiness metadata but no installed digest or package commit. The invocation uses the three codes and `-SkipBuiltIn`, with no explicit pack-lock override; the local lock predates the report. This is strong provenance evidence, not a direct report-to-digest binding. The operator confirmed that the report came from the authorised development tenant, Graph and Exchange Online targeted that same tenant, and no custom lock override was used. The supplied local run directory contained neither a project lock nor a project configuration. These corroborate the earlier user-lock evidence.
 
 ## Decision
 
-Technical report structure and current installed candidate identity checked successfully. If the operator confirms the above provenance, no repeat of this unchanged candidate run is needed, unless a future pack file changes. Retain the six skips and synthetic-only branches as limitations. Workbench real-report acceptance, independent reviewer decisions, and pre-release approval remain separate gates.
+Technical runtime acceptance is recorded for the unchanged candidate. No repeat of this run is needed unless a future pack file changes. Retain the six skips, synthetic-only branches, and unexercised optional IPPS path as limitations. The provenance evidence is corroborative, not cryptographically bound to the report. See the separate [real-report Workbench record](workbench-local-acceptance.md#21-december-2026--real-report-desktop-record). Independent reviewer decisions and pre-release approval remain open.
 
 For future runs, the [runtime acceptance helper](Invoke-SwissRuntimeAcceptance.ps1) produces an allowlisted handoff summary directly from the scanned pack, project lock and report. It was not used to produce this historical report.

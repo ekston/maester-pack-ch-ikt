@@ -31,7 +31,7 @@ pwsh -NoProfile -File ./validation/Invoke-SwissRuntimeAcceptance.ps1 -SummariseO
 
 After a successful run, open the checked-out `workbench/index.html` in the actual desktop browser and import `report.json` locally. Follow step 2 below and report only browser/version, whether each check passed, and any sanitised issue. The maintainer handles the GitHub acceptance record, digest comparison against the release candidate, reviewer reconciliation and release preparation.
 
-The summary has synthetic regression coverage (`python3 validation/test-runtime-acceptance.py`). The connected run and local browser gate still need real acceptance. Section 1 below is the underlying manual procedure, for troubleshooting or if the helper cannot run.
+The summary has synthetic regression coverage (`python3 validation/test-runtime-acceptance.py`). The 21 Dec connected runtime and scoped local browser gates passed using the existing report, not the helper; see the [runtime checkpoint](validation/runtime-acceptance-2026-12-21.md) and [local Workbench record](validation/workbench-local-acceptance.md). The helper's connected path itself has not yet been exercised. Section 1 below is the underlying manual procedure, for troubleshooting or if the helper cannot run.
 
 ## 1. Installed runtime re-run (about 10 min)
 

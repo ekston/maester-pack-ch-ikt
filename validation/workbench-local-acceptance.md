@@ -9,3 +9,18 @@ Catalogue 0.4.0; 0.5 browser regression checkpoint was a99c8c8/run 45. 0.6 brows
 5. Report browser/version, successful or unsuccessful import/save/reopen and any UI issue. No tenant identity or actual evidence notes needed.
 
 CI covered the real file URL and visible file chooser in Chromium/Firefox/WebKit using synthetic reports. Local desktop acceptance is separate, not a production security audit. The Workbench is an editable local project file, not a controlled system of record.
+
+## 21 December 2026 — real-report desktop record
+
+**Scoped local acceptance passed.** Workbench 0.6-rc.2, catalogue 0.4.0, exact generated HTML Git blob `3145d0bf3053b31e3528c8fb9c6635d353a46048` at the 21 Dec main checkpoint. Actual Safari 27.3 on macOS 27.3, opened from a local file URL in an isolated private window to avoid modifying the operator's existing assessment.
+
+| Check | Observed result |
+| --- | --- |
+| Import | 44 technical rows; 12 Passed, 4 Failed, 22 Investigate, 6 Skipped, 0 NotRun, 0 Error. All three profiles selected; 65 review prompts. |
+| Classifications | Search for Unadmitted evidence lead: 4 rows; Indicator: 6 rows. |
+| Review record | Fictional owner and next action entered for one review item; no real assessment decision made. |
+| Remember and reload | Saved on this browser appeared; after reloading the local HTML, rows, prompts and fictional owner remained. |
+| Backup and reset | Exported a valid project JSON (format version 1, catalogue 0.4.0, three profiles, one run, one review record with owner and next action); reset after the replacement warning, then re-imported the backup. Project restored appeared; 44 rows, 65 prompts and the fictional owner recovered. |
+| Run history after restoration | Maester 3.0.0 / schema 2.1, zero ambiguous rows; all three expected pack versions Ready, counts unchanged. |
+
+The isolated private window was closed at the end; the existing regular assessment was left unchanged. Persistence across closing and reopening the browser/window was not tested, nor was migration of an actual older project (synthetic migration is covered by CI). Use exported backups for durable handover; do not assume file-URL browser storage is permanent. This record does not certify browser security or tenant compliance. No report, project export, tenant identity, private record contents or screenshot is retained in Git.
