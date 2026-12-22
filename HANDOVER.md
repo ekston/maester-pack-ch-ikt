@@ -5,9 +5,9 @@
 ## State
 
 - Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.4 (11). All four AI-assisted reviews of frozen RC5 received. Consolidated candidate `7c7202e` passed all seven CI jobs and fresh installed acceptance of all three matching pack digests.
-- Assurance Workbench 0.6-rc.3, catalogue 0.4.2 (65 prompts, all 44 IDs linked). Owner review completed 11/11; RC4 and catalogue 0.4.2 need fresh acceptance; old checkpoint does not validate changed predicates.
+- Assurance Workbench 0.6-rc.3, catalogue 0.4.2 (65 prompts, all 44 IDs linked). Owner review completed 11/11; RC4 installed runtime acceptance passed; catalogue 0.4.2 actual local report acceptance remains.
 - GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
-- Previous preview technical gates passed at 7c7202e and catalogue 0.4.1. RC4 owner-review batch changes CH-FINMA digest; all seven CI jobs and native scan passed at `f0f49f5`; fresh installed acceptance and actual local report validation pending. [Offline checkpoint](validation/finma-owner-batch-validation-2026-12-22.md). Remaining: owner preview decision, CI on final publication commit and remote install verification after prerelease cooldown. Independent recommendation-level source review remains a stable admission/index-listing blocker. Actual older-project migration not confirmed; synthetic migration passed in CI.
+- Previous preview technical gates passed at 7c7202e and catalogue 0.4.1. RC4 owner-review batch changes CH-FINMA digest; all seven CI jobs and native scan passed at `f0f49f5`; fresh installed acceptance passed; actual local report validation pending. [Offline checkpoint](validation/finma-owner-batch-validation-2026-12-22.md). Remaining: owner preview decision, CI on final publication commit and remote install verification after prerelease cooldown. Independent recommendation-level source review remains a stable admission/index-listing blocker. Actual older-project migration not confirmed; synthetic migration passed in CI.
 
 ## Branches
 
@@ -86,7 +86,7 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 3. Final-RC pack batch, one digest change:
    - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
    - Review correction batch implemented in draft; see D reconciliation for residual limitations and retest requirements.
-4. Done: [consolidated installed acceptance](validation/runtime-acceptance-consolidated-2026-12-21.md), 44 exact IDs, all three digests matched, zero Error/NotRun. Historical checkpoint; repeat for changed CH-FINMA RC4 digest.
+4. Done: [consolidated installed acceptance](validation/runtime-acceptance-consolidated-2026-12-21.md), 44 exact IDs, all three digests matched, zero Error/NotRun. Historical checkpoint; [RC4 installed runtime acceptance](validation/runtime-acceptance-finma-owner-batch-2026-12-22.md) now confirms all three matching digests and 44 exact IDs.
 5. Done with scoped limitations: [22 Dec catalogue 0.4.1 real-report Workbench acceptance](validation/workbench-local-acceptance-2026-12-22.md). Operator confirmed import, classifications, note/owner persistence across close/reopen and export/reopen; exact browser version and actual older-project migration not confirmed.
 6. Pre-release tag, v0.1.0 note, and (after review) the index: RUNBOOK.md steps 3–5.
 

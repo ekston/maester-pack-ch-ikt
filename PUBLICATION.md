@@ -38,7 +38,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 
 - [x] FINMA owner review complete: [11 decisions](validation/finma-owner-admission-review.md), nine scoped approvals and two revisions. Owner approval is not independent admission.
 - [x] RC4 owner-review batch candidate CI and native pack scan: all seven jobs passed at `f0f49f5`. [Offline checkpoint and exact digests](validation/finma-owner-batch-validation-2026-12-22.md).
-- [ ] Fresh installed 44-ID digest acceptance (only CH-FINMA pack content changed).
+- [x] Fresh installed 44-ID digest acceptance: all three native scan digests matched; zero Error/NotRun at `f0f49f5`. [Runtime checkpoint](validation/runtime-acceptance-finma-owner-batch-2026-12-22.md).
 - [x] Workbench 0.6-rc.3 / catalogue 0.4.2 synthetic hybrid review and migration CI passed in all three browser engines.
 - [ ] Actual local report acceptance for catalogue 0.4.2. Prior 0.4.1 acceptance is historical.
 
