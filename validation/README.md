@@ -59,3 +59,7 @@ Run 9 validated all three manifests and 44 IDs with no errors or warnings. CH-IK
 ## Final combined runtime checkpoint — 16 December
 
 The corrected 44-ID baseline at 04190ed completed without execution errors; the three installed content digests match the native scan. See [runtime acceptance](runtime-acceptance-2026-12-16.md). This supersedes earlier runtime instructions and closes the targeted retest gate; six unexercised predicates are explicit preview limitations. Independent source review, companion and publication remain outstanding.
+
+## 22 December FINMA owner-review candidate
+
+See [owner review](finma-owner-admission-review.md): 11/11 decisions recorded. RC4 implements 1007 internal-only OneDrive inference and 1010 guarded trusted registration, plus source/caveat and hybrid evidence updates. Retains all 44 IDs and all admission classifications. Catalogue 0.4.2 introduces a version warning for old/unknown reports of revised predicates and migrations from 0.4.0/0.4.1. Run structure, generation, PowerShell, native pack scan and all browser CI gates before fresh installed digest acceptance. Prior checkpoint 7c7202e is historical. Independent source admission and full predicate coverage remain open.

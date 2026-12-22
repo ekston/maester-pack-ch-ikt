@@ -33,9 +33,10 @@
       "Five unadmitted evidence leads (1004–1008) retain their technical observations but have no reference-profile Control mapping; no source admission or policy recommendation inferred.",
       "An Investigate finding is an architectural review prompt. A pass is a match to the reference predicate, not a regulatory conclusion. Reports may contain internal tenant data.",
       "The guarded forwarding check treats all enabled remote domains as review prompts. Approved exceptions are evaluated in the Workbench, not a regulatory failure.",
-      "OneDrive uses a documented SharePoint ceiling as an upper bound. Where the bound is inconclusive, review the separate OneDrive setting manually.",
-      "New consent check reads the explicit default-role grant policy collection; review custom policies and existing grants separately.",
-      "DKIM checks Exchange configuration only; verify DNS, external gateways and message alignment separately. Get-AcceptedDomain and Get-DkimSigningConfig read permissions are needed."
+      "OneDrive internal-only: only an internal-only SharePoint ceiling supports the inferred upper bound. For other known ceilings review the direct OneDrive setting manually in the hybrid evidence route; an inconclusive bound is not a deviation.",
+      "Consent: review functioning approval workflow, existing grants, developer-owned-resource exception and approved low-risk alternatives separately.",
+      "DKIM checks Exchange configuration only; verify DNS, external gateways and message alignment separately. Get-AcceptedDomain and Get-DkimSigningConfig read permissions are needed.",
+      "Trusted registration uses a guarded managed-device reference; review strong-authentication/TAP/recovery alternatives, full grant scope and onboarding separately. Imported verdict and manual evidence remain distinct."
     ]
   }
 }

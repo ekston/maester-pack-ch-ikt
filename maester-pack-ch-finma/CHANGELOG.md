@@ -1,3 +1,10 @@
+## 0.2.2-rc.4 (2026-12-22) — unpublished owner-review candidate
+
+- Incorporate eleven scoped owner decisions and additional corroborating or historical sources, without promoting admission status.
+- Tighten 1007 inference to an internal-only SharePoint ceiling; direct OneDrive evidence and governed exceptions remain manual.
+- Guard 1010 against alternative OR grants and narrowing conditions; recognise controlled alternatives through hybrid review.
+- Retain all IDs, permissions, read-only execution and six/five classification; fresh validation required.
+
 ## 0.2.2-rc.3 (2026-12-21) — unpublished review candidate
 
 - Consolidated RC5 reviewer corrections; installed runtime acceptance pending for the new digest.

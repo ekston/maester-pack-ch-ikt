@@ -9,9 +9,10 @@
 ## Candidate sources (corroboration not established)
 
 - [CISA MS.EXO.1.1v2 (March 2025)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/exo.md#msexo11v2): Disables automatic external forwarding, with specifically approved domains permitted.
-- [CIS M365 Foundations v7.0.0 §6.2.1](https://www.cisecurity.org/benchmark/microsoft_365): Contextual comparison only: CIS addresses other external forwarding mechanisms, not the exact remote-domain configuration examined here.
+- [CIS M365 Foundations v7.0.0 §6.2.1](https://www.cisecurity.org/benchmark/microsoft_365): Contextual comparator only: forwarding mechanisms audited differ from the local remote-domain predicate.
+- [ASD Blueprint for Secure Cloud — Remote domains (accessed 22 December 2026)](https://blueprint.asd.gov.au/configuration/exchange-online/mail-flow/remote-domains/): Disables automatic forwarding on the default wildcard remote domain; does not establish that every specific-domain exception must be disabled.
 
-Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts.
+Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
 
 **Scope:** Exchange Online remote-domain settings. The reference ambition is all domains disabled; any enabled domain prompts review, including an approved exception.
 
@@ -21,7 +22,7 @@ Unadmitted evidence lead; no reference-profile coverage. Source independence and
 
 #### Remediation action
 
-Review the finding with the control owner before any change. Review the default and other remote domains in Exchange Admin Center, Mail flow. Verify business justification for any enabled domain and the separate outbound spam policies, transport and inbox rules. Allow documented operational exceptions only after validating domain ownership, business need and equivalent monitoring; examine other forwarding mechanisms separately.
+Review the finding with the control owner before any change. Review the default and other remote domains in Exchange Admin Center, Mail flow. Verify business justification for any enabled domain and the separate outbound spam policies, transport and inbox rules. Allow documented operational exceptions only after validating domain ownership, business need and equivalent monitoring; examine other forwarding mechanisms separately. Equivalent enforcement through outbound anti-spam policies or other mechanisms needs separate assessment; remote-domain restrictions do not cover every administrator-configured forwarding path.
 
 #### Related links
 

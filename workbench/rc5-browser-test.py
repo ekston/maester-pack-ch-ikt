@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     state['records']['CHIKT.REV.07']['evidenceSignature']='old-v0.3-signature'
     for t in state['runs'][0]['tests']:t.pop('tags',None)
     page.get_by_role('button',name='New',exact=True).click()
-    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.1.',exact=False).wait_for()
+    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.2.',exact=False).wait_for()
     page.get_by_role('textbox',name='Search').fill('actual encryption')
     assert 'Technical evidence changed' in page.locator('tbody').inner_text()
     assert 'Closed' in page.locator('tbody').inner_text()
@@ -65,6 +65,66 @@ with sync_playwright() as pw:
     assert page.locator('tbody tr').count()==6
     page.get_by_role('button',name='Run history').click()
     assert all(v in page.locator('#content').inner_text() for v in c['baseline']['packs'].values())
+    # Migrate the prior catalogue with old passes for both revised predicates.
+    prior=save()
+    prior['catalogueVersion']='0.4.1'
+    for t in prior['runs'][0]['tests']:
+        if t['id'] in ('MP.CHFINMA.1007','MP.CHFINMA.1010'):t['result']='Passed'
+    for pack in prior['runs'][0]['packs']:
+        if pack['code']=='CHFINMA':pack['version']='0.2.2-rc.3'
+    for old_version in ('0.4.0','0.4.1'):
+        prior['catalogueVersion']=old_version
+        page.get_by_role('button',name='New',exact=True).click()
+        upload('projectFile',prior)
+        page.get_by_text(f'Project migrated from catalogue {old_version} to 0.4.2.',exact=False).wait_for()
+        assert save()['records']['CHIKT.REV.07']['owner']=='Endpoint team'
+    page.get_by_role('button',name='Evidence & decisions').click()
+    page.get_by_role('textbox',name='Search').fill('Are external collaborators confined')
+    assert 'MP.CHFINMA.1007' in page.locator('tbody').inner_text()
+    assert 'not evidence of the revised predicate' in page.locator('tbody').inner_text()
+    page.get_by_role('button',name='Review',exact=True).click()
+    assert 'direct OneDrive slider' in page.locator('#editContext').inner_text()
+    page.get_by_role('button',name='Close',exact=True).click()
+    page.get_by_role('textbox',name='Search').fill('Review legacy, device-code')
+    assert 'not evidence of the revised predicate' in page.locator('tbody').inner_text()
+    # Missing pack provenance is also inconclusive.
+    upload('reportFile',{**report,'ExecutedAt':'2026-12-16T10:15:00Z','Packs':[]})
+    page.get_by_text('Imported 44 uniquely identifiable test rows.',exact=False).wait_for()
+    page.get_by_role('textbox',name='Search').fill('Review legacy, device-code')
+    assert 'not evidence of the revised predicate' in page.locator('tbody').inner_text()
+    # Import the current version with both Investigate.
+    revised={**report,'ExecutedAt':'2026-12-16T10:30:00Z','Packs':packs}
+    upload('reportFile',revised)
+    page.get_by_text('Imported 44 uniquely identifiable test rows.',exact=False).wait_for()
+    page.get_by_role('textbox',name='Search').fill('Are external collaborators confined')
+    assert 'not evidence of the revised predicate' not in page.locator('tbody').inner_text()
+    page.get_by_role('button',name='Review',exact=True).click()
+    page.locator('[name=outcome]').select_option('Supported within scope')
+    page.get_by_role('button',name='Apply changes').click()
+    assert page.locator('#editor').is_visible(), 'Manual support needs scope and evidence'
+    page.locator('[name=scope]').fill('Fictional tenant personal workspaces')
+    page.locator('[name=evidence]').fill('Synthetic direct OneDrive slider: internal-only, collected 2026-12-22')
+    page.get_by_role('button',name='Apply changes').click()
+    page.get_by_role('textbox',name='Search').fill('Review legacy, device-code')
+    page.get_by_role('button',name='Review',exact=True).click()
+    assert 'Temporary Access Pass' in page.locator('#editContext').inner_text()
+    page.locator('[name=outcome]').select_option('Alternative accepted')
+    page.get_by_role('button',name='Apply changes').click()
+    assert page.locator('#editor').is_visible(), 'Alternative requires rationale'
+    page.locator('[name=scope]').fill('Fictional supervised onboarding')
+    page.locator('[name=evidence]').fill('Synthetic issuance, identity and recovery evidence')
+    page.locator('[name=decision]').fill('Documented controlled strong-authentication alternative')
+    page.get_by_role('button',name='Apply changes').click()
+    hybrid=save()
+    assert hybrid['records']['CHFINMA.EXT.02']['outcome']=='Supported within scope'
+    assert hybrid['records']['CHFINMA.REV.02']['outcome']=='Alternative accepted'
+    for tid in ('MP.CHFINMA.1007','MP.CHFINMA.1010'):
+        assert next(t for t in hybrid['runs'][-1]['tests'] if t['id']==tid)['result']=='Investigate'
+        assert next(t for t in hybrid['runs'][0]['tests'] if t['id']==tid)['result']=='Passed'
+    page.get_by_role('button',name='New',exact=True).click()
+    upload('projectFile',hybrid)
+    page.get_by_text('Project restored.',exact=False).wait_for()
+    assert save()['records']['CHFINMA.REV.02']['decision']=='Documented controlled strong-authentication alternative'
     # Focus on non-pass verdicts, including a previously passed test now missing.
     page.get_by_role('button',name='New',exact=True).click()
     statuses=['Passed','Failed','Investigate','Skipped','NotRun','Error','Passed']

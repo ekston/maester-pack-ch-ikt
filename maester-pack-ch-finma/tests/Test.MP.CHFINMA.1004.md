@@ -9,13 +9,14 @@
 ## Candidate sources (corroboration not established)
 
 - [CISA MS.SECURITYSUITE.5.1v1 (March 2026)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/securitysuite.md#mssecuritysuite51v1): Specifically recommends enabling unified audit logging (supersedes MS.EXO.17.1).
-- [CIS M365 Foundations v7.0.0 §3.1.1](https://www.cisecurity.org/benchmark/microsoft_365): Requires the Microsoft 365 audit log search to be enabled; the associated native check reads unified audit ingestion.
+- [CIS M365 Foundations v7.0.0 §3.1.1](https://www.cisecurity.org/benchmark/microsoft_365): Requires the Microsoft 365 audit log search to be enabled; the associated native check reads unified audit ingestion. Author-side licensed edition inspection only; independent licensed confirmation pending.
+- [ASD Blueprint for Secure Cloud — Audit policies (accessed 22 December 2026)](https://blueprint.asd.gov.au/configuration/purview/audit/audit-policies/): Directs administrators to enable auditing before configuring audit policies; retention choices are outside this predicate.
 
-Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0.
+Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
 
 **Scope:** Tenant-level unified audit ingestion flag via Exchange Online.
 
-**Limitations:** Does not prove event completeness, actual event arrival, SIEM forwarding, retention, monitoring, or timely detection. See manual logging worksheet.
+**Limitations:** Does not prove event completeness, actual event arrival, SIEM forwarding, retention, monitoring, or timely detection. See manual logging worksheet. Verify the EXO-qualified Get-AdminAuditLogConfig read against Maester; Security & Compliance can return a different value. Missing or inconsistent evidence cannot establish the flag.
 
 **Interpretation:** Passed = technical predicate matched only; this lead is not an admitted ambition. Investigate = review the observation or unresolved evidence, not a reference-profile deviation or FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 

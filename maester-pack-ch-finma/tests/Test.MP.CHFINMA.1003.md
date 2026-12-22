@@ -10,8 +10,10 @@
 
 - [CISA MS.AAD.7.4v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md): Discourages permanent active assignments for highly privileged roles, with stated emergency, service account and group-PIM exceptions.
 - [ASD ISM-1649 rev. 1 (June 2025)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Calls for just-in-time administration of systems and resources.
+- [ASD ISM-1649 rev. 0 (September 2021; December 2022 edition)](https://www.cyber.gov.au/sites/default/files/2023-09/information_security_manual_december_2022.pdf): Earlier just-in-time administration guidance predates the cited CISA revision.
+- [UK NCSC Protecting system administration with PAM (15 August 2018)](https://www.ncsc.gov.uk/blog-post/protecting-system-administration-with-pam): Recommends privileged access on demand with limited duration; does not prescribe native Microsoft PIM.
 
-Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration.
+Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
 
 **Scope:** Entra directory role assignments read by the CIS Maester check; native PIM reference implementation, not a test of all PAM approaches.
 
@@ -21,7 +23,7 @@ Separate authoritative publishers; recommendation-level independence and exact p
 
 #### Remediation action
 
-Review the finding with the control owner before any change. Inventory permanent privileged assignments, identify emergency and service exceptions, and consider eligible or time-limited access using PIM or equivalent PAM. Test recovery and approval workflows before changing assignments. Review third-party PAM, group-based just-in-time activation and documented emergency/service access. Verify time-bound access and compensating controls outside this test.
+Review the finding with the control owner before any change. Inventory permanent privileged assignments, identify emergency and service exceptions, and consider eligible or time-limited access using PIM or equivalent PAM. Test recovery and approval workflows before changing assignments. Review third-party PAM, group-based just-in-time activation and documented emergency/service access. Verify time-bound access and compensating controls outside this test. Microsoft recommends permanent active emergency Global Administrator assignments (https://learn.microsoft.com/en-gb/entra/identity/role-based-access-control/security-emergency-access); do not remove these merely to obtain a pass.
 
 #### Related links
 

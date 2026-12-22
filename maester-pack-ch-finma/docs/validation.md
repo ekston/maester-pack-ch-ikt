@@ -14,10 +14,10 @@ Before publication:
 
 - Audit ingestion true/false/missing; separately generate a safe test event and verify it arrives.
 - Forwarding: default enabled, approved exact domain, unapproved domain, wildcard and empty result. Confirm the underlying predicate and approval setting semantics.
-- Graph sharing ceiling: test all four recognised values, missing/unknown values and request errors. SharePoint passes for the three non-anonymous ceilings. OneDrive passes only if the SharePoint ceiling is existing guests/internal-only; otherwise investigate the separate setting without asserting a deviation. Confirm OneDrive slider locally in a dev tenant.
+- Graph sharing ceiling: test all four recognised values, missing/unknown values and request errors. SharePoint passes for the three non-anonymous ceilings. OneDrive passes only if the SharePoint ceiling is internal-only (disabled); otherwise investigate the separate setting without asserting a deviation. Confirm OneDrive slider locally in a dev tenant.
 - Missing Graph or Exchange connection, permission denied and cross-tenant connection: verify skipped or error, never pass. Verify Graph SharePointTenantSettings.Read.All.
 - Verify the named service and permission metadata against Maester 3.0 stable (public docs can describe newer preview builds).
 
 - Consent: explicit empty list, documented owned-resource policy, permissive or custom policy, null/missing field and permission error.
-- Device code and trusted registration: review native scope/conditions, exclusions, all grant paths, alternative registration and actual usage. Test native policy pass and deviation.
+- Device code and trusted registration: review native scope/conditions, exclusions, all grant paths, alternative registration and actual usage. Test compliant-only OR, compliant/hybrid-join OR, terms/custom factors/authentication strength OR, malformed grants, filters/exclusions, narrowing conditions, stronger AND, alternative-only and absent data, and misleading names. Native non-match remains Investigate; review strong-authentication/TAP and recovery separately. Confirm actual onboarding behaviour in a development tenant.
 - DKIM: explicit sending inventory and exclusions, matching configuration, missing/invalid/disabled/duplicate configuration, no applicable domains and collection errors. Separately verify DNS and actual aligned signatures; no external network lookup in the pack.

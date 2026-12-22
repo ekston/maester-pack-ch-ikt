@@ -1,4 +1,4 @@
-# Maester Assurance Workbench — release candidate 0.6-rc.2
+# Maester Assurance Workbench — release candidate 0.6-rc.3
 
 A standalone, offline companion to the Swiss Maester packs. The workbench records the human side of assurance separately from automated evidence. Not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
@@ -71,3 +71,7 @@ The interface now opens with an explanation of the distinction between a configu
 **0.6 browser acceptance:** [run 53](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49889252070), b85f4fd: Chromium, Firefox and WebKit passed actual-file-URL import/export and migration, and loopback HTTP opt-in autosave, reload, repeat import, export, temporary demo, stale-tab guard, quota failure and deletion. All four pack jobs passed. The first quota-failure fixture returned a function which Playwright immediately invoked; the injection was corrected and the entire run passed. Actual Safari local-file persistence remains a manual check. No pack code or catalogue change.
 
 **UX refinement:** Technical findings includes an Everything except passed filter (all non-pass verdicts and tests not observed in the latest run); CSV uses the same filter. The right-hand reference panel distinguishes the Swiss ICT Minimum Standard, federal AR009 and FINMA Circular 2023/1 from international technical benchmarks CISA SCuBA, CIS Microsoft 365 and ASD ISM. Links open only when selected; the Workbench does not fetch them. The panel stacks below the introduction on narrow displays. No catalogue, storage schema or pack changes.
+
+## 0.6-rc.3 — catalogue 0.4.2, FINMA owner review
+
+Retains 65 explicit review IDs and 44 technical IDs. CH-FINMA RC4 revises the 1007 OneDrive and 1010 trusted registration ambitions; direct evidence and alternative decisions are recorded separately using existing hybrid prompts. The older/unknown pack-version notice prevents historical passes being treated as evidence of the revised predicate. Project backups from 0.4.0 and 0.4.1 migrate without changing verdicts, notes, records or action states; the catalogue-version signature flags changed linked evidence. The baseline commit remains the last installed-accepted checkpoint (7c7202e); the candidate pack versions require fresh digest acceptance. Fresh browser tests and real-report acceptance remain gates. Naming and visual design remain provisional and have a separate review task.

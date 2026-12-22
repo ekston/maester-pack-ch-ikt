@@ -35,7 +35,7 @@ The summary has synthetic regression coverage (`python3 validation/test-runtime-
 
 ## 1. Installed runtime re-run (about 10 min)
 
-The consolidated review batch changes predicates, metadata and help. It invalidates the 21 Dec installed-digest acceptance for the previous pack versions. Wait for candidate CI before running against an authorised development tenant. This step is complete for `7c7202e`; repeat only if pack content changes or fresh acceptance is otherwise required.
+The consolidated review batch changes predicates, metadata and help. It invalidates the 21 Dec installed-digest acceptance for the previous pack versions. Wait for candidate CI before running against an authorised development tenant. This step is complete for the previous `7c7202e` candidate. RC4 changes CH-FINMA content; repeat after CI passes, using the exact new commit.
 
 ```powershell
 # Start in the parent of the freshly cloned swiss-maester directory.
@@ -55,7 +55,7 @@ Get-MtPack | Format-Table Code, Id, Version, Status, Reason
     Format-Table Code, Version, Digest
 ```
 
-Use a new empty run directory outside the repository; do not reuse a directory containing an old Maester config or lock. Do not set a custom pack-lock override. Review the scan and approval prompts. Expect CHIKT 0.1.2-rc.6, CHBUND 0.1.2-rc.4 and CHFINMA 0.2.2-rc.3, all Ready; stop if any version, ID or digest differs. Compare the lock digests with the native pack scan of the exact source commit above. `Get-MtPack` reports readiness and versions but does not expose the digest in 3.0.0. Install and run from the same project folder so the lock resolution cannot silently select an older user-scoped pack.
+Use a new empty run directory outside the repository; do not reuse a directory containing an old Maester config or lock. Do not set a custom pack-lock override. Review the scan and approval prompts. Expect CHIKT 0.1.2-rc.6, CHBUND 0.1.2-rc.4 and CHFINMA 0.2.2-rc.4, all Ready; stop if any version, ID or digest differs. Compare the lock digests with the native pack scan of the exact source commit above. `Get-MtPack` reports readiness and versions but does not expose the digest in 3.0.0. Install and run from the same project folder so the lock resolution cannot silently select an older user-scoped pack.
 
 ```powershell
 Connect-Maester -Service Graph, ExchangeOnline

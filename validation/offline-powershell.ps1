@@ -15,6 +15,7 @@ foreach ($file in $files) {
 . "$root/maester-pack-ch-bund/helpers/Test-MtChbundGraphValue.ps1"
 . "$root/maester-pack-ch-bund/helpers/Test-MtChbundDirectConnectBlock.ps1"
 . "$root/maester-pack-ch-finma/helpers/Invoke-MtChfinmaReferenceCheck.ps1"
+. "$root/maester-pack-ch-finma/helpers/Get-MtChfinmaRegistrationGrantReview.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaRemoteDomainForwarding.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaSharingCeiling.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaConsentRestriction.ps1"
@@ -56,10 +57,14 @@ foreach ($value in @('disabled','existingExternalUserSharingOnly','externalUserS
     foreach ($workload in @('SharePoint','OneDrive')) {
         $script:detail=$null
         $x=Test-MtChfinmaSharingCeiling -Workload $workload
-        $pass=if($workload -eq 'SharePoint'){$value -ne 'externalUserAndGuestSharing'}else{$value -in @('disabled','existingExternalUserSharingOnly')}
+        $pass=if($workload -eq 'SharePoint'){$value -ne 'externalUserAndGuestSharing'}else{$value -eq 'disabled'}
         $expect=if($pass){$true}else{$null}
         Assert-Equal $x $expect "$workload $value"
         Assert-Equal $script:detail.Investigate (-not $pass) "$workload flag $value"
+        if ($workload -eq 'OneDrive') {
+            if ($pass -and $script:detail.Result -notmatch 'Inferred evidence; the separate OneDrive setting was not read') { throw 'OneDrive pass must state evidence provenance' }
+            if (-not $pass -and $script:detail.Result -notmatch 'unresolved evidence, not a detected OneDrive deviation') { throw 'OneDrive inconclusive must not assert a deviation' }
+        }
     }
 }
 foreach ($case in @(@{},@{sharingCapability=$null},@{sharingCapability='unknownFutureValue'},@{sharingCapability=1})) {
@@ -245,6 +250,51 @@ $script:caPolicies=@([pscustomobject]@{id='reg';state='enabled';conditions=@{use
 Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10) '' 'Registration URN recognized'
 $script:caPolicies[0].conditions.users.excludeUsers=@('synthetic')
 if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10)){throw 'Expected registration scope review'}
+# FINMA trusted registration is a hybrid ambition; test the wrapper, not just its scope guard.
+function New-RegistrationPolicy {
+    [pscustomobject]@{
+        id='registration'; displayName='Untrusted label'; state='enabled'
+        conditions=@{users=@{includeUsers=@('All');excludeUsers=@();excludeGroups=@();excludeRoles=@()};applications=@{includeUserActions=@('urn:user:registersecurityinfo');excludeApplications=@()};clientAppTypes=@('all')}
+        grantControls=@{operator='OR';builtInControls=@('compliantDevice');termsOfUse=@();customAuthenticationFactors=@();authenticationStrength=$null}
+    }
+}
+$regId='CIS.M365.5.2.2.10'
+$script:chiktRows[$regId]=@(New-SyntheticChiktRow -Id $regId -Result Passed)
+$script:caPolicies=@(New-RegistrationPolicy)
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Compliant-device OR sole grant'
+if ($script:detail.Result -notmatch 'hybrid join alone does not demonstrate compliance') { throw 'Registration pass omitted caveat' }
+$script:caPolicies[0].grantControls.builtInControls=@('compliantDevice','domainJoinedDevice')
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Compliant or hybrid-joined'
+foreach ($case in @('termsOfUse','customAuthenticationFactors','authenticationStrength','futureGrant','extraBuiltIn','duplicate','malformed','missing','narrowed','exclude','appFilter','wrongAction','reportOnly','strongerAnd','strongAuthOnly','unknownCondition','wrongUser')) {
+    $script:caPolicies=@(New-RegistrationPolicy)
+    $policy=$script:caPolicies[0]
+    switch ($case) {
+        'termsOfUse' {$policy.grantControls.termsOfUse=@('synthetic')}
+        'customAuthenticationFactors' {$policy.grantControls.customAuthenticationFactors=@('synthetic')}
+        'authenticationStrength' {$policy.grantControls.authenticationStrength=@{id='synthetic'}}
+        'futureGrant' {$policy.grantControls.futureGrant=@('synthetic')}
+        'extraBuiltIn' {$policy.grantControls.builtInControls=@('compliantDevice','mfa')}
+        'duplicate' {$policy.grantControls.builtInControls=@('compliantDevice','compliantDevice')}
+        'malformed' {$policy.grantControls.builtInControls='compliantDevice'}
+        'missing' {$policy.grantControls=$null}
+        'narrowed' {$policy.conditions.locations=@{includeLocations=@('synthetic')}}
+        'exclude' {$policy.conditions.users.excludeUsers=@('synthetic')}
+        'appFilter' {$policy.conditions.applications.applicationFilter=@{mode='exclude';rule='synthetic'}}
+        'wrongAction' {$policy.conditions.applications.includeUserActions=@('synthetic');$policy.displayName='Register security information'}
+        'reportOnly' {$policy.state='enabledForReportingButNotEnforced'}
+        'strongerAnd' {$policy.grantControls.operator='AND';$policy.grantControls.builtInControls=@('compliantDevice','mfa')}
+        'strongAuthOnly' {$policy.grantControls.builtInControls=@();$policy.grantControls.authenticationStrength=@{id='synthetic'}}
+        'unknownCondition' {$policy.conditions.futureCondition=@{scope='synthetic'}}
+        'wrongUser' {$policy.conditions.users.includeUsers=@('synthetic')}
+    }
+    Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null "Registration $case must not pass"
+    Assert-Equal $script:detail.Investigate $true "Registration $case review flag"
+}
+$script:caPolicies=@()
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Missing registration inventory'
+$script:chiktRows[$regId]=@(New-SyntheticChiktRow -Id $regId -Result Failed)
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Native non-match may be an alternative'
+if ($script:detail.Result -notmatch 'separate hybrid evidence') { throw 'Registration non-match omitted hybrid review' }
 $script:caPolicies=@([pscustomobject]@{id='mfa';state='enabled';conditions=@{users=@{includeUsers=@('All')};applications=@{includeApplications=@('All')}};grantControls=@{authenticationStrength=@{id='custom';displayName='Multifactor authentication'}}})
 if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2)){throw 'Custom strength name must not establish built-in ID'}
 $script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000002'

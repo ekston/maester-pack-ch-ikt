@@ -1,7 +1,7 @@
 function Test-MtChfinmaOneDriveSharing {
     <#
     .SYNOPSIS
-    Unadmitted evidence lead: Infer OneDrive sharing upper bound from SharePoint.
+    Unadmitted evidence lead: Prefer internal-only OneDrive sharing (hybrid evidence).
     .DESCRIPTION
     Informed by FINMA 2023/1 margin nos. 64, 76, 78; not a regulatory prescription.
     .LINK
@@ -9,7 +9,7 @@ function Test-MtChfinmaOneDriveSharing {
     #>
     [MaesterTest(
         Id = 'MP.CHFINMA.1007',
-        Title = 'Infer OneDrive sharing upper bound from SharePoint (unadmitted evidence lead)',
+        Title = 'Prefer internal-only OneDrive sharing (hybrid evidence) (unadmitted evidence lead)',
         Product = 'sharepoint',
         Feature = 'external-sharing',
         Area = 'external-access',

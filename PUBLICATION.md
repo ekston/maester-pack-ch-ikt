@@ -10,7 +10,7 @@ This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It 
 |---|---|---|---:|
 | maester-pack-ch-ikt | CHIKT | 0.1.2-rc.6 | 26 |
 | maester-pack-ch-bund | CHBUND | 0.1.2-rc.4 | 7 |
-| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.3 | 11 |
+| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.4 | 11 |
 
 Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares the guarded consent predicate with CH-FINMA 1008. CH-BUND and CH-IKT support selected, scoped technical evidence; CH-FINMA describes provisional reference ambitions. 44 test rows do not mean 44 distinct configuration observations or full coverage.
 
@@ -23,7 +23,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Six unexercised predicates documented and explicitly retained as preview limitations; no tenant changes solely for validation. Full predicate coverage remains a separate gate.
 - [x] RC5 code checkpoint `e403c97`: structure, deterministic generation, offline PowerShell mocks and native pack scan jobs passed ([run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005)).
 - [x] Fresh installed 44-ID runtime acceptance of all three corrected packs; all three installed digests match run 33, zero errors. [RC5 runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md). Positive targeted MAM and several positive CA/PIM branches remain synthetic only.
-- [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record. Reviewer pack: [validation/reviewer-pack](validation/reviewer-pack/README.md). Author-side [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md): 1004 and 1006 match at predicate level; CIS does not corroborate the 1005 or 1007 predicates.
+- [ ] Independent source/predicate review. Particularly FINMA 1004–1007 require licensed CIS source verification and recommendation-level independence. Do not grant stable admission if unavailable. Keep a reviewer decision record. Reviewer pack: [validation/reviewer-pack](validation/reviewer-pack/README.md). Author-side [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md): 1004 and 1006 match at predicate level; CIS does not corroborate 1005 or the prior 1007 predicate; revised 1007 targets internal-only but uses inferred evidence, not the direct CIS property.
 - [x] Author-side verification of the seven federal source clauses, applicability and edition relationship against German PDF page images. [Federal source check](validation/federal-source-verification-2026-12-16.md). Independent review and broader manual routes remain open. No general Swiss obligation.
 - [x] Verify README, pack guides, licence/NOTICE, manifest versions and absence of sensitive tenant data (21 Dec pre-listing batch, PR 4: wording, Homepage/Support, CHANGELOGs, LICENSE holder; all seven CI jobs passed at 7c24d76). Repeat on the final tagged commit.
 - [x] Workbench catalogue 0.4.0 links all 44 IDs, classifies indicators/evidence leads and preserves 59 review IDs; adds six prompts.
@@ -35,6 +35,10 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 
 - [x] Consolidated RC5 reviewer correction candidate: all seven CI jobs passed (including catalogue 0.4.1 browser regressions); installed 44-ID runtime acceptance passed at `7c7202e`, with all three installed digests independently matched. [Runtime acceptance](validation/runtime-acceptance-consolidated-2026-12-21.md), [review disposition](validation/review-rc5-D-reconciliation-2026-12-21.md).
 - [x] Repeat actual local desktop Workbench acceptance with catalogue 0.4.1 and the new private report (44 tests, 65 prompts, five unadmitted evidence leads, six indicators; note/owner persistence across close/reopen and project export/reopen). Operator confirmed all steps on 22 Dec. [Acceptance record](validation/workbench-local-acceptance-2026-12-22.md).
+
+- [x] FINMA owner review complete: [11 decisions](validation/finma-owner-admission-review.md), nine scoped approvals and two revisions. Owner approval is not independent admission.
+- [ ] RC4 owner-review batch candidate CI and native pack scan; fresh installed 44-ID digest acceptance (only CH-FINMA pack content changed).
+- [ ] Workbench 0.6-rc.3 / catalogue 0.4.2 hybrid review, migration, actual local report acceptance. Prior 0.4.1 acceptance is historical.
 
 ## Review / distribution sequence
 

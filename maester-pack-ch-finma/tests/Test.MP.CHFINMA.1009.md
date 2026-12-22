@@ -10,8 +10,9 @@
 
 - [CISA MS.AAD.3.9v1 (February 2025)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad39v1): Recommends (SHOULD) blocking device-code authentication.
 - [ASD ISM-2140 rev. 0 (September 2026)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Recommends disabling device-code flow unless required, with authorised user and managed device restrictions for exceptions.
+- [Swiss NCSC Week 48: Device code phishing (1 December 2026)](https://www.bacs.admin.ch/en/26w48-en): Incident-driven guidance to disable when not needed, restrict necessary use by network/geography and review suspicious login activity; not a FINMA mandate or all ASD exception conditions.
 
-Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration.
+Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
 
 **Scope:** Native CIS predicate requires at least one enabled Conditional Access policy covering the evaluated user/resource scope, targeting device-code flow and blocking access.
 
@@ -21,7 +22,7 @@ Separate authoritative publishers; recommendation-level independence and exact p
 
 #### Remediation action
 
-Review the finding with the control owner before any change. Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change. Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring.
+Review the finding with the control owner before any change. Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change. Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring. Retain documented Teams rooms/shared devices, registration and CLI workflows where needed; review authorised identity, device, resource/network restrictions and sign-in monitoring.
 
 #### Related links
 

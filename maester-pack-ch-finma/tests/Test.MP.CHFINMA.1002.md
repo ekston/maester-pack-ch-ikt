@@ -10,12 +10,13 @@
 
 - [CISA MS.AAD.1.1v1 (June 2023)](https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md): Calls for blocking legacy authentication protocols that lack MFA support.
 - [ASD ISM-1919 rev. 1 (September 2026)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access): Calls for disabling protocols without MFA capability when MFA protects human access to online services.
+- [UK NCSC Incident trends report (October 2018–April 2019), Office 365 remediation](https://www.ncsc.gov.uk/report/incident-trends-report): Incident-driven recommendation to block legacy authentication predates the cited CISA and ASD revisions. Common Microsoft guidance remains possible.
 
-Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration.
+Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
 
 **Scope:** Entra ID user sign-ins to cloud resources, within the legacy-client policy predicate of the built-in check.
 
-**Limitations:** Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions. Separate protocol-specific settings, such as SMTP AUTH, are not assessed by this CA predicate.
+**Limitations:** Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions. Separate protocol-specific settings, such as SMTP AUTH, are not assessed by this CA predicate. Legacy authentication is not synonymous with older protocols using modern authentication.
 
 **Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 

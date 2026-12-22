@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "items": [
     {
       "id": "CHFINMA.LOG.01",
@@ -19,7 +19,7 @@
       "topic": "Logging and monitoring",
       "title": "Is unified audit ingestion on?",
       "source": "FINMA 2023/1 mn. 65 — confirm applicability",
-      "evidence": "Unified audit ingestion setting is an unadmitted evidence lead, not a FINMA requirement. Verify workload event ingestion and retention independently.",
+      "evidence": "Unified audit ingestion setting is an unadmitted evidence lead, not a FINMA requirement. Verify workload event ingestion and retention independently. Verify the Exchange Online qualified audit flag against the Maester getter; a Security & Compliance value is not interchangeable.",
       "ownerHint": "M365 platform",
       "tests": [
         "MP.CHFINMA.1004"
@@ -135,7 +135,7 @@
       "topic": "External collaboration",
       "title": "Who may invite external identities and share sensitive information?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. Review authenticated new guest provisioning and the stricter existing-guests/internal-only options; the tenant ceiling is not site-level protection.",
       "ownerHint": "IAM / business",
       "tests": [
         "MP.CHFINMA.1005",
@@ -150,7 +150,7 @@
       "topic": "External collaboration",
       "title": "Are external collaborators confined to the intended resources?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, the reference ambition is internal-only OneDrive and governed external collaboration in SharePoint/Teams. A SharePoint internal-only ceiling supplies inferred evidence only; otherwise obtain the direct OneDrive slider (SharePoint Admin Center > Policies > Sharing) or authorised validated read-only direct setting. Record actual value, evidence reference, date and scope separately from the imported verdict. Do not restrict SharePoint to obtain a pass.",
       "ownerHint": "M365 platform",
       "tests": [
         "MP.CHFINMA.1005",
@@ -165,7 +165,7 @@
       "topic": "External collaboration",
       "title": "Are legitimate exceptions governed?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, more-permissive direct OneDrive evidence requires documented risk, justification, owner, safeguards and review date; an inconclusive inferred upper bound is not a confirmed deviation. For 1005 record approved domain exceptions and separately verify other forwarding paths.",
       "ownerHint": "Control owner",
       "tests": [
         "MP.CHFINMA.1005",
@@ -762,7 +762,7 @@
       "topic": "Provisional reference ambitions",
       "title": "Review legacy, device-code and registration authentication paths",
       "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
-      "evidence": "Effective Conditional Access and user/app scope, exclusions, device-code use cases, security-information registration flows and alternative controls.",
+      "evidence": "Effective Conditional Access and user/app scope, exclusions, device-code use cases, security-information registration flows and alternative controls. For 1010, record actual registration policy user-action scope, full grant combinations (including OR alternatives), exclusions and sign-in/registration evidence. A matched compliant-device OR hybrid-join configuration is only a reference; hybrid join alone does not prove compliance. Review alternative strong authentication, identity-verified scoped/time-limited Temporary Access Pass issuance, supervised first enrolment, new/replacement/guest devices, recovery and monitoring. Document scope, evidence references/date and rationale for approved alternatives; keep imported verdict unchanged. For 1009 record actual device-code use, authorised identities/devices, resource or network restrictions and monitoring.",
       "ownerHint": "Identity security",
       "tests": [
         "MP.CHFINMA.1002",
@@ -777,7 +777,7 @@
       "topic": "Unadmitted evidence leads",
       "title": "Review application consent and authorised approvals",
       "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
-      "evidence": "Default-user and administrative permission-grant policies, approvals, existing grants and app inventory; review approved alternatives.",
+      "evidence": "Default-user and administrative permission-grant policies, approvals, existing grants and app inventory; review approved alternatives. Verify functioning accountable approval workflow, existing grants, assigned/custom roles, application-only permissions and documented owned-resource developer exception. Review restricted low-risk verified-publisher consent as an alternative.",
       "ownerHint": "Identity governance",
       "tests": [
         "MP.CHFINMA.1008"
@@ -790,7 +790,7 @@
       "topic": "Provisional reference ambitions",
       "title": "Review email authentication and applicable sending domains",
       "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
-      "evidence": "Applicable sending domains, DKIM configuration and actual message authentication evidence; review third-party senders, SPF and DMARC. The technical predicate does not test DNS or end-to-end mail delivery.",
+      "evidence": "Applicable sending domains, DKIM configuration and actual message authentication evidence; review third-party senders, SPF and DMARC. The technical predicate does not test DNS or end-to-end mail delivery. Separately verify public DNS selectors/keys, representative delivered-message DKIM signatures and DMARC alignment; assess actual domain/subdomain coverage and approved external signing gateways.",
       "ownerHint": "Messaging security",
       "tests": [
         "MP.CHFINMA.1011"
@@ -799,12 +799,13 @@
   ],
   "baseline": {
     "maester": "3.0.0",
-    "commit": "47eaad03a7ef174640a22eb2ac0f25baa89bb42a",
+    "commit": "7c7202e63f5fae29bbd04db1f399802dfdafa39a",
     "packs": {
       "CHIKT": "0.1.2-rc.6",
       "CHBUND": "0.1.2-rc.4",
-      "CHFINMA": "0.2.2-rc.3"
-    }
+      "CHFINMA": "0.2.2-rc.4"
+    },
+    "status": "Last installed-accepted source checkpoint; candidate pack versions below require fresh digest-based acceptance after owner-review changes."
   },
   "testMetadata": {
     "MP.CHIKT.1001": {
@@ -941,47 +942,47 @@
     },
     "MP.CHFINMA.1001": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1002": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1003": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1004": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1005": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1006": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1007": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1008": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1009": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1010": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     },
     "MP.CHFINMA.1011": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.3"
+      "version": "0.2.2-rc.4"
     }
   }
 }
