@@ -77,7 +77,7 @@ Record the source commit, counts, versions and the three lock-file digests in a 
 
 ## 2. Workbench local acceptance (about 15 min)
 
-Full procedure: [validation/workbench-local-acceptance.md](validation/workbench-local-acceptance.md). Short form:
+Complete for the consolidated candidate `7c7202e` on 22 Dec; see [operator acceptance](validation/workbench-local-acceptance-2026-12-22.md). Repeat if relevant Workbench or report format changes. Earlier detailed procedure: [validation/workbench-local-acceptance.md](validation/workbench-local-acceptance.md). Short form:
 
 1. Download `workbench/index.html` with GitHub's Download raw file. Open the local file in Safari.
 2. Import `report.json` from the quick-path helper, or `test-results/*.json` from the manual step 1 (the main results JSON, not the HTML or an affected-objects export). Expect 44 tests and 65 prompts.
@@ -93,7 +93,7 @@ Only after steps 1 and 2 pass and the listing decision (PUBLICATION.md) is taken
 1. GitHub > Releases > Draft a new release.
 2. Tag `swiss-maester-v0.9.0-rc.1` on the tested `main` commit. Do not touch `v0.1.0`.
 3. Title "Swiss Maester packs 0.9.0-rc.1 (preview)". Tick **Set as a pre-release**.
-4. Body: the three pack versions, the not-endorsed and not-a-compliance-assessment lines from PUBLICATION.md, "independent review pending".
+4. Body: the three pack versions, the not-endorsed and not-a-compliance-assessment lines from PUBLICATION.md, "Independent recommendation-level source admission and licensed CIS verification remain pending. This preview is not a compliance assessment or endorsement.".
 5. Publish.
 
 Maester's default resolution ignores pre-releases, so only users who name the tag get it. After the cooldown (*verify* the period shown), test remote installs in a clean session:

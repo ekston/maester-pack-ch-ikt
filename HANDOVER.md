@@ -1,13 +1,13 @@
 # Developer handover
 
-17 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
+22 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
 
 ## State
 
-- Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.3 (11). All four AI-assisted reviews of frozen RC5 received. This batch changes pack digests; fresh installed acceptance required.
+- Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.3 (11). All four AI-assisted reviews of frozen RC5 received. Consolidated candidate `7c7202e` passed all seven CI jobs and fresh installed acceptance of all three matching pack digests.
 - Assurance Workbench 0.6-rc.2, catalogue 0.4.1 (65 prompts, all 44 IDs linked).
 - GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
-- Blocking gates: independent recommendation-level source review (no stable FINMA admission), candidate CI and fresh installed runtime acceptance. Historical 21 Dec acceptance does not validate the changed pack digests. Workbench 0.4.1 catalogue migration and classifications need browser regression.
+- Preview technical gates: corrected candidate CI, installed runtime and repeat actual local Workbench acceptance passed. Remaining: owner preview decision, CI on final publication commit and remote install verification after prerelease cooldown. Independent recommendation-level source review remains a stable admission/index-listing blocker. Actual older-project migration not confirmed; synthetic migration passed in CI.
 
 ## Branches
 
@@ -86,8 +86,8 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 3. Final-RC pack batch, one digest change:
    - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
    - Review correction batch implemented in draft; see D reconciliation for residual limitations and retest requirements.
-4. Fresh installed validation required after corrected-pack CI. The [21 Dec runtime checkpoint](validation/runtime-acceptance-2026-12-21.md) is historical. Use [runtime helper](RUNBOOK.md) with a clean project-scoped run, compare native scan digests, and assess any verdict changes without changing tenant settings.
-5. Done with scoped limitations: [21 Dec real-report Workbench acceptance](validation/workbench-local-acceptance.md#21-december-2026--real-report-desktop-record). Safari local import, reload and backup recovery passed; browser/window-close persistence and real older-project migration not exercised.
+4. Done: [consolidated installed acceptance](validation/runtime-acceptance-consolidated-2026-12-21.md), 44 exact IDs, all three digests matched, zero Error/NotRun. No repeat for unchanged pack content.
+5. Done with scoped limitations: [22 Dec catalogue 0.4.1 real-report Workbench acceptance](validation/workbench-local-acceptance-2026-12-22.md). Operator confirmed import, classifications, note/owner persistence across close/reopen and export/reopen; exact browser version and actual older-project migration not confirmed.
 6. Pre-release tag, v0.1.0 note, and (after review) the index: RUNBOOK.md steps 3–5.
 
 Not scheduled: the Workbench 0.7 redesign in [DESIGN-REVIEW.md](workbench/DESIGN-REVIEW.md) is a proposal only, and the draft article was removed from the tree (recover it from history at `09c446c`).

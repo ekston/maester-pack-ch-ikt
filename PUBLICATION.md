@@ -34,7 +34,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Actual local desktop verification with a real report and saved project, kept private: Safari file-URL import, classifications, fictional review record, reload and backup recovery passed. [Local Workbench acceptance](validation/workbench-local-acceptance.md). Browser/window-close persistence and real older-project migration were not exercised. Update draft article only once baseline and source caveats are reconciled.
 
 - [x] Consolidated RC5 reviewer correction candidate: all seven CI jobs passed (including catalogue 0.4.1 browser regressions); installed 44-ID runtime acceptance passed at `7c7202e`, with all three installed digests independently matched. [Runtime acceptance](validation/runtime-acceptance-consolidated-2026-12-21.md), [review disposition](validation/review-rc5-D-reconciliation-2026-12-21.md).
-- [ ] Repeat actual local desktop Workbench acceptance with catalogue 0.4.1 and the new private report (44 tests, 65 prompts, five unadmitted evidence leads, six indicators); see runbook step 2. Earlier desktop acceptance is historical.
+- [x] Repeat actual local desktop Workbench acceptance with catalogue 0.4.1 and the new private report (44 tests, 65 prompts, five unadmitted evidence leads, six indicators; note/owner persistence across close/reopen and project export/reopen). Operator confirmed all steps on 22 Dec. [Acceptance record](validation/workbench-local-acceptance-2026-12-22.md).
 
 ## Review / distribution sequence
 
@@ -64,11 +64,11 @@ Step-by-step: [RUNBOOK.md](RUNBOOK.md).
 
 ## Workbench status (21 Dec 2026)
 
-0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. The 21 Dec scoped desktop check passed in actual Safari on a real report with save/reload and backup restore (runbook step 2). Browser/window-close persistence and real older-project migration remain untested. The corrected catalogue 0.4.1 passed browser CI; repeat local desktop acceptance against the new report before preview release. Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
+0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. The 21 Dec scoped desktop check passed in actual Safari on a real report with save/reload and backup restore (runbook step 2). The corrected catalogue 0.4.1 passed browser CI, and on 22 Dec the operator confirmed the repeat local desktop acceptance, including close/reopen persistence and backup reopen. Actual older-project migration remains unverified (synthetic migration tested in CI). Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
 
 ## Independent review follow-up
 
-The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No publication until blockers are resolved.
+The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No stable publication or index listing until source-admission blockers are resolved. A clearly labelled preview requires owner approval and final CI.
 
 CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Graph beta OTP read and installed execution confirmed at RC5; official source verification remains.
 
@@ -76,4 +76,4 @@ RC4 CH-IKT and RC2 CH-FINMA add shared conservative CA/PIM guards; offline and c
 
 CH-FINMA RC3 distinguishes six provisional ambitions from five unadmitted evidence leads (1004–1008); these have no Control mapping and are excluded from the reference framework. All eleven technical IDs remain discoverable. This is not stable source admission.
 
-CH-IKT RC5 corrects 1011 and 1018–1022 with guarded local reads. All IDs and declared permissions retained. The 20:14 installed run validates execution of these predicates; positive populated MAM cases remain synthetic only. Final independent source checks and Workbench synchronisation remain open.
+CH-IKT RC5 corrects 1011 and 1018–1022 with guarded local reads. All IDs and declared permissions retained. The 20:14 installed run validates execution of these predicates; positive populated MAM cases remain synthetic only. Final independent source checks remain open. Workbench synchronisation and technical acceptance of catalogue 0.4.1 are complete.
