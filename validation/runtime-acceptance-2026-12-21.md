@@ -15,7 +15,7 @@ Counts match the [16 Dec RC5 runtime baseline](runtime-acceptance-rc5-2026-12-16
 
 ## Installed package identity
 
-The Maester user-scoped lock on the operator's Mac was last modified before the report's execution. A subsequent read-only `Get-MtPack` check returned all three versions Ready and Low risk. For each installed pack, every relative file path and Git blob SHA-1 matched the corresponding folder of [main at 818cecd](https://github.com/ekston/maester-pack-ch-ikt/tree/818cecd12e4519469a7753452206f1cdbf355a85) with no missing, extra or changed files. All 153 files matched. The pack folders are unchanged on draft PR #6.
+The Maester user-scoped lock on the operator's Mac was last modified before the report's execution. A subsequent read-only `Get-MtPack` check returned all three versions Ready and Low risk. For each installed pack, every relative file path and Git blob SHA-1 matched the corresponding folder of [main at 818cecd](https://github.com/ekston/maester-pack-ch-ikt/tree/818cecd12e4519469a7753452206f1cdbf355a85) with no missing, extra or changed files. All 153 files matched. At the time of this historical checkpoint, the pack folders were unchanged on draft PR #6; the consolidated review corrections subsequently changed all three digests.
 
 Independently recomputed the Maester 3.0.0 folder digest from the installed files: sorted relative path, tab, lower-case SHA-256 of file bytes, newline, then SHA-256 of the resulting UTF-8 stream. No PowerShell signature block was present. All three match the local lock:
 
@@ -29,6 +29,10 @@ The report contains version and readiness metadata but no installed digest or pa
 
 ## Decision
 
-Technical runtime acceptance is recorded for the unchanged candidate. No repeat of this run is needed unless a future pack file changes. Retain the six skips, synthetic-only branches, and unexercised optional IPPS path as limitations. The provenance evidence is corroborative, not cryptographically bound to the report. See the separate [real-report Workbench record](workbench-local-acceptance.md#21-december-2026--real-report-desktop-record). Independent reviewer decisions and pre-release approval remain open.
+Technical runtime acceptance is recorded for the unchanged candidate. No repeat of this run is needed unless a future pack file changes. Retain the six skips, synthetic-only branches, and unexercised optional IPPS path as limitations. The provenance evidence is corroborative, not cryptographically bound to the report. See the separate [real-report Workbench record](workbench-local-acceptance.md#21-december-2026--real-report-desktop-record). Independent reviewer decisions and pre-release approval were open at this checkpoint. This record is historical: the later consolidated candidate has a [separate acceptance record](runtime-acceptance-consolidated-2026-12-21.md).
 
 For future runs, the [runtime acceptance helper](Invoke-SwissRuntimeAcceptance.ps1) produces an allowlisted handoff summary directly from the scanned pack, project lock and report. It was not used to produce this historical report.
+
+## Earlier main-side acceptance record (PR #8)
+
+The record merged in PR #8 described the pre-listing batch at `48a39c2`, unchanged through `bdba379`, with a 12:25 CET combined run on Maester 3.0.0, PowerShell 7.7.0 and macOS (32.6 seconds). It reported the same aggregate counts and per-test equivalence to the 16 Dec RC5 baseline: Failed CHIKT 1006, 1011, 1012 and 1013; Skipped CHIKT 1010, 1017, 1023–1026. Its initial provenance inference from manifest text and the scan digests was superseded by the installed-store corroboration above. These historical test-level observations are not independently verified for the newer consolidated candidate, whose summary contains only aggregate results. The original record remains in Git history at `7fec7df`.
