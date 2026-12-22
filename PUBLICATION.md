@@ -37,8 +37,10 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Repeat actual local desktop Workbench acceptance with catalogue 0.4.1 and the new private report (44 tests, 65 prompts, five unadmitted evidence leads, six indicators; note/owner persistence across close/reopen and project export/reopen). Operator confirmed all steps on 22 Dec. [Acceptance record](validation/workbench-local-acceptance-2026-12-22.md).
 
 - [x] FINMA owner review complete: [11 decisions](validation/finma-owner-admission-review.md), nine scoped approvals and two revisions. Owner approval is not independent admission.
-- [ ] RC4 owner-review batch candidate CI and native pack scan; fresh installed 44-ID digest acceptance (only CH-FINMA pack content changed).
-- [ ] Workbench 0.6-rc.3 / catalogue 0.4.2 hybrid review, migration, actual local report acceptance. Prior 0.4.1 acceptance is historical.
+- [x] RC4 owner-review batch candidate CI and native pack scan: all seven jobs passed at `f0f49f5`. [Offline checkpoint and exact digests](validation/finma-owner-batch-validation-2026-12-22.md).
+- [ ] Fresh installed 44-ID digest acceptance (only CH-FINMA pack content changed).
+- [x] Workbench 0.6-rc.3 / catalogue 0.4.2 synthetic hybrid review and migration CI passed in all three browser engines.
+- [ ] Actual local report acceptance for catalogue 0.4.2. Prior 0.4.1 acceptance is historical.
 
 ## Review / distribution sequence
 
