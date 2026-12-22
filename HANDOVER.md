@@ -4,10 +4,12 @@
 
 ## State
 
-- Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.4 (11). All four AI-assisted reviews of frozen RC5 received. Consolidated candidate `7c7202e` passed all seven CI jobs and fresh installed acceptance of all three matching pack digests.
-- Assurance Workbench 0.6-rc.3, catalogue 0.4.2 (65 prompts, all 44 IDs linked). Owner review completed 11/11; RC4 installed runtime acceptance passed; catalogue 0.4.2 scoped actual local report acceptance passed.
+- Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.5 (11). All four AI-assisted reviews of frozen RC5 received. Consolidated candidate `7c7202e` passed all seven CI jobs and fresh installed acceptance of all three matching pack digests.
+- Assurance Workbench 0.6-rc.4, catalogue 0.4.3 (65 prompts, all 44 IDs linked). Owner review completed 11/11; RC4 installed runtime acceptance passed; catalogue 0.4.2 scoped actual local report acceptance passed.
 - GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
 - Previous preview technical gates passed at 7c7202e and catalogue 0.4.1. RC4 owner-review batch changes CH-FINMA digest; all seven CI jobs and native scan passed at `f0f49f5`; fresh installed acceptance and scoped actual local report validation passed. [Local acceptance](validation/workbench-local-acceptance-rc4-2026-12-22.md). [Offline checkpoint](validation/finma-owner-batch-validation-2026-12-22.md). Remaining: owner preview decision, CI on final publication commit and remote install verification after prerelease cooldown. Independent recommendation-level source review remains a stable admission/index-listing blocker. Actual older-project migration not confirmed; synthetic migration passed in CI.
+
+- Corrective RC5 and Workbench 0.6-rc.4 after all three targeted independent reviews: [reconciliation](validation/finma-owner-batch-review-reconciliation-2026-12-22.md). RC4 acceptance is historical. No promotion, fresh CI, installed runtime and scoped browser validation required; independent human and licensed CIS source evidence remain open.
 
 ## Branches
 

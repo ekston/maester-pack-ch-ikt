@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         code=tid.split('.')[1]
         tag={'Indicator':'CHIKT-Indicator','Unadmitted evidence lead':'CHFINMA-EvidenceLead','Provisional reference ambition':'CHFINMA-Advisory','Partial technical evidence':code+'-Partial'}[m['kind']]
         rows.append({'Id':tid,'Title':tid,'Result':'Investigate','Tag':[tag], 'Control':[],'ResultDetail':{'TestResult':'synthetic-sensitive-detail'}})
-    packs=[{'Id':'synthetic.'+code,'Code':code,'Version':version,'Status':'Ready'} for code,version in c['baseline']['packs'].items()]
+    packs=[{'Id':{'CHFINMA':'ekston.ch-finma','CHIKT':'ekston.ch-ikt-minimalstandard','CHBUND':'ekston.ch-bund'}[code],'Code':code,'Version':version,'Status':'Ready'} for code,version in c['candidatePacks'].items()]
     report={'TenantId':'fictional-rc5','ExecutedAt':'2026-12-16T10:00:00Z','SchemaVersion':'2.1','CatalogVersion':'3.0.0','Tests':rows,'Packs':packs}
     # Exercise the visible label as a real user would; hidden input must not intercept neighbours.
     with page.expect_file_chooser() as chooser:
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     state['records']['CHIKT.REV.07']['evidenceSignature']='old-v0.3-signature'
     for t in state['runs'][0]['tests']:t.pop('tags',None)
     page.get_by_role('button',name='New',exact=True).click()
-    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.2.',exact=False).wait_for()
+    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.3.',exact=False).wait_for()
     page.get_by_role('textbox',name='Search').fill('actual encryption')
     assert 'Technical evidence changed' in page.locator('tbody').inner_text()
     assert 'Closed' in page.locator('tbody').inner_text()
@@ -64,7 +64,7 @@ with sync_playwright() as pw:
     page.get_by_role('textbox',name='Search').fill('Indicator')
     assert page.locator('tbody tr').count()==6
     page.get_by_role('button',name='Run history').click()
-    assert all(v in page.locator('#content').inner_text() for v in c['baseline']['packs'].values())
+    assert all(v in page.locator('#content').inner_text() for v in c['candidatePacks'].values())
     # Migrate the prior catalogue with old passes for both revised predicates.
     prior=save()
     prior['catalogueVersion']='0.4.1'
@@ -72,11 +72,11 @@ with sync_playwright() as pw:
         if t['id'] in ('MP.CHFINMA.1007','MP.CHFINMA.1010'):t['result']='Passed'
     for pack in prior['runs'][0]['packs']:
         if pack['code']=='CHFINMA':pack['version']='0.2.2-rc.3'
-    for old_version in ('0.4.0','0.4.1'):
+    for old_version in ('0.4.0','0.4.1','0.4.2'):
         prior['catalogueVersion']=old_version
         page.get_by_role('button',name='New',exact=True).click()
         upload('projectFile',prior)
-        page.get_by_text(f'Project migrated from catalogue {old_version} to 0.4.2.',exact=False).wait_for()
+        page.get_by_text(f'Project migrated from catalogue {old_version} to 0.4.3.',exact=False).wait_for()
         assert save()['records']['CHIKT.REV.07']['owner']=='Endpoint team'
     page.get_by_role('button',name='Evidence & decisions').click()
     page.get_by_role('textbox',name='Search').fill('Are external collaborators confined')
@@ -87,11 +87,30 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Close',exact=True).click()
     page.get_by_role('textbox',name='Search').fill('Review legacy, device-code')
     assert 'not evidence of the revised predicate' in page.locator('tbody').inner_text()
+    # A later run without FINMA must retain the warning for last-observed old passes,
+    # including CSV export; never use the most recent run's pack metadata for these rows.
+    upload('reportFile',{**report,'ExecutedAt':'2026-12-16T10:05:00Z','Tests':[rows[0]],'Packs':[]})
+    page.get_by_text('Imported 1 uniquely identifiable test rows.',exact=False).wait_for()
+    page.get_by_role('button',name='Technical findings').click()
+    for tid in ('MP.CHFINMA.1007','MP.CHFINMA.1010'):
+        page.get_by_role('textbox',name='Search').fill(tid)
+        body=page.locator('tbody').inner_text()
+        assert 'Not observed (last: Passed)' in body and 'not evidence of the revised predicate' in body,body
+        with page.expect_download() as d:page.get_by_role('button',name='Export CSV',exact=True).click()
+        assert 'not evidence of the revised predicate' in Path(d.value.path()).read_text()
+    page.get_by_role('button',name='Evidence & decisions').click()
     # Missing pack provenance is also inconclusive.
     upload('reportFile',{**report,'ExecutedAt':'2026-12-16T10:15:00Z','Packs':[]})
     page.get_by_text('Imported 44 uniquely identifiable test rows.',exact=False).wait_for()
     page.get_by_role('textbox',name='Search').fill('Review legacy, device-code')
     assert 'not evidence of the revised predicate' in page.locator('tbody').inner_text()
+    # Correct release string alone is insufficient: require exact ID, code and Ready status.
+    for i,overrides in enumerate(({'Status':'Blocked'},{'Id':'foreign.ch-finma'},{'Code':'chfinma'})):
+        altered=[{**x,**(overrides if x['Code']=='CHFINMA' else {})} for x in packs]
+        upload('reportFile',{**report,'ExecutedAt':f'2026-12-16T10:{20+i}:00Z','Packs':altered})
+        page.get_by_text('Imported 44 uniquely identifiable test rows.',exact=False).wait_for()
+        page.get_by_role('textbox',name='Search').fill('Review legacy, device-code')
+        assert 'not evidence of the revised predicate' in page.locator('tbody').inner_text()
     # Import the current version with both Investigate.
     revised={**report,'ExecutedAt':'2026-12-16T10:30:00Z','Packs':packs}
     upload('reportFile',revised)

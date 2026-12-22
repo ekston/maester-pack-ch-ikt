@@ -12,7 +12,7 @@
 - [ASD ISM-0861 rev. 3 (September 2022; December 2026 edition)](https://www.cyber.gov.au/ism/2026-12/guidelines-for-email): Recommends DKIM signing for outbound email from organisational domains, including subdomains.
 - [ASD ISM-0861 rev. 3 (September 2022; December 2022 edition)](https://www.cyber.gov.au/sites/default/files/2023-09/information_security_manual_december_2022.pdf#page=123): Historical edition confirms the outbound DKIM recommendation before the cited CISA revision.
 - [UK NCSC Create and manage a DKIM record (7 October 2019)](https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing/configure-anti-spoofing-controls-/create-and-manage-a-dkim-record): Recommends DKIM for sending domains and recognises gateway signing.
-- [Swiss NCSC Week 17: Ongoing CEO scams targeting Swiss communes (29 April 2025)](https://www.bacs.admin.ch/en/25w17-en): Incident-driven recommendation for sender verification including SPF, DKIM and DMARC; not proof of exact Exchange predicate alignment.
+- [Swiss NCSC Week 17: Ongoing CEO scams targeting Swiss communes (29 April 2025)](https://www.bacs.admin.ch/en/25w17-en): Context only: sender verification mentions SPF, DKIM and DMARC; does not specifically recommend outbound DKIM signing.
 
 Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Both sources cite NIST SP 800-177 Revision 1; potential common lineage must be reviewed. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
 

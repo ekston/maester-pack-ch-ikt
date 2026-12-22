@@ -1,3 +1,10 @@
+## 0.2.2-rc.5 (2026-12-22) — unpublished corrective candidate
+
+- Recognise the documented Graph authentication-strength annotation, while retaining checks for real grants and unknown populated scope fields.
+- Clarify combined registration policies and emergency exclusions; do not remove safeguards to force a pass.
+- Preserve the 1007 inferred predicate, identify optional direct native OneDrive evidence, and clarify source limitations.
+- No new service, permission, regulatory claim or admission. Fresh digest validation required.
+
 ## 0.2.2-rc.4 (2026-12-22) — unpublished owner-review candidate
 
 - Incorporate eleven scoped owner decisions and additional corroborating or historical sources, without promoting admission status.

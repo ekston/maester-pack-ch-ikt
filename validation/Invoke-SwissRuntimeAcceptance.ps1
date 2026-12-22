@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 $spec = @(
     @{ Code='CHIKT'; Id='ekston.ch-ikt-minimalstandard'; Version='0.1.2-rc.6'; Folder='maester-pack-ch-ikt'; Count=26 },
     @{ Code='CHBUND'; Id='ekston.ch-bund'; Version='0.1.2-rc.4'; Folder='maester-pack-ch-bund'; Count=7 },
-    @{ Code='CHFINMA'; Id='ekston.ch-finma'; Version='0.2.2-rc.4'; Folder='maester-pack-ch-finma'; Count=11 }
+    @{ Code='CHFINMA'; Id='ekston.ch-finma'; Version='0.2.2-rc.5'; Folder='maester-pack-ch-finma'; Count=11 }
 )
 $statuses = @('Passed','Failed','Investigate','Skipped','NotRun','Error')
 $version = '3.0.0'

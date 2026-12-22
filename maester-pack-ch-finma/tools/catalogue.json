@@ -38,7 +38,7 @@
       "scope": "Entra ID highly privileged roles and Conditional Access policy as evaluated by the underlying CISA check.",
       "limitation": "Does not establish complete effective policy coverage, actual authentication events, workload identity protection, the complete privileged population, or protection of critical data outside the tenant. The native strength display-name discrepancy remains a technical validation gate; verify the documented built-in ID and a positive path.",
       "alternative": "Evaluate equivalent phishing-resistant controls, emergency-access arrangements and federated authentication assurance; verify sign-in outcomes and exclusions.",
-      "action": "In Entra Conditional Access, stage a policy requiring phishing-resistant authentication strength for the applicable privileged roles and resources. Validate role coverage, exclusions, credential enrolment, recovery and report-only sign-in results before enforcement.",
+      "action": "In Entra Conditional Access, stage a policy requiring phishing-resistant authentication strength for the applicable privileged roles and resources. Validate role coverage, exclusions, credential enrolment, recovery and report-only sign-in results before enforcement. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead.",
       "origin": "derived-reference-ambition",
       "evidence": "partial",
       "admission": "provisional",
@@ -109,7 +109,7 @@
       "scope": "Entra ID user sign-ins to cloud resources, within the legacy-client policy predicate of the built-in check.",
       "limitation": "Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions. Separate protocol-specific settings, such as SMTP AUTH, are not assessed by this CA predicate. Legacy authentication is not synonymous with older protocols using modern authentication.",
       "alternative": "Review protocol-specific blocks, federation controls and approved temporary migration exceptions; validate effective protection with sign-in logs.",
-      "action": "Inventory legacy clients using sign-in data, migrate them to modern authentication, test a legacy-client block in report-only mode, and enforce after validating dependencies and recovery access.",
+      "action": "Inventory legacy clients using sign-in data, migrate them to modern authentication, test a legacy-client block in report-only mode, and enforce after validating dependencies and recovery access. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead.",
       "origin": "derived-reference-ambition",
       "evidence": "partial",
       "admission": "provisional",
@@ -124,7 +124,7 @@
           "issuer": "ASD",
           "id": "ISM-1919 rev. 1 (September 2026)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
-          "support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services."
+          "support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services. The control first appeared in June 2024 according to the independent review of OSCAL history."
         },
         {
           "issuer": "UK NCSC",
@@ -259,7 +259,7 @@
           "issuer": "ASD",
           "id": "Blueprint for Secure Cloud — Audit policies (accessed 22 December 2026)",
           "url": "https://blueprint.asd.gov.au/configuration/purview/audit/audit-policies/",
-          "support": "Directs administrators to enable auditing before configuring audit policies; retention choices are outside this predicate."
+          "support": "Implementation/design example, not a second normative recommendation: Directs administrators to enable auditing before configuring audit policies; retention choices are outside this predicate."
         }
       ],
       "rationale": "Without audit ingestion, activity evidence for detection and response may be unavailable.",
@@ -318,7 +318,7 @@
           "issuer": "ASD",
           "id": "Blueprint for Secure Cloud — Remote domains (accessed 22 December 2026)",
           "url": "https://blueprint.asd.gov.au/configuration/exchange-online/mail-flow/remote-domains/",
-          "support": "Disables automatic forwarding on the default wildcard remote domain; does not establish that every specific-domain exception must be disabled."
+          "support": "Implementation/design example, not a second normative recommendation: Disables automatic forwarding on the default wildcard remote domain; does not establish that every specific-domain exception must be disabled."
         }
       ],
       "rationale": "Automatic forwarding can persist after account compromise and disclose confidential correspondence.",
@@ -379,16 +379,16 @@
           "issuer": "ASD",
           "id": "Blueprint for Secure Cloud — SharePoint sharing design (accessed 22 December 2026)",
           "url": "https://blueprint.asd.gov.au/design/shared-services/sharepoint-online/sharing/",
-          "support": "Cloud-native design allows new and existing authenticated guests with domain restrictions, excluding anonymous sharing."
+          "support": "Implementation/design example, not a second normative recommendation: Cloud-native design allows new and existing authenticated guests with domain restrictions, excluding anonymous sharing. The reviewed design page also states an internal-only headline decision; the cloud-native table permits new/existing authenticated guests with domain restrictions. This inconsistency prevents treating it as a single unambiguous threshold."
         },
         {
           "issuer": "ASD",
           "id": "Blueprint for Secure Cloud — Sharing configuration (accessed 22 December 2026)",
           "url": "https://blueprint.asd.gov.au/configuration/sharepoint-online/policies/sharing/",
-          "support": "As-built configuration specifies internal-only sharing, a stricter option. Domain restrictions are not part of this predicate."
+          "support": "Implementation/design example, not a second normative recommendation: As-built configuration specifies internal-only sharing, a stricter option. Domain restrictions are not part of this predicate."
         }
       ],
-      "rationale": "Anonymous links weaken accountability and can be forwarded to unintended recipients.",
+      "rationale": "Anonymous links weaken accountability and can be forwarded to unintended recipients. The no-Anyone threshold is a derived minimum floor shared by the stricter configurations, not endorsement of every authenticated-external-sharing option.",
       "scope": "SharePoint tenant sharing ceiling, read directly via Microsoft Graph v1.0 /admin/sharepoint/settings. Allows authenticated new guests under the common minimum.",
       "limitation": "Does not inspect individual sites, existing links, recipient authorisation, guest lifecycle, Teams shared channels, or sensitive-data protection. CISA is stricter than this common minimum. Missing or unrecognised values are skipped, not a pass. A tenant allowing authenticated new guests can match this observation while not meeting the stricter CISA recommendation.",
       "alternative": "For sensitive sites consider existing-guests-only or internal-only, with controlled provisioning and explicit exception paths. Review business need for anonymous publishing outside sensitive collaboration.",
@@ -408,7 +408,7 @@
       "key": "OD-SHARING",
       "fn": "OneDriveSharing",
       "title": "Prefer internal-only OneDrive sharing (hybrid evidence)",
-      "check": "CISA.MS.SHAREPOINT.1.2",
+      "check": "CIS.M365.7.2.4",
       "product": "sharepoint",
       "feature": "external-sharing",
       "area": "external-access",
@@ -446,20 +446,20 @@
           "issuer": "ASD",
           "id": "Blueprint for Secure Cloud — OneDrive sharing (accessed 22 December 2026)",
           "url": "https://blueprint.asd.gov.au/design/shared-services/onedrive/sharing/",
-          "support": "Recommends internal-only OneDrive, distinguishing personal storage from collaboration."
+          "support": "Implementation/design example, not a second normative recommendation: Recommends internal-only OneDrive, distinguishing personal storage from collaboration."
         },
         {
           "issuer": "Government of Canada",
           "id": "Security Playbook for Microsoft 365 §2.3.4 (accessed 22 December 2026)",
           "url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/cloud-services/security-playbook-microsoft-365.html",
-          "support": "Recommends restricting OneDrive sharing to internal users; references CIS, so do not count this as independent development without lineage review."
+          "support": "Recommends restricting OneDrive sharing to internal users; references CIS, so do not count this as independent development without lineage review. Independent reviews did not locate an explicit §7.2.4 citation in the extracted reference list; treat CIS and Canada as potentially common lineage."
         }
       ],
       "rationale": "Personal workspaces and governed collaboration spaces have different risk profiles. Restrict external sharing from OneDrive by default and route legitimate external collaboration through governed SharePoint and Teams.",
-      "scope": "OneDrive internal-only reference ambition. Graph reads the SharePoint tenant ceiling as an inferred upper bound; only disabled establishes an internal-only OneDrive ceiling. More-permissive SharePoint settings require direct manual OneDrive evidence.",
-      "limitation": "The separate OneDrive setting is not read. Existing-guests-only, new/existing-guests and Anyone SharePoint ceilings leave OneDrive unknown; Investigate is unresolved evidence, not a detected OneDrive deviation. Missing or unrecognised Graph values are skipped. Does not establish actual file access, links, guest lifecycle, data classification or DLP. CISA permits existing guests; CIS L2, ASD and Canada support the stricter selected ambition; independent review remains open.",
+      "scope": "OneDrive internal-only reference ambition. Graph reads the SharePoint tenant ceiling as an inferred upper bound; only disabled establishes an internal-only OneDrive ceiling. More-permissive SharePoint settings require direct manual OneDrive evidence. Where SharePoint supports governed external collaboration, this inference will normally remain Investigate even if OneDrive is internal-only.",
+      "limitation": "The separate OneDrive setting is not read. Existing-guests-only, new/existing-guests and Anyone SharePoint ceilings leave OneDrive unknown; Investigate is unresolved evidence, not a detected OneDrive deviation. Missing or unrecognised Graph values are skipped. Does not establish actual file access, links, guest lifecycle, data classification or DLP. CISA permits existing guests; CIS L2, ASD and Canada support the stricter selected ambition; independent review remains open. ASD OneDrive guidance is internal-only; its SharePoint design page contains conflicting internal-only and restricted-guest examples. Treat these as implementation/design context rather than a second normative recommendation.",
       "alternative": "Document justified OneDrive external-sharing exceptions, risk assessment, ownership and equivalent protections. Preserve governed external collaboration in SharePoint and Teams; do not restrict SharePoint solely to produce a pass.",
-      "action": "Obtain the direct OneDrive slider in SharePoint Admin Center > Policies > Sharing (or separately validated authorised read-only direct property) if inference is inconclusive. Record value, collection date, scope and evidence reference in the hybrid Workbench review. Internal-only supports the ambition; more-permissive direct evidence requires exception review. Never overwrite the imported technical verdict.",
+      "action": "Obtain the direct OneDrive slider in SharePoint Admin Center > Policies > Sharing (or separately validated authorised read-only direct property) if inference is inconclusive. Record value, collection date, scope and evidence reference in the hybrid Workbench review. Internal-only supports the ambition; more-permissive direct evidence requires exception review. Never overwrite the imported technical verdict. If a separately authorised SharePoint Online connection is already available, prefer direct OneDriveSharingCapability evidence from the native Maester CIS.M365.7.2.4 check (Disabled), or the admin-centre setting; the pack neither connects to SharePoint Online nor requests new permissions.",
       "category": "External collaboration",
       "origin": "derived-reference-ambition",
       "evidence": "indicator",
@@ -520,7 +520,7 @@
           "issuer": "ASD",
           "id": "Blueprint for Secure Cloud — User consent settings (accessed 22 December 2026)",
           "url": "https://blueprint.asd.gov.au/configuration/entra-id/applications/enterprise-applications/consent-and-permissions/user-consent-settings/",
-          "support": "Configures no user consent. Reinforces ASD implementation alignment, not a distinct independent publisher."
+          "support": "Implementation/design example, not a second normative recommendation: Configures no user consent. Reinforces ASD implementation alignment, not a distinct independent publisher."
         }
       ],
       "rationale": "A malicious delegated consent grant can persist beyond the original user authentication event and expose data.",
@@ -587,7 +587,7 @@
       "scope": "Native CIS predicate requires at least one enabled Conditional Access policy covering the evaluated user/resource scope, targeting device-code flow and blocking access.",
       "limitation": "A match is configuration evidence, not proof of effective enforcement or no device-code sign-ins. The native predicate is more restrictive than scoped exception approaches. Review exclusions, actual sign-in events and policy evaluation; no assertion about workload identities. The guard does not establish that an exception meets both ASD conditions (authorised users and managed devices).",
       "alternative": "Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring. Retain documented Teams rooms/shared devices, registration and CLI workflows where needed; review authorised identity, device, resource/network restrictions and sign-in monitoring.",
-      "action": "Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change."
+      "action": "Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead."
     },
     {
       "origin": "derived-reference-ambition",
@@ -646,7 +646,7 @@
           "issuer": "ASD",
           "id": "Blueprint for Secure Cloud — Register security info with strong auth (accessed 22 December 2026)",
           "url": "https://blueprint.asd.gov.au/configuration/entra-id/protection/conditional-access/policies/register-security-info/",
-          "support": "Illustrates phishing-resistant authentication and TAP authentication strength with defined exclusions instead of mandatory device grant; alternative requires review."
+          "support": "Implementation/design example, not a second normative recommendation: Illustrates phishing-resistant authentication and TAP authentication strength with defined exclusions instead of mandatory device grant; alternative requires review."
         },
         {
           "issuer": "NIST",
@@ -657,9 +657,9 @@
       ],
       "rationale": "Unauthorised registration of new authentication methods can preserve access after credential compromise. Use trusted, controlled enrolment and recovery workflows.",
       "scope": "Guarded native CIS managed-device reference implementation: enabled broad all-user Register security information CA, compliant-device grant alone or compliant device OR hybrid-joined device. Other grant paths and onboarding/recovery alternatives require separate manual evidence. Hybrid join alone does not establish compliance.",
-      "limitation": "The observed configuration is not proof of actual enrolment coverage, device trustworthiness, approved identity proofing, helpdesk recovery, absence of malicious registration or effective policy evaluation. Unsupported or bypass-capable alternative grants and narrowing conditions require Investigate. A stronger AND policy or a legitimate alternative can fail the native comparison. ASD scope is sensitive data; all-user setting is a conservative reference. Verify actual onboarding impact, including expansion to Windows Hello for Business and macOS Platform SSO; TAP does not satisfy compliant-device grant itself.",
-      "alternative": "Review controlled strong authentication, identity-verified and scoped/time-limited Temporary Access Pass, supervised first enrolment, guest and recovery workflows. Verify strength combinations, issuance, identity proofing, scope, exclusions, monitoring and recovery outcomes; record evidence and rationale separately from the automated verdict.",
-      "action": "Map registration and recovery journeys; validate CA user-action policy scope and complete grant semantics. Pilot onboarding of new/replacement/guest devices and emergency recovery. Review registration events and record direct evidence and approved exceptions in the hybrid Workbench review. See https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration for implementation and rollout details."
+      "limitation": "The observed configuration is not proof of actual enrolment coverage, device trustworthiness, approved identity proofing, helpdesk recovery, absence of malicious registration or effective policy evaluation. Unsupported or bypass-capable alternative grants and narrowing conditions require Investigate. A stronger AND policy or a legitimate alternative can fail the native comparison. ASD scope is sensitive data; all-user setting is a conservative reference. Verify actual onboarding impact, including expansion to Windows Hello for Business and macOS Platform SSO; TAP does not satisfy compliant-device grant itself. Multiple enabled registration policies and exclusions remain Investigate intentionally: additional policies may strengthen protection and the guard is not an effective-policy simulator. Pilot new devices before enforcement; compliance may not yet be established during first enrolment.",
+      "alternative": "Review controlled strong authentication, identity-verified and scoped/time-limited Temporary Access Pass, supervised first enrolment, guest and recovery workflows. Verify strength combinations, issuance, identity proofing, scope, exclusions, monitoring and recovery outcomes; record evidence and rationale separately from the automated verdict. Assess guest onboarding separately; TAP cannot be assumed to be available for guests.",
+      "action": "Map registration and recovery journeys; validate CA user-action policy scope and complete grant semantics. Pilot onboarding of new/replacement/guest devices and emergency recovery. Review registration events and record direct evidence and approved exceptions in the hybrid Workbench review. See https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration for implementation and rollout details. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead."
     },
     {
       "origin": "derived-reference-ambition",
@@ -724,7 +724,7 @@
           "issuer": "Swiss NCSC",
           "id": "Week 17: Ongoing CEO scams targeting Swiss communes (29 April 2025)",
           "url": "https://www.bacs.admin.ch/en/25w17-en",
-          "support": "Incident-driven recommendation for sender verification including SPF, DKIM and DMARC; not proof of exact Exchange predicate alignment."
+          "support": "Context only: sender verification mentions SPF, DKIM and DMARC; does not specifically recommend outbound DKIM signing."
         }
       ],
       "rationale": "Domain-aligned email authentication reduces sender impersonation risk.",

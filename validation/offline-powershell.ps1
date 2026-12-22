@@ -265,7 +265,16 @@ Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Compliant-device
 if ($script:detail.Result -notmatch 'hybrid join alone does not demonstrate compliance') { throw 'Registration pass omitted caveat' }
 $script:caPolicies[0].grantControls.builtInControls=@('compliantDevice','domainJoinedDevice')
 Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Compliant or hybrid-joined'
-foreach ($case in @('termsOfUse','customAuthenticationFactors','authenticationStrength','futureGrant','extraBuiltIn','duplicate','malformed','missing','narrowed','exclude','appFilter','wrongAction','reportOnly','strongerAnd','strongAuthOnly','unknownCondition','wrongUser')) {
+# Documented Graph beta metadata is not an alternate grant. Exercise dictionary and JSON-object forms.
+$script:caPolicies=@(New-RegistrationPolicy)
+$script:caPolicies[0].grantControls['authenticationStrength@odata.context']='https://graph.microsoft.com/beta/$metadata#synthetic'
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Graph-shaped compliant-device policy'
+$script:caPolicies=@(($script:caPolicies[0] | ConvertTo-Json -Depth 20 | ConvertFrom-Json))
+$script:caPolicies[0].grantControls.builtInControls=@('compliantDevice','domainJoinedDevice')
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Graph-shaped compliant-or-hybrid policy'
+$script:caPolicies[0].grantControls.authenticationStrength=@{id='synthetic'}
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Annotation must not mask a populated strength'
+foreach ($case in @('termsOfUse','customAuthenticationFactors','authenticationStrength','futureGrant','extraBuiltIn','duplicate','malformed','missing','narrowed','exclude','appFilter','wrongAction','reportOnly','strongerAnd','strongAuthOnly','unknownCondition','unknownUserScope','unknownAppScope','unknownPolicy','unknownAnnotation','clientAppTypesNull','servicePrincipalRisk','wrongUser')) {
     $script:caPolicies=@(New-RegistrationPolicy)
     $policy=$script:caPolicies[0]
     switch ($case) {
@@ -285,11 +294,24 @@ foreach ($case in @('termsOfUse','customAuthenticationFactors','authenticationSt
         'strongerAnd' {$policy.grantControls.operator='AND';$policy.grantControls.builtInControls=@('compliantDevice','mfa')}
         'strongAuthOnly' {$policy.grantControls.builtInControls=@();$policy.grantControls.authenticationStrength=@{id='synthetic'}}
         'unknownCondition' {$policy.conditions.futureCondition=@{scope='synthetic'}}
+        'unknownUserScope' {$policy.conditions.users.excludeFuturePrincipals=@('synthetic')}
+        'unknownAppScope' {$policy.conditions.applications.futureFilter=@{mode='exclude'}}
+        'unknownPolicy' {$policy | Add-Member -NotePropertyName futurePolicyScope -NotePropertyValue @{scope='synthetic'}}
+        'unknownAnnotation' {$policy.grantControls['futureGrant@odata.context']='synthetic'}
+        'clientAppTypesNull' {$policy.conditions.clientAppTypes=$null}
+        'servicePrincipalRisk' {$policy.conditions.servicePrincipalRiskLevels=@('high')}
         'wrongUser' {$policy.conditions.users.includeUsers=@('synthetic')}
     }
     Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null "Registration $case must not pass"
     Assert-Equal $script:detail.Investigate $true "Registration $case review flag"
 }
+$script:caPolicies=@((New-RegistrationPolicy),(New-RegistrationPolicy))
+$script:caPolicies[1].id='registration2'
+$script:caPolicies[1].grantControls.builtInControls=@('mfa')
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Additional registration policy requires combined-design review'
+if ($script:detail.Result -notmatch 'additional policies may strengthen protection') { throw 'Multiple registration policies misreported' }
+$script:caPolicies[1].state='disabled'
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Disabled additional registration policy does not block comparison'
 $script:caPolicies=@()
 Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Missing registration inventory'
 $script:chiktRows[$regId]=@(New-SyntheticChiktRow -Id $regId -Result Failed)

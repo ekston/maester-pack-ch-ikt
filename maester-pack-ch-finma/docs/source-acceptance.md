@@ -35,3 +35,9 @@ For each row, independent reviewer records source edition and clause, whether gu
 Unexercised CH-IKT predicates: 1010 requires an approved inactivity threshold; 1017 requires applicable feature-update policies; 1023/1024 require applicable endpoint policies and devices; 1025/1026 require authorised SecurityCompliance access. Do not create or weaken tenant controls merely to force a verdict. Use synthetic fixtures or a suitable disposable environment, record applicability and retain skip semantics.
 
 No raw tenant report, customer details or tenant identifiers are included.
+
+## Targeted review reconciliation (22 December 2026)
+
+Three AI-assisted reviews of f0f49f5 confirm the cited margin locators with visual review by two reviewers; category carve-outs were checked by those reviewers against printed or extracted circular text, not reverified by the maintainer. ASD Blueprint configuration pages are implementation examples, not separate normative recommendations. For 1006, the reviewed design page has contradictory internal-only and restricted guest-sharing statements; the selected no-Anyone floor is derived from stricter examples. For 1007, CIS.M365.7.2.4 is the preferred comparison/direct evidence route, not a new service dependency. Canada points to CIS; its exact clause citation remains unresolved. Swiss NCSC on 1011 is context, not specific outbound-signing support. No licensed CIS inspection took place in these reviews. Keep the six provisional/five unadmitted classifications; see [reconciliation](../../validation/finma-owner-batch-review-reconciliation-2026-12-22.md).
+
+The owner approved the [auditable recommendation-level lineage rule](../../APPROACH.md#recommendation-level-corroboration-owner-decision-22-december-2026) on 22 December 2026. This supersedes proof of independent development, not the substantive two-source, scope, evidence and human-review gates. No row is promoted by this change.

@@ -1,6 +1,6 @@
 # CH-FINMA — Swiss financial-sector M365 reference hardening
 
-Unpublished release candidate 0.2.2-rc.4. An independent community project, not made, reviewed or endorsed by FINMA. It is not a FINMA compliance benchmark.
+Unpublished corrective release candidate 0.2.2-rc.5. An independent community project, not made, reviewed or endorsed by FINMA. It is not a FINMA compliance benchmark.
 
 The pack helps architects identify hardening opportunities and discuss potential blind spots. It presents six provisional reference ambitions and five unadmitted evidence leads informed by FINMA Circular 2023/1, Operational risks and resilience – banks. Confirm entity scope (including securities firms and other specified entities), not all FINMA-supervised institutions. The leads are excluded from the reference framework because corroboration is unresolved. The control catalogue records which parts of the sources support each assertion, scope, alternatives and limitations. No claim is made about compliance with the circular or the prevalence of these settings among Swiss peers.
 
@@ -36,3 +36,7 @@ The five evidence leads retain IDs for continuity; compare predicates by pack ve
 ## Owner-review RC4
 
 All eleven owner decisions are recorded in the [review ledger](../validation/finma-owner-admission-review.md). 1007 and 1010 have revised hybrid evidence paths. Trusted registration uses the guarded native managed-device comparison; strong-authentication, controlled TAP and recovery alternatives require manual evidence. Existing classifications remain six provisional and five unadmitted. Independent lineage, full predicate coverage and fresh installed digest acceptance remain required. No tenant write, new permissions or publication.
+
+## Corrective RC5
+
+Three AI-assisted delta reviews corroborated the 1010 Graph metadata and unknown-scope defects. The guard recognises the documented annotation without accepting arbitrary alternate grants or populated unknown nested scope metadata. The 1007 local upper-bound predicate and all permissions are unchanged; native CIS.M365.7.2.4 is a separate, optional direct evidence route. Existing classifications remain six provisional and five unadmitted; no human independent admission or licensed CIS confirmation is claimed. See the [reconciliation](../validation/finma-owner-batch-review-reconciliation-2026-12-22.md). Fresh candidate acceptance required.

@@ -4,7 +4,7 @@
   "Guid": "efc66031-3b5a-4bda-a830-e6cac792cf1a",
   "Name": "FINMA Circular 2023/1 — M365 reference hardening (preview)",
   "Description": "Six provisional reference ambitions and five unadmitted evidence leads. Informed by FINMA Circular 2023/1 (banks and other entities within scope); not a FINMA compliance benchmark or endorsement.",
-  "Version": "0.2.2-rc.4",
+  "Version": "0.2.2-rc.5",
   "Publisher": "ekston",
   "License": "MIT",
   "Homepage": "https://github.com/ekston/maester-pack-ch-ikt",

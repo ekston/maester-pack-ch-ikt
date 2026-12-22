@@ -22,7 +22,7 @@ Separate authoritative publishers; recommendation-level independence and exact p
 
 #### Remediation action
 
-Review the finding with the control owner before any change. Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change. Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring. Retain documented Teams rooms/shared devices, registration and CLI workflows where needed; review authorised identity, device, resource/network restrictions and sign-in monitoring.
+Review the finding with the control owner before any change. Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead. Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring. Retain documented Teams rooms/shared devices, registration and CLI workflows where needed; review authorised identity, device, resource/network restrictions and sign-in monitoring.
 
 #### Related links
 

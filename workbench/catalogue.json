@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "items": [
     {
       "id": "CHFINMA.LOG.01",
@@ -150,7 +150,7 @@
       "topic": "External collaboration",
       "title": "Are external collaborators confined to the intended resources?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, the reference ambition is internal-only OneDrive and governed external collaboration in SharePoint/Teams. A SharePoint internal-only ceiling supplies inferred evidence only; otherwise obtain the direct OneDrive slider (SharePoint Admin Center > Policies > Sharing) or authorised validated read-only direct setting. Record actual value, evidence reference, date and scope separately from the imported verdict. Do not restrict SharePoint to obtain a pass.",
+      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, the reference ambition is internal-only OneDrive and governed external collaboration in SharePoint/Teams. A SharePoint internal-only ceiling supplies inferred evidence only; otherwise obtain the direct OneDrive slider (SharePoint Admin Center > Policies > Sharing) or authorised validated read-only direct setting. Record actual value, evidence reference, date and scope separately from the imported verdict. Do not restrict SharePoint to obtain a pass. Governed SharePoint collaboration normally leaves the inferred 1007 verdict Investigate. Prefer separately authorised native CIS.M365.7.2.4 direct OneDrive result when available (no new pack dependency).",
       "ownerHint": "M365 platform",
       "tests": [
         "MP.CHFINMA.1005",
@@ -762,7 +762,7 @@
       "topic": "Provisional reference ambitions",
       "title": "Review legacy, device-code and registration authentication paths",
       "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
-      "evidence": "Effective Conditional Access and user/app scope, exclusions, device-code use cases, security-information registration flows and alternative controls. For 1010, record actual registration policy user-action scope, full grant combinations (including OR alternatives), exclusions and sign-in/registration evidence. A matched compliant-device OR hybrid-join configuration is only a reference; hybrid join alone does not prove compliance. Review alternative strong authentication, identity-verified scoped/time-limited Temporary Access Pass issuance, supervised first enrolment, new/replacement/guest devices, recovery and monitoring. Document scope, evidence references/date and rationale for approved alternatives; keep imported verdict unchanged. For 1009 record actual device-code use, authorised identities/devices, resource or network restrictions and monitoring.",
+      "evidence": "Effective Conditional Access and user/app scope, exclusions, device-code use cases, security-information registration flows and alternative controls. For 1010, record actual registration policy user-action scope, full grant combinations (including OR alternatives), exclusions and sign-in/registration evidence. A matched compliant-device OR hybrid-join configuration is only a reference; hybrid join alone does not prove compliance. Review alternative strong authentication, identity-verified scoped/time-limited Temporary Access Pass issuance, supervised first enrolment, new/replacement/guest devices, recovery and monitoring. Document scope, evidence references/date and rationale for approved alternatives; keep imported verdict unchanged. For 1009 record actual device-code use, authorised identities/devices, resource or network restrictions and monitoring. Do not remove approved emergency access exclusions to obtain a pass. Additional registration policies may strengthen protection; review their combined effect. Guest onboarding and TAP limitations need separate evidence.",
       "ownerHint": "Identity security",
       "tests": [
         "MP.CHFINMA.1002",
@@ -799,13 +799,13 @@
   ],
   "baseline": {
     "maester": "3.0.0",
-    "commit": "7c7202e63f5fae29bbd04db1f399802dfdafa39a",
+    "commit": "f0f49f5bb5fd9bf7772d5679f3ff2195bfb55d3e",
     "packs": {
       "CHIKT": "0.1.2-rc.6",
       "CHBUND": "0.1.2-rc.4",
       "CHFINMA": "0.2.2-rc.4"
     },
-    "status": "Last installed-accepted source checkpoint; candidate pack versions below require fresh digest-based acceptance after owner-review changes."
+    "status": "Last installed-accepted RC4 checkpoint; corrective RC5 requires new digest-based validation."
   },
   "testMetadata": {
     "MP.CHIKT.1001": {
@@ -942,47 +942,52 @@
     },
     "MP.CHFINMA.1001": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1002": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1003": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1004": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1005": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1006": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1007": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1008": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1009": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1010": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     },
     "MP.CHFINMA.1011": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.4"
+      "version": "0.2.2-rc.5"
     }
+  },
+  "candidatePacks": {
+    "CHIKT": "0.1.2-rc.6",
+    "CHBUND": "0.1.2-rc.4",
+    "CHFINMA": "0.2.2-rc.5"
   }
 }

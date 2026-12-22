@@ -1,4 +1,4 @@
-# Maester Assurance Workbench — release candidate 0.6-rc.3
+# Maester Assurance Workbench — release candidate 0.6-rc.4
 
 A standalone, offline companion to the Swiss Maester packs. The workbench records the human side of assurance separately from automated evidence. Not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
@@ -75,3 +75,7 @@ The interface now opens with an explanation of the distinction between a configu
 ## 0.6-rc.3 — catalogue 0.4.2, FINMA owner review
 
 Retains 65 explicit review IDs and 44 technical IDs. CH-FINMA RC4 revises the 1007 OneDrive and 1010 trusted registration ambitions; direct evidence and alternative decisions are recorded separately using existing hybrid prompts. The older/unknown pack-version notice prevents historical passes being treated as evidence of the revised predicate. Project backups from 0.4.0 and 0.4.1 migrate without changing verdicts, notes, records or action states; the catalogue-version signature flags changed linked evidence. The baseline commit remains the last installed-accepted checkpoint (7c7202e); the candidate pack versions require fresh digest acceptance. Fresh browser tests and real-report acceptance remain gates. Naming and visual design remain provisional and have a separate review task.
+
+## 0.6-rc.4 — catalogue 0.4.3, corrective reviews
+
+Revised FINMA predicate warnings use the run that last observed each test, including stale verdicts and CSV exports, and require a single exact Ready CHFINMA pack identity and candidate version. The accepted RC4 baseline is distinct from candidate RC5 metadata. Project format, records, imported verdicts and stable IDs are unchanged; catalogue 0.4.2 is an explicitly supported migration source. All three browser-engine CI checks and local desktop acceptance require renewal.

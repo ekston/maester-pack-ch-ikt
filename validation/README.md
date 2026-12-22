@@ -63,3 +63,7 @@ The corrected 44-ID baseline at 04190ed completed without execution errors; the 
 ## 22 December FINMA owner-review candidate
 
 See [owner review](finma-owner-admission-review.md): 11/11 decisions recorded. RC4 implements 1007 internal-only OneDrive inference and 1010 guarded trusted registration, plus source/caveat and hybrid evidence updates. Retains all 44 IDs and all admission classifications. Catalogue 0.4.2 introduces a version warning for old/unknown reports of revised predicates and migrations from 0.4.0/0.4.1. Run structure, generation, PowerShell, native pack scan and all browser CI gates before fresh installed digest acceptance. Prior checkpoint 7c7202e is historical. Independent source admission and full predicate coverage remain open.
+
+## Corrective FINMA RC5
+
+After three targeted reviews of f0f49f5, see [reconciliation](finma-owner-batch-review-reconciliation-2026-12-22.md). The RC4 run and browser acceptance are historical; RC5 requires its own CI, native scan, installed acceptance and local browser check. Source admission is not closed.

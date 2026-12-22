@@ -12,7 +12,7 @@ SCRIPT = pathlib.Path(__file__).with_name("Invoke-SwissRuntimeAcceptance.ps1")
 SPEC = [
     ("CHIKT", "ekston.ch-ikt-minimalstandard", "0.1.2-rc.6", 26),
     ("CHBUND", "ekston.ch-bund", "0.1.2-rc.4", 7),
-    ("CHFINMA", "ekston.ch-finma", "0.2.2-rc.4", 11),
+    ("CHFINMA", "ekston.ch-finma", "0.2.2-rc.5", 11),
 ]
 PRIVATE = "DO-NOT-EXPORT-SYNTHETIC-PRIVATE-VALUE"
 meta = {"sourceCommit": "a" * 40, "maesterVersion": "3.0.0",

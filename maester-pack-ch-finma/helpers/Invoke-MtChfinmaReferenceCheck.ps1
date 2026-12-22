@@ -12,6 +12,7 @@ function Invoke-MtChfinmaReferenceCheck {
     switch ([string]$row.Result) {
         'Passed' {
             $scopeReview = Get-MtChfinmaReferenceScopeReview -Id $Id
+            if ($scopeReview -match 'exclusions') { $scopeReview += ' Do not remove approved emergency access exclusions to obtain a pass.' }
             if ($scopeReview) { Add-MtTestResultDetail -Result "$detail`n`nNative predicate matched, but scope guard requires review: $scopeReview" -Investigate; return $null }
             if ($Id -eq 'CIS.M365.5.2.2.10') {
                 $grantReview = Get-MtChfinmaRegistrationGrantReview

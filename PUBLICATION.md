@@ -10,7 +10,7 @@ This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It 
 |---|---|---|---:|
 | maester-pack-ch-ikt | CHIKT | 0.1.2-rc.6 | 26 |
 | maester-pack-ch-bund | CHBUND | 0.1.2-rc.4 | 7 |
-| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.4 | 11 |
+| maester-pack-ch-finma | CHFINMA | 0.2.2-rc.5 | 11 |
 
 Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares the guarded consent predicate with CH-FINMA 1008. CH-BUND and CH-IKT support selected, scoped technical evidence; CH-FINMA describes provisional reference ambitions. 44 test rows do not mean 44 distinct configuration observations or full coverage.
 
@@ -41,6 +41,10 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Fresh installed 44-ID digest acceptance: all three native scan digests matched; zero Error/NotRun at `f0f49f5`. [Runtime checkpoint](validation/runtime-acceptance-finma-owner-batch-2026-12-22.md).
 - [x] Workbench 0.6-rc.3 / catalogue 0.4.2 synthetic hybrid review and migration CI passed in all three browser engines.
 - [x] Scoped actual local report acceptance for catalogue 0.4.2: RC4 report imported; CHFINMA 1007 remains Investigate after manual evidence review; export/close/reopen/restore confirmed by operator. [Local acceptance record](validation/workbench-local-acceptance-rc4-2026-12-22.md).
+
+- [x] Three targeted FINMA owner-batch reviews received and reconciled; code and documentation corrections prepared, no admissions changed. [Reconciliation](validation/finma-owner-batch-review-reconciliation-2026-12-22.md).
+- [ ] Corrective RC5 / catalogue 0.4.3: all seven CI jobs, native scan digest, fresh installed runtime and scoped local desktop acceptance at the exact new candidate. RC4 acceptance is historical.
+- [ ] Independent human source admission under the owner-approved auditable lineage criterion, licensed CIS review and remaining positive paths. No stable release or index submission.
 
 ## Review / distribution sequence
 
