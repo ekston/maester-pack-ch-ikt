@@ -40,7 +40,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] RC4 owner-review batch candidate CI and native pack scan: all seven jobs passed at `f0f49f5`. [Offline checkpoint and exact digests](validation/finma-owner-batch-validation-2026-12-22.md).
 - [x] Fresh installed 44-ID digest acceptance: all three native scan digests matched; zero Error/NotRun at `f0f49f5`. [Runtime checkpoint](validation/runtime-acceptance-finma-owner-batch-2026-12-22.md).
 - [x] Workbench 0.6-rc.3 / catalogue 0.4.2 synthetic hybrid review and migration CI passed in all three browser engines.
-- [ ] Actual local report acceptance for catalogue 0.4.2. Prior 0.4.1 acceptance is historical.
+- [x] Scoped actual local report acceptance for catalogue 0.4.2: RC4 report imported; CHFINMA 1007 remains Investigate after manual evidence review; export/close/reopen/restore confirmed by operator. [Local acceptance record](validation/workbench-local-acceptance-rc4-2026-12-22.md).
 
 ## Review / distribution sequence
 
@@ -70,7 +70,7 @@ Step-by-step: [RUNBOOK.md](RUNBOOK.md).
 
 ## Workbench status (21 Dec 2026)
 
-0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. The 21 Dec scoped desktop check passed in actual Safari on a real report with save/reload and backup restore (runbook step 2). The corrected catalogue 0.4.1 passed browser CI, and on 22 Dec the operator confirmed the repeat local desktop acceptance, including close/reopen persistence and backup reopen. Actual older-project migration remains unverified (synthetic migration tested in CI). Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
+0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. The 21 Dec scoped desktop check passed in actual Safari on a real report with save/reload and backup restore (runbook step 2). The corrected catalogue 0.4.1 passed browser CI, and on 22 Dec the operator confirmed the repeat local desktop acceptance, including close/reopen persistence and backup reopen. RC4 / catalogue 0.4.2 also passed the scoped actual local hybrid evidence and project backup restore check. Actual older-project migration remains unverified (synthetic migration tested in CI). Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
 
 ## Independent review follow-up
 

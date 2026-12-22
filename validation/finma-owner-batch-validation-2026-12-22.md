@@ -23,10 +23,10 @@ Synthetic regression covers all four recognised SharePoint ceilings, missing/mal
 | CHBUND | 0.1.2-rc.4 | `sha256:8b495afbddf7ddd8bd0ba5044ed47f12b8bc0c6bb16c3819ee9bdf849cae4011` |
 | CHFINMA | 0.2.2-rc.4 | `sha256:0ea5fb4b5f69ded38bd0896b871f4537d5fc4bfcd0129c2ad0f14fe4f5a9f827` |
 
-The first two match the [previous installed-accepted checkpoint](runtime-acceptance-consolidated-2026-12-21.md); CHFINMA changed. The subsequent [installed runtime checkpoint](runtime-acceptance-finma-owner-batch-2026-12-22.md) confirms all three matching digests, 44 exact IDs, and no Error/NotRun. No target pass count. Use the pinned candidate commit above and the privacy-allowlisted helper in [RUNBOOK.md](../RUNBOOK.md). Share only reviewed acceptance-summary.json, not the raw report. Separately verify catalogue 0.4.2 actual local real-report import and export; save an older-project backup before migration. This is execution and evidence-handling validation, not a compliance finding.
+The first two match the [previous installed-accepted checkpoint](runtime-acceptance-consolidated-2026-12-21.md); CHFINMA changed. The subsequent [installed runtime checkpoint](runtime-acceptance-finma-owner-batch-2026-12-22.md) confirms all three matching digests, 44 exact IDs, and no Error/NotRun. No target pass count. Use the pinned candidate commit above and the privacy-allowlisted helper in [RUNBOOK.md](../RUNBOOK.md). Share only reviewed acceptance-summary.json, not the raw report. The subsequent [scoped actual local Workbench checkpoint](workbench-local-acceptance-rc4-2026-12-22.md) confirms report import, manual review separation and project backup restore; save an older-project backup before migration. This is execution and evidence-handling validation, not a compliance finding.
 
 ## Remaining gates
 
 - Independent source lineage, scope and licensed CIS verification, and targeted predicate review: [delta review brief](finma-owner-batch-review-brief.md).
-- Actual local Workbench acceptance; installed runtime passed, known unexercised predicates remain explicit.
+- Installed runtime and scoped actual local Workbench acceptance passed; known unexercised predicates and actual older-project migration remain explicit limitations.
 - Owner preview/release decision; stable admission and index listing not authorised. Workbench visual identity and naming remain provisional, tracked separately.
