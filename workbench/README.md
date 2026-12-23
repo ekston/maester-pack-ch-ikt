@@ -1,4 +1,4 @@
-# Maester Assurance Workbench — 0.7-preview.3
+# Maester Assurance Workbench — 0.7-preview.4
 
 A standalone, local companion to the Swiss Maester packs. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 

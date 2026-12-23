@@ -30,8 +30,24 @@ with sync_playwright() as pw:
     assert page.locator('#overviewQueue').is_visible()
     stats=page.locator('#stats').inner_text()
     assert 'Unassessed prompts' in stats and '0\nRecorded review actions open' in stats
-    page.get_by_role('button',name='Evidence & decisions',exact=True).click()
-    page.get_by_role('textbox',name='Search').fill('Are external collaborators confined')
+    nav=page.get_by_role('button',name='Evidence & decisions',exact=True)
+    nav.click()
+    # The active tab retains a dark background while hovered, rather than white-on-white.
+    nav.hover()
+    active=nav.evaluate("el=>({fg:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor})")
+    assert active=={'fg':'rgb(255, 255, 255)','bg':'rgb(62, 87, 113)'},active
+    # Review one item, scroll to its fields, then open a different item from the same list.
+    # A fresh review must start with its title/source and observations, not the previous form position.
+    search=page.get_by_role('textbox',name='Search')
+    search.fill('CHFINMA.LOG.0')
+    page.locator('[data-item-id="CHFINMA.LOG.02"]').click()
+    assert page.locator('#editor').evaluate("el=>{el.scrollTop=el.scrollHeight;return el.scrollTop}")>0
+    page.locator('[data-item-id="CHFINMA.LOG.04"]').click()
+    assert page.locator('#editContext').get_by_text('CHFINMA.LOG.04',exact=False).is_visible()
+    assert page.locator('#editor').evaluate('el=>el.scrollTop')==0
+    assert page.locator('#editTitle').evaluate('el=>el===document.activeElement')
+    page.get_by_role('button',name='Close',exact=True).click()
+    search.fill('Are external collaborators confined')
     page.get_by_role('button',name='Review',exact=True).click()
     assert page.locator('#editor').is_visible()
     assert page.locator('#content').is_visible()
@@ -47,6 +63,15 @@ with sync_playwright() as pw:
     assert_review_action_fits('.review-table')
     page.set_viewport_size({'width':1100,'height':900})
     assert_review_action_fits('.review-table')
+    # The imported verdict word remains whole at a narrow split-inspector width.
+    observation=page.locator('#editContext .obs-row .tag').filter(has_text='Investigate').first
+    assert observation.is_visible()
+    assert observation.evaluate('''el=>{
+        const styles=getComputedStyle(el), range=document.createRange();
+        range.selectNodeContents(el);
+        const rects=[...range.getClientRects()].filter(r=>r.width&&r.height);
+        return styles.whiteSpace==='nowrap'&&styles.flexShrink==='0'&&rects.length===1&&el.scrollWidth<=el.clientWidth+1;
+    }'''), 'Linked verdict label wrapped or overflowed'
     page.set_viewport_size({'width':1440,'height':900})
     assert 'direct OneDrive slider' in page.locator('#editContext').inner_text()
     assert 'Investigate' in page.locator('#editContext').inner_text()
@@ -181,4 +206,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     assert not [url for url in requests if url.startswith(('http:','https:'))],requests
     b.close()
-print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-filter selections / CSV / scope isolation / dropdown dismissal and geometry, non-wrapping Review action')
+print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-filter selections / CSV / scope isolation / dropdown dismissal and geometry, non-wrapping Review action and linked verdict / inspector reset / active-nav hover')
