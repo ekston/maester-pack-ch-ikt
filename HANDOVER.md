@@ -9,7 +9,7 @@
 - GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
 - Previous preview technical gates passed at 7c7202e and catalogue 0.4.1. RC4 owner-review batch changes CH-FINMA digest; all seven CI jobs and native scan passed at `f0f49f5`; fresh installed acceptance and scoped actual local report validation passed. [Local acceptance](validation/workbench-local-acceptance-rc4-2026-12-22.md). [Offline checkpoint](validation/finma-owner-batch-validation-2026-12-22.md). Remaining: owner preview decision, CI on final publication commit and remote install verification after prerelease cooldown. Independent recommendation-level source review remains a stable admission/index-listing blocker. Actual older-project migration not confirmed; synthetic migration passed in CI.
 
-- Corrective RC5 and Workbench 0.6-rc.4 after all three targeted independent reviews: [reconciliation](validation/finma-owner-batch-review-reconciliation-2026-12-22.md). RC4 acceptance is historical. No promotion, fresh CI, installed runtime and scoped browser validation required; independent human and licensed CIS source evidence remain open.
+- Corrective RC5 and Workbench 0.6-rc.4 after all three targeted independent reviews: [reconciliation](validation/finma-owner-batch-review-reconciliation-2026-12-22.md). RC4 acceptance is historical. Corrective RC5 passed seven CI jobs and installed acceptance at `6acf9e9`; see [runtime record](validation/runtime-acceptance-finma-rc5-2026-12-23.md). Scoped local browser validation and independent human/licensed CIS source evidence remain open; no promotion authorised.
 
 ## Branches
 

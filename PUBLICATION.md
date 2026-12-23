@@ -43,7 +43,8 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 - [x] Scoped actual local report acceptance for catalogue 0.4.2: RC4 report imported; CHFINMA 1007 remains Investigate after manual evidence review; export/close/reopen/restore confirmed by operator. [Local acceptance record](validation/workbench-local-acceptance-rc4-2026-12-22.md).
 
 - [x] Three targeted FINMA owner-batch reviews received and reconciled; code and documentation corrections prepared, no admissions changed. [Reconciliation](validation/finma-owner-batch-review-reconciliation-2026-12-22.md).
-- [ ] Corrective RC5 / catalogue 0.4.3: all seven CI jobs, native scan digest, fresh installed runtime and scoped local desktop acceptance at the exact new candidate. RC4 acceptance is historical.
+- [x] Corrective RC5 / catalogue 0.4.3: seven CI jobs, native scan digest and installed execution acceptance at `6acf9e9`; [runtime record](validation/runtime-acceptance-finma-rc5-2026-12-23.md). RC4 acceptance is historical.
+- [ ] Scoped local desktop Workbench acceptance with RC5 report; old-version warning and manual decisions remain separate from imported verdicts.
 - [ ] Independent human source admission under the owner-approved auditable lineage criterion, licensed CIS review and remaining positive paths. No stable release or index submission.
 
 ## Review / distribution sequence
