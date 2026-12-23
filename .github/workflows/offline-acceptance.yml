@@ -74,6 +74,7 @@ jobs:
         run: |
           .venv/bin/python workbench/rc5-browser-test.py
           .venv/bin/python workbench/storage-test.py
+          .venv/bin/python workbench/journey-test.py
       - name: Existing Chromium regressions
         if: matrix.browser == 'chromium'
         run: |

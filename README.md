@@ -1,52 +1,111 @@
-# Swiss Maester — evidence packs and Assurance Workbench
+# Swiss Maester
 
-A community project for Swiss Microsoft 365 architects and security teams. Independent, selectable Maester packs, with a common offline assessment companion. Not endorsed by BACS, BWL/FONES, the Confederation or FINMA. No pack or report certifies compliance.
+**Selected Microsoft 365 configuration evidence for Swiss organisations.**
 
-| Pack | Code | Assessment mode | Current version | Tests |
-| --- | --- | --- | --- | ---: |
-| [CH-IKT](maester-pack-ch-ikt/) | CHIKT | Evidence against ICT minimum standard 2023 | 0.1.2-rc.6 | 26 |
-| [CH-BUND](maester-pack-ch-bund/) | CHBUND | Selected federal M365 architecture requirements | 0.1.2-rc.4 | 7 |
-| [CH-FINMA](maester-pack-ch-finma/) | CHFINMA | Advisory architecture and reference hardening | 0.2.2-rc.5 | 11 |
+Swiss Maester extends [Maester](https://maester.dev/) with independently maintained Swiss evidence packs and a local companion for the parts of an assessment that require human judgement.
 
-**Unpublished review candidate, not a stable public release.** New pack digests require fresh installed validation; previous RC5 acceptance is historical. The original standalone CH-IKT v0.1.0 tag remains available. Each pack retains its own GUID, ID, code, test IDs, source catalogue, permissions and licence. Overlapping test predicates are intentional: the same observation can support different objectives. Do not add up the rows as independent coverage or calculate a compliance percentage.
+It helps you answer three questions:
 
-## Run locally (Maester 3.0.0)
+- What does Microsoft 365 currently do, within the scope that can be observed?
+- Which Swiss guidance or voluntary hardening recommendation is relevant to that observation?
+- What still needs evidence, architectural judgement, an exception, or action?
 
-From the repository root in PowerShell 7, with the complete source checkout:
+The project is independent of the Swiss authorities and FINMA. Neither a test result nor an assessment is a compliance certificate, a maturity assessment, or an endorsement of a particular configuration.
+
+> **Development preview, not a new public release.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. The revised Workbench 0.7-preview.1 requires separate browser and local acceptance. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
+
+## Choose the relevant pack
+
+| Pack | Who should consider it? | What it provides |
+| --- | --- | --- |
+| [CH-IKT](maester-pack-ch-ikt/) | Organisations using the Swiss ICT Minimum Standard 2023 | Selected partial M365 configuration evidence against individual measures. Indicators are not coverage. It complements, rather than replaces, the BACS assessment. |
+| [CH-BUND](maester-pack-ch-bund/) | Organisations assessing the federal M365 architecture directive AR009, where applicable | Selected configuration evidence. Outside its defined federal scope, treat it as a voluntary reference, not a legal obligation. |
+| [CH-FINMA](maester-pack-ch-finma/) | Financial-sector architects considering FINMA Circular 2023/1 and proportional hardening | Scoped architectural reference ambitions and evidence leads. The circular does not prescribe the Microsoft settings tested here. Confirm entity applicability and alternatives. |
+
+The packs can be used separately or together. They can share underlying Maester observations and are not additive measures of coverage. Use your organisation's own applicability analysis, approved policies and evidence requirements.
+
+## Quick start
+
+### 1. Download and prepare
+
+Download the **complete source archive** of the reviewed version from the [release page](https://github.com/ekston/maester-pack-ch-ikt/releases), not individual test files. Extract it to a private working location. Use the explicitly reviewed preview tag when published; do not install from a moving branch for a repeatable assessment.
+
+You need:
+
+- PowerShell 7 and Maester **3.0.0** for this preview.
+- The Exchange Online Management module if you run the Exchange-dependent checks.
+- Authorised access to a suitable tenant, approved read permissions and any applicable service licences. Start with a development tenant. Review the specific pack manifests, the Maester approval prompt and the Microsoft consent prompt. Do not grant new scopes or change tenant settings just to obtain a pass.
+
+Open PowerShell 7, change into the extracted repository root, and install Maester if it is not already present:
 
 ```powershell
+Install-Module Maester -RequiredVersion 3.0.0 -Scope CurrentUser
+Install-Module ExchangeOnlineManagement -Scope CurrentUser
 Import-Module Maester -RequiredVersion 3.0.0
+```
+
+### 2. Install the packs you need, then run Maester
+
+The following example installs all three packs into the current project, in a private local copy of the source. Omit any pack that is not relevant and remove its code from the Invoke-Maester command.
+
+```powershell
 Install-MtPack ./maester-pack-ch-ikt -Scope Project
 Install-MtPack ./maester-pack-ch-bund -Scope Project
 Install-MtPack ./maester-pack-ch-finma -Scope Project
 Connect-Maester -Service Graph,ExchangeOnline
-Invoke-Maester -Pack CHIKT,CHBUND,CHFINMA -SkipBuiltIn -OutputFolder ./dev-tenant-results
+Invoke-Maester -Pack CHIKT,CHBUND,CHFINMA -SkipBuiltIn -OutputFolder ./test-results
 ```
 
-Review each manifest and Maester approval prompt; verify the same authorised tenant for both services. Install only the packs you need. For CH-IKT, declare the organisation's approved inactivity threshold in the local config if you want test 1010 assessed; it has no default and can be skipped/not run. Licence, applicability and permission gates can lead to further skips. Do not enable preview scopes solely to obtain a green result. No SharePoint/PnP connection is required by CH-FINMA; native CIS.M365.7.2.4 may be collected separately as direct OneDrive evidence if already authorised. The pack tests are intended to read only; the default Maester connection can request more read scopes than the selected packs need.
+Confirm that Graph and Exchange connections target the same authorised tenant. A standard Maester connection can request more read scopes than the selected packs use; inspect and approve only authorised access. See the individual packs for precise scopes and prerequisites. For example, CH-IKT 1010 needs your approved inactivity threshold, and the optional DLP checks may require separately authorised Security & Compliance access. Some checks can legitimately skip. CH-FINMA does not require a SharePoint/PnP connection.
 
-## Follow up
+The Swiss pack tests are designed for read-only collection. The native Maester suite can be included by omitting `-SkipBuiltIn`; overlapping observations will appear more than once.
 
-Open [workbench/index.html](workbench/index.html) locally in a browser and import the Maester JSON (not HTML). Select applicable profiles, assess manual and hybrid evidence and assign actions. Optionally remember the current assessment locally on an approved browser/device; export a JSON backup for portability and recovery. No server or uploads. Workbench catalogue 0.4.3 has 65 starter prompts and links all 44 tested IDs, with explicit indicator and evidence-lead classifications. Older project versions migrate without changing saved decisions. The previous candidate passed all three browser engines in the actual-file-URL regression ([run 45](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49884438162)). RC4 and catalogue 0.4.2 passed scoped acceptance at f0f49f5; subsequent reviews identified 1010 and historical-verdict warning defects. Corrective RC5 and catalogue 0.4.3 require fresh CI and installed/local desktop acceptance. Older report passes for revised predicates do not establish the new ambition. The prompts are not an exhaustive measure catalogue or a replacement for the BACS assessment tool. Keep original reports and authoritative evidence in the organisation's own approved store.
+### 3. Read the report
 
-## Development and review
+Open the Maester HTML report for detailed technical findings and remediation guidance. The result file needed for follow-up in the companion is the **Maester results JSON** generated in your output folder (often named `TestResults-…json`). It is not the HTML report, an affected-objects export, or the maintainer's acceptance summary.
 
-See [APPROACH.md](APPROACH.md) for assessment semantics, [validation/README.md](validation/README.md) for release gates, [PUBLICATION.md](PUBLICATION.md) and [RUNBOOK.md](RUNBOOK.md) for the publication status and remaining steps, and the individual pack documentation for precise scope. The source-aligned and advisory modes deliberately differ. CH-IKT retains all original IDs; 1016 is now an indicator, and nine new wrappers expand technical evidence. No customer or development tenant raw reports should be committed.
+| Machine verdict | What it means |
+| --- | --- |
+| Passed | The evaluated predicate matched; it does not establish effective control or compliance. |
+| Failed | The specific technical predicate did not match. Assess the scope and context before changing anything. |
+| Investigate | Review is needed: the evidence may be incomplete, a reference setting may not match, or alternatives/exceptions may apply. |
+| Skipped / NotRun / Error | There is no usable result for the specific check. Resolve permissions, applicability or collection issues as appropriate, without assuming failure or success. |
 
-Expansion RC: 44 Swiss test rows (26 CH-IKT, 7 CH-BUND, 11 CH-FINMA). The two new DLP indicators may skip without the optional SecurityCompliance connection. See [coverage](coverage/) and the CH-IKT expansion review for source and predicate limits.
+Assessment status and evidence strength are different:
 
-CH-FINMA RC adds four reference checks, including two guarded local reads. No additional Graph scopes or DNS/network access; Exchange read roles for the DKIM inventory are needed. Independent review and runtime gates remain.
+- **Partial technical evidence** supports part of a named requirement, not the whole measure.
+- **Indicator** is a useful signal, without a framework coverage claim.
+- **Provisional reference ambition** is a proposed hardening setting, not a regulatory requirement or independent admission.
+- **Unadmitted evidence lead** is information worth reviewing; it is not part of the admitted reference framework.
 
-CH-IKT RC2 aligns the consent indicator with the guarded FINMA default-role predicate. No ID or coverage-count changes; targeted live retest required.
+Do not calculate a compliance percentage from these verdicts, or infer that an absent result is a failure.
 
-For taking over development, see [HANDOVER.md](HANDOVER.md). For release preparation and review, see [publication checklist](PUBLICATION.md) and [independent reviewer brief](validation/independent-review.md). The current source is a development candidate, not a published stable release.
+## Optional: use the local assessment companion
 
-Source-review RC3 changes two CH-IKT checks (1009 and 1014); prior 04190ed remains the tested baseline. RC3 targeted runtime acceptance pending.
+Maester can be used by itself. The companion is useful if the next step is to review applicability, locate supporting evidence, document alternative controls, agree actions and return after the next run.
 
-Shared scope guard added to CH-IKT RC4 and CH-FINMA RC2; see the publication checklist for current versions.
+1. Open `workbench/index.html` from the downloaded archive on an approved device. No server or sign-in is required. Try the fictional **Demo** first if you want to explore.
+2. Start your own assessment. Import the Maester results JSON **locally** and confirm the review profiles. The first report suggests profiles from recognised test IDs; this is a convenience, not an applicability decision. Selecting a profile does not decide whether the standard applies legally.
+3. Go to **Evidence & decisions**, or use the prioritised queue on **Overview**. Start with evidence gaps and changed observations, not attempts to turn everything green.
+4. For a review item, check the original source, the linked observations and their limitations. Record applicable scope, local policy, evidence references/dates, alternative rationale, owner, due date, next action, outcome and follow-up status. A local decision never changes the imported Maester result. Select **Acknowledge the current linked technical snapshot** deliberately after reviewing it; unrelated edits retain the previous acknowledgement and any evidence-change warning.
+5. Export a project JSON backup. If permitted, enable local browser persistence. To reassess later, reopen or import your project, then import the next report from the **same tenant**. Compare results on **Run history** and revisit changed evidence. Closed actions are not automatically reopened or closed by a test.
 
-CH-FINMA RC3 contains six provisional ambitions and five explicitly unadmitted evidence leads, with no framework Control mappings for the latter. All 44 test IDs remain.
+**Privacy and evidence handling:** the companion processes files locally, with no automatic upload or network requests. It retains a sanitised but potentially sensitive working record in memory or opt-in browser storage; browser storage is not encrypted by the app. Protect project files, reports and notes. Keep original reports and actual supporting evidence in your approved evidence store and record references, not attachments or secrets. The portable project JSON restores working state; CSV is a reporting export, not a restore format. Single editor, one tenant per project: no collaboration, authentication, formal approvals or audit-grade immutable history.
 
-CH-IKT RC5 adds guarded shared-mailbox, targeted MAM and collaboration Safe Attachments checks. [Offline acceptance run 33](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49879511005) passed; [Combined installed runtime acceptance](validation/runtime-acceptance-rc5-2026-12-16.md) passed with 44 unique IDs, all three digests matching and zero execution errors. Independent source review and local desktop real-report acceptance remain.
+### An example
 
-CH-FINMA RC4 incorporates the completed [owner review](validation/finma-owner-admission-review.md), including internal-only OneDrive and trusted registration hybrid routes. No promotion of provisional or unadmitted controls; independent source admission remains open.
+You want OneDrive to be internal-only while supporting governed external collaboration in SharePoint and Teams. A tenant-level SharePoint ceiling permitting guests does not establish OneDrive's actual setting. The FINMA OneDrive evidence lead may report **Investigate**.
+
+Rather than weakening the collaboration architecture to obtain a pass, inspect the direct OneDrive setting, record the approved policy and evidence reference, and assess guest controls and exceptions. You can record **Supported within scope** for the human review where justified while the imported technical result stays **Investigate**. Neither decision proves FINMA compliance.
+
+## Sources, versions and contribution
+
+- [Individual pack documentation](#choose-the-relevant-pack) describes source edition, clause, scope, permissions, and limitations.
+- [Assessment methodology](APPROACH.md) explains the distinction between evidence against an explicit source and reference hardening recommendations.
+- [Release status and limitations](PUBLICATION.md) records the tested versions, source admission gates and remaining validation.
+- [Companion documentation](workbench/README.md) covers data format, local persistence, use and troubleshooting.
+- [Issues](https://github.com/ekston/maester-pack-ch-ikt/issues) are welcome, especially findings about ambiguous predicates, source alignment, installation and legitimate alternatives. Use synthetic or carefully redacted reproductions, never raw tenant reports.
+
+The original code is MIT-licensed. Source publications retain their respective terms.
+
+For maintainers: [handover](HANDOVER.md), [release runbook](RUNBOOK.md), [validation](validation/README.md), and the [prior README at the validated documentation checkpoint](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/README.md) preserve technical and release history. The public name, final visual identity, tagged release, remote installation verification and independent source/security review remain open.

@@ -1,0 +1,88 @@
+"""Synthetic 0.7 journey, split inspector, explicit evidence acknowledgement and draft guard."""
+import json, os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+p=Path(__file__).parent
+engine=os.environ.get('BROWSER_ENGINE','chromium')
+with sync_playwright() as pw:
+    b=getattr(pw,engine).launch(**({'args':['--no-sandbox']} if engine=='chromium' else {}))
+    page=b.new_page(accept_downloads=True,viewport={'width':1440,'height':900})
+    errors=[]; requests=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('request',lambda r:requests.append(r.url))
+    page.goto((p/'index.html').resolve().as_uri())
+    assert page.locator('#overview').is_visible()
+    assert page.get_by_role('button',name='Overview',exact=True).get_attribute('aria-current')=='page'
+    assert page.get_by_role('complementary',name='Assessment references').is_visible()
+    page.get_by_role('button',name='Help & references').click()
+    assert page.get_by_text('How to use this assessment',exact=True).is_visible()
+    assert page.get_by_text('Acknowledgement is not approval',exact=False).is_visible()
+    page.get_by_role('button',name='Overview',exact=True).click()
+    def upload(report):
+        page.locator('#reportFile').set_input_files({'name':'fictional.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+        page.get_by_text('Imported 2 uniquely identifiable',exact=False).wait_for()
+    def backup():
+        with page.expect_download() as d: page.get_by_role('button',name='Export project',exact=True).click()
+        return json.loads(Path(d.value.path()).read_text())
+    report={'TenantId':'fictional-journey','TenantName':'Fictional journey tenant','ExecutedAt':'2026-12-23T09:00:00Z','CatalogVersion':'3.0.0','SchemaVersion':'2.1','Packs':[{'Id':'ekston.ch-finma','Code':'CHFINMA','Version':'0.2.2-rc.5','Status':'Ready'}],'Tests':[{'Id':'MP.CHFINMA.1007','Title':'OneDrive internal-only reference','Result':'Investigate','Tag':['CHFINMA-EvidenceLead']},{'Id':'MP.CHFINMA.1004','Title':'Unified audit ingestion','Result':'Passed','Tag':['CHFINMA-EvidenceLead']}]}
+    upload(report)
+    page.get_by_role('button',name='Overview',exact=True).click()
+    assert page.locator('#overviewQueue').is_visible()
+    stats=page.locator('#stats').inner_text()
+    assert 'Unassessed prompts' in stats and '0\nRecorded review actions open' in stats
+    page.get_by_role('button',name='Evidence & decisions').click()
+    page.get_by_role('textbox',name='Search').fill('Are external collaborators confined')
+    page.get_by_role('button',name='Review',exact=True).click()
+    assert page.locator('#editor').is_visible()
+    assert page.locator('#content').is_visible()
+    assert page.locator('#editor').bounding_box()['x']>page.locator('#content').bounding_box()['x']
+    assert 'direct OneDrive slider' in page.locator('#editContext').inner_text()
+    assert 'Investigate' in page.locator('#editContext').inner_text()
+    page.locator('[name=owner]').fill('Fictional platform owner')
+    page.once('dialog',lambda dialog:dialog.dismiss())
+    page.get_by_role('button',name='Run history').click()
+    assert page.locator('#editor').is_visible() and page.locator('[name=owner]').input_value()=='Fictional platform owner'
+    # Unapplied draft cannot be exported as if it had been saved.
+    page.get_by_role('button',name='Export project').click()
+    assert 'Apply or cancel' in page.locator('#notice').inner_text()
+    page.locator('[name=scope]').fill('Personal workspaces')
+    page.locator('[name=evidence]').fill('Fictional direct OneDrive slider internal-only and approved site policy')
+    page.locator('[name=outcome]').select_option('Supported within scope')
+    page.locator('[name=task]').select_option('Closed')
+    assert not page.locator('#ackEvidence').is_checked()
+    page.locator('#ackEvidence').check()
+    page.get_by_role('button',name='Apply changes').click()
+    before=backup();rid='CHFINMA.EXT.02'
+    assert before['records'][rid]['outcome']=='Supported within scope'
+    assert next(t for t in before['runs'][0]['tests'] if t['id']=='MP.CHFINMA.1007')['result']=='Investigate'
+    assert before['records'][rid]['acknowledgedRun']==before['runs'][0]['at']
+    upload({**report,'ExecutedAt':'2026-12-23T10:00:00Z','Tests':[{**report['Tests'][0],'Result':'Passed'},report['Tests'][1]]})
+    assert 'Technical evidence changed' in page.locator('tbody').inner_text()
+    assert 'Closed' in page.locator('tbody').inner_text()
+    page.get_by_role('button',name='Review',exact=True).click()
+    page.locator('[name=owner]').fill('Updated fictional owner')
+    page.get_by_role('button',name='Apply changes').click()
+    after=backup()
+    assert 'Technical evidence changed' in page.locator('tbody').inner_text()
+    assert after['records'][rid]['acknowledgedRun']==before['records'][rid]['acknowledgedRun']
+    assert after['records'][rid]['evidenceSignature']==before['records'][rid]['evidenceSignature']
+    page.get_by_role('button',name='Review',exact=True).click()
+    page.set_viewport_size({'width':680,'height':900})
+    assert page.locator('#editor').bounding_box()['y']<page.locator('#content').bounding_box()['y']
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('#ackEvidence').check()
+    page.get_by_role('button',name='Apply changes').click()
+    assert 'Technical evidence changed' not in page.locator('tbody').inner_text()
+    final=backup();assert final['records'][rid]['acknowledgedRun']==final['runs'][-1]['at']
+    assert final['records'][rid]['outcome']=='Supported within scope' and final['records'][rid]['task']=='Closed'
+    assert len(final['runs'])==2 and final['version']==1 and final['catalogueVersion']=='0.4.3'
+    page.get_by_role('button',name='Technical findings').click()
+    page.get_by_role('textbox',name='Search').fill('MP.CHFINMA.1007')
+    page.get_by_role('button',name='Review',exact=True).click()
+    assert 'Related review items' in page.locator('#editContext').inner_text()
+    page.locator('#editContext').get_by_role('button',name='Are external collaborators confined to the intended resources?').click()
+    assert page.locator('#editor').is_visible() and page.locator('#editTitle').inner_text()=='Are external collaborators confined to the intended resources?'
+    assert not errors,errors
+    assert not [url for url in requests if url.startswith(('http:','https:'))],requests
+    b.close()
+print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations')
