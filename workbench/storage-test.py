@@ -32,6 +32,7 @@ try:
             page.get_by_role('textbox',name='Search').fill('actual encryption')
             page.get_by_role('button',name='Review',exact=True).click()
             page.locator('[name=owner]').fill(owner)
+            page.locator('#ackEvidence').check()
             page.get_by_role('button',name='Apply changes').click()
         edit(page,'Endpoint team');page.reload();page.get_by_text('Local assessment restored.',exact=True).wait_for()
         page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Endpoint team' in page.locator('tbody').inner_text()
