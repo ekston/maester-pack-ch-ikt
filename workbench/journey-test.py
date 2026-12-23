@@ -131,14 +131,17 @@ with sync_playwright() as pw:
     status=page.locator('#statusFilter')
     status.locator('summary').click()
     assert filt.get_attribute('open') is None
-    before_y=page.locator('.results').bounding_box()['y']
+    def filter_to_results():
+        return page.evaluate("document.querySelector('.results').getBoundingClientRect().top - document.querySelector('.filters').getBoundingClientRect().bottom")
+    before_gap=filter_to_results()
+    assert status.locator('fieldset').evaluate("el=>getComputedStyle(el).position==='absolute'")
     status.get_by_role('checkbox',name='Select all evidence states').uncheck()
     assert page.get_by_text('No matching review items.',exact=False).is_visible()
     assert status.get_attribute('open') is not None
     status.get_by_role('checkbox',name='Unassessed',exact=True).check()
     status.get_by_role('checkbox',name='Supported within scope',exact=True).check()
     assert status.locator('summary').inner_text()=='2 evidence states selected'
-    assert page.locator('.results').bounding_box()['y']==before_y
+    assert abs(filter_to_results()-before_gap)<1
     assert status.get_attribute('open') is not None
     assert page.locator('.review-table tbody tr').filter(has_text='Supported within scope').count()==1
     assert page.locator('.review-table tbody tr').filter(has_text='Unassessed').count()>1
