@@ -1,5 +1,5 @@
 """Synthetic 0.7 journey, split inspector, explicit evidence acknowledgement and draft guard."""
-import json, os
+import csv, json, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 p=Path(__file__).parent
@@ -36,6 +36,18 @@ with sync_playwright() as pw:
     assert page.locator('#editor').is_visible()
     assert page.locator('#content').is_visible()
     assert page.locator('#editor').bounding_box()['x']>page.locator('#content').bounding_box()['x']
+    def assert_review_action_fits(table):
+        button=page.locator(table).get_by_role('button',name='Review',exact=True).first
+        assert button.is_visible()
+        assert button.evaluate('''el => {
+            const r = document.createRange(); r.selectNodeContents(el);
+            const rects = Array.from(r.getClientRects()).filter(x => x.width && x.height);
+            return rects.length === 1 && rects[0].width <= el.clientWidth && el.scrollWidth <= el.clientWidth + 1;
+        }'''), 'Review label wrapped or overflowed'
+    assert_review_action_fits('.review-table')
+    page.set_viewport_size({'width':1100,'height':900})
+    assert_review_action_fits('.review-table')
+    page.set_viewport_size({'width':1440,'height':900})
     assert 'direct OneDrive slider' in page.locator('#editContext').inner_text()
     assert 'Investigate' in page.locator('#editContext').inner_text()
     page.locator('[name=owner]').fill('Fictional platform owner')
@@ -70,6 +82,7 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width':680,'height':900})
     assert page.locator('#editor').bounding_box()['y']<page.locator('#content').bounding_box()['y']
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert_review_action_fits('.review-table')
     page.locator('#ackEvidence').check()
     page.get_by_role('button',name='Apply changes').click()
     assert 'Technical evidence changed' not in page.locator('tbody').inner_text()
@@ -79,10 +92,43 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Technical findings').click()
     page.get_by_role('textbox',name='Search').fill('MP.CHFINMA.1007')
     page.get_by_role('button',name='Review',exact=True).click()
+    assert_review_action_fits('.technical-table')
     assert 'Related review items' in page.locator('#editContext').inner_text()
     page.locator('#editContext').get_by_role('button',name='Are external collaborators confined to the intended resources?').click()
     assert page.locator('#editor').is_visible() and page.locator('#editTitle').inner_text()=='Are external collaborators confined to the intended resources?'
+    # Three profiles in scope, with a separate list-only multi-filter.
+    page.get_by_role('button',name='Close',exact=True).click()
+    page.locator('#profiles').get_by_role('checkbox',name='CH-IKT',exact=True).check()
+    page.locator('#profiles').get_by_role('checkbox',name='CH-BUND',exact=True).check()
+    page.get_by_role('textbox',name='Search').fill('')
+    # Use the first cell text: ID and profile are on their own line.
+    def profile_rows():
+        return {line.rsplit(' · ',1)[1] for cell in page.locator('.review-table tbody td:first-child').all_inner_texts() for line in cell.splitlines() if line.rsplit(' · ',1)[-1] in ('CH-IKT','CH-BUND','CH-FINMA','Custom')}
+    assert profile_rows()=={'CH-IKT','CH-BUND','CH-FINMA'}
+    filt=page.locator('#profileFilter')
+    filt.locator('summary').click()
+    filt.get_by_role('checkbox',name='CH-FINMA',exact=True).uncheck()
+    assert profile_rows()=={'CH-IKT','CH-BUND'}
+    assert filt.locator('summary').inner_text()=='CH-IKT, CH-BUND'
+    assert page.locator('#profiles').get_by_role('checkbox',name='CH-FINMA',exact=True).is_checked()
+    with page.expect_download() as d: page.get_by_role('button',name='Export CSV',exact=True).click()
+    with Path(d.value.path()).open(newline='',encoding='utf-8-sig') as fp:
+        rows=list(csv.DictReader(fp))
+    assert {r['Profile / framework'] for r in rows}=={'CH-IKT','CH-BUND'}
+    page.get_by_role('button',name='Technical findings').click()
+    page.get_by_role('button',name='Evidence & decisions',exact=True).click()
+    assert profile_rows()=={'CH-IKT','CH-BUND'}
+    filt=page.locator('#profileFilter')
+    filt.locator('summary').click()
+    filt.get_by_role('checkbox',name='CH-IKT',exact=True).uncheck()
+    filt.get_by_role('checkbox',name='CH-BUND',exact=True).uncheck()
+    assert filt.locator('summary').inner_text()=='No profiles selected'
+    assert page.get_by_text('No matching review items.',exact=False).is_visible()
+    filt.get_by_role('checkbox',name='Select all profiles').check()
+    assert profile_rows()=={'CH-IKT','CH-BUND','CH-FINMA'}
+    assert filt.locator('summary').inner_text()=='All profiles'
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors,errors
     assert not [url for url in requests if url.startswith(('http:','https:'))],requests
     b.close()
-print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations')
+print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-profile selection / CSV / scope isolation, non-wrapping Review action')

@@ -12,7 +12,7 @@ It helps you answer three questions:
 
 The project is independent of the Swiss authorities and FINMA. Neither a test result nor an assessment is a compliance certificate, a maturity assessment, or an endorsement of a particular configuration.
 
-> **Development preview, not a new public release.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. The revised Workbench 0.7-preview.1 requires separate browser and local acceptance. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
+> **Development preview, not a new public release.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. The revised Workbench 0.7-preview.2 requires separate browser and local acceptance. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
 
 ## Choose the relevant pack
 
@@ -108,4 +108,4 @@ Rather than weakening the collaboration architecture to obtain a pass, inspect t
 
 The original code is MIT-licensed. Source publications retain their respective terms.
 
-For maintainers: [handover](HANDOVER.md), [release runbook](RUNBOOK.md), [validation](validation/README.md), and the [prior README at the validated documentation checkpoint](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/README.md) preserve technical and release history. The public name, final visual identity, tagged release, remote installation verification and independent source/security review remain open.
+For maintainers: [handover](HANDOVER.md), [release runbook](RUNBOOK.md), [validation](validation/README.md), and the [prior README at the validated documentation checkpoint](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/README.md) preserve technical and release history. The final production name, tagged release, remote installation verification and independent source/security review remain open.
