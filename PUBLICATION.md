@@ -44,7 +44,7 @@ Maester 3.0.0 exact. All IDs preserved. CH-IKT 1016 is an indicator and shares t
 
 - [x] Three targeted FINMA owner-batch reviews received and reconciled; code and documentation corrections prepared, no admissions changed. [Reconciliation](validation/finma-owner-batch-review-reconciliation-2026-12-22.md).
 - [x] Corrective RC5 / catalogue 0.4.3: seven CI jobs, native scan digest and installed execution acceptance at `6acf9e9`; [runtime record](validation/runtime-acceptance-finma-rc5-2026-12-23.md). RC4 acceptance is historical.
-- [ ] Scoped local desktop Workbench acceptance with RC5 report; old-version warning and manual decisions remain separate from imported verdicts.
+- [x] Scoped local desktop Workbench acceptance with RC5 report and migrated history; prior warning, operator-confirmed persistence, current warning logic and independent verdict semantics corroborated. [Acceptance record](validation/workbench-local-acceptance-rc5-2026-12-23.md).
 - [ ] Independent human source admission under the owner-approved auditable lineage criterion, licensed CIS review and remaining positive paths. No stable release or index submission.
 
 ## Review / distribution sequence

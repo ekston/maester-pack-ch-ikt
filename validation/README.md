@@ -66,4 +66,4 @@ See [owner review](finma-owner-admission-review.md): 11/11 decisions recorded. R
 
 ## Corrective FINMA RC5
 
-After three targeted reviews of f0f49f5, see [reconciliation](finma-owner-batch-review-reconciliation-2026-12-22.md). The RC4 run and browser acceptance are historical. RC5 passed all seven CI jobs, native scan and [installed acceptance](runtime-acceptance-finma-rc5-2026-12-23.md) at `6acf9e9`. The scoped actual local browser check remains pending. Source admission is not closed.
+After three targeted reviews of f0f49f5, see [reconciliation](finma-owner-batch-review-reconciliation-2026-12-22.md). The RC4 run and browser acceptance are historical. RC5 passed all seven CI jobs, native scan and [installed acceptance](runtime-acceptance-finma-rc5-2026-12-23.md) at `6acf9e9`. [Scoped actual local browser check](workbench-local-acceptance-rc5-2026-12-23.md) met. Source admission is not closed.
