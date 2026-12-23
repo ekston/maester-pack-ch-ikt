@@ -127,8 +127,55 @@ with sync_playwright() as pw:
     filt.get_by_role('checkbox',name='Select all profiles').check()
     assert profile_rows()=={'CH-IKT','CH-BUND','CH-FINMA'}
     assert filt.locator('summary').inner_text()=='All profiles'
+    # Floating dropdown leaves the filter row in place; Escape closes and restores focus.
+    status=page.locator('#statusFilter')
+    status.locator('summary').click()
+    assert filt.get_attribute('open') is None
+    before_y=page.locator('.results').bounding_box()['y']
+    status.get_by_role('checkbox',name='Select all evidence states').uncheck()
+    assert page.get_by_text('No matching review items.',exact=False).is_visible()
+    assert status.get_attribute('open') is not None
+    status.get_by_role('checkbox',name='Unassessed',exact=True).check()
+    status.get_by_role('checkbox',name='Supported within scope',exact=True).check()
+    assert status.locator('summary').inner_text()=='2 evidence states selected'
+    assert page.locator('.results').bounding_box()['y']==before_y
+    assert status.get_attribute('open') is not None
+    assert page.locator('.review-table tbody tr').filter(has_text='Supported within scope').count()==1
+    assert page.locator('.review-table tbody tr').filter(has_text='Unassessed').count()>1
+    page.keyboard.press('Escape')
+    assert status.get_attribute('open') is None
+    assert status.locator('summary').evaluate('el=>document.activeElement===el')
+    follow=page.locator('#followFilter')
+    follow.locator('summary').click()
+    follow.get_by_role('checkbox',name='Select all follow-ups').uncheck()
+    follow.get_by_role('checkbox',name='Closed',exact=True).check()
+    assert page.locator('.review-table tbody tr').count()==1
+    follow.get_by_role('checkbox',name='Recorded actions open',exact=True).check()
+    assert page.locator('.review-table tbody tr').count()==1
+    assert follow.locator('summary').inner_text()=='2 follow-ups selected'
+    with page.expect_download() as d: page.get_by_role('button',name='Export CSV',exact=True).click()
+    with Path(d.value.path()).open(newline='',encoding='utf-8-sig') as fp:
+        rows=list(csv.DictReader(fp))
+    assert len(rows)==1 and rows[0]['ID']==rid
+    assert follow.get_attribute('open') is None
+    page.get_by_role('button',name='Technical findings').click()
+    page.get_by_role('button',name='Evidence & decisions',exact=True).click()
+    assert page.locator('.review-table tbody tr').count()==1
+    assert page.locator('#statusFilter summary').inner_text()=='2 evidence states selected'
+    assert page.locator('#followFilter summary').inner_text()=='2 follow-ups selected'
+    # Reset both and verify the menu at a small viewport remains inside the page.
+    page.set_viewport_size({'width':680,'height':900})
+    for selector,noun in [('#statusFilter','evidence states'),('#followFilter','follow-ups')]:
+        menu=page.locator(selector)
+        menu.locator('summary').click()
+        menu.get_by_role('checkbox',name='Select all '+noun).check()
+        bounds=menu.locator('fieldset').bounding_box()
+        assert bounds['x']>=0 and bounds['x']+bounds['width']<=680
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.keyboard.press('Escape')
+    assert profile_rows()=={'CH-IKT','CH-BUND','CH-FINMA'}
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors,errors
     assert not [url for url in requests if url.startswith(('http:','https:'))],requests
     b.close()
-print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-profile selection / CSV / scope isolation, non-wrapping Review action')
+print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-filter selections / CSV / scope isolation / dropdown dismissal and geometry, non-wrapping Review action')

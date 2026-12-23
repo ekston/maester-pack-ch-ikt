@@ -32,20 +32,22 @@ th{background:#e6edf4;color:#425366}
 /* Table action labels must stay readable even in the split inspector. */
 .review-table td:last-child button,.technical-table td:last-child button{white-space:nowrap;overflow-wrap:normal;word-break:normal;min-width:62px}
 .workspace.split .review-table td:last-child,.workspace.split .technical-table td:last-child{min-width:79px;width:79px}
-/* Profile filter is independent of the selected assessment scope. */
-.profile-filter{margin:0;min-width:150px;max-width:100%;border:1px solid #b5c1cc;background:#fff;border-radius:4px}
-.profile-filter summary{padding:7px 9px;font-size:12px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
-.profile-filter summary:focus-visible{outline:3px solid #7ca7df;outline-offset:2px}
-.profile-filter[open] summary{border-bottom:1px solid var(--line)}
-.profile-choices{display:flex;gap:7px 14px;flex-wrap:wrap;padding:8px 9px;min-width:0}
-.profile-choices label{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;cursor:pointer}
-.profile-choices input{flex-shrink:0;margin:0;accent-color:var(--accent)}
-.profile-choices legend{padding:0;margin:0}
-.workspace.split .filters .profile-filter{grid-column:1/-1;width:100%}
-@media(max-width:730px){.filters .profile-filter{flex:1 1 100%}}
-
+/* Compact, floating checkbox filters. Scope and saved decisions are separate. */
+.multi-filter{position:relative;margin:0;flex:0 1 180px;min-width:145px;max-width:100%;border:1px solid #b5c1cc;background:#fff;border-radius:4px}
+.multi-filter summary{padding:7px 9px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.multi-filter summary:focus-visible{outline:3px solid #7ca7df;outline-offset:2px}
+.multi-filter[open]{z-index:15;border-color:var(--accent)}
+.filter-choices{position:absolute;top:calc(100% + 4px);left:0;width:100%;min-width:0;max-height:min(65vh,360px);overflow:auto;display:flex;flex-direction:column;gap:2px;padding:5px;background:#fff;border:1px solid #b5c1cc;border-radius:5px;box-shadow:0 5px 18px #1b2a3a30}
+.filter-choices label{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.35;font-weight:500;overflow-wrap:anywhere;cursor:pointer;padding:6px 4px;border-radius:3px}
+.filter-choices label:hover{background:var(--wash)}
+.filter-choices label:first-child{font-weight:650;border-bottom:1px solid var(--line);border-radius:0}
+.filters .filter-choices input[type=checkbox]{flex:0 0 auto;min-width:0;width:auto;padding:0;margin:2px 0 0;accent-color:var(--accent)}
+.filter-choices button{font-size:12px;padding:6px;text-align:left;white-space:normal;line-height:1.35}
+.workspace.split .filters .multi-filter{min-width:0;width:100%}
+@media(max-width:730px){.filters .multi-filter{flex:1 1 145px;min-width:0}}
+ 
 </style></head><body>
-<header class="masthead"><div class="brand"><h1>Maester Assurance Workbench</h1><small>Swiss Maester · 0.7-preview.2</small></div><span class="quiet">Local assessment companion</span></header>
+<header class="masthead"><div class="brand"><h1>Maester Assurance Workbench</h1><small>Swiss Maester · 0.7-preview.3</small></div><span class="quiet">Local assessment companion</span></header>
 <div class="shell">
 <aside class="navigation" aria-label="Workbench navigation"><p>Assessment</p><nav class="tabs" id="tabs" aria-label="Assessment views">
 <button data-tab="overview" class="active">Overview</button><button data-tab="review">Evidence &amp; decisions</button><button data-tab="tests">Technical findings</button><button data-tab="history">Run history</button><button data-tab="help">Help &amp; references</button>
@@ -84,7 +86,7 @@ function predicateVersionWarning(id,run=latest()){if(!['MP.CHFINMA.1007','MP.CHF
 function classificationText(t){let id=t.parentId||t.id,c=currentClass(id),r=reportedClass(t);return [c?'Current catalogue: '+c:'',r?'Reported tag: '+r:'',predicateVersionWarning(id,project.runs.find(r=>r.at===t.lastSeen)||null)].filter(Boolean).join(' · ');}
 const PROFILES=['CH-IKT','CH-BUND','CH-FINMA'];const OUTCOMES=['Unassessed','Evidence requested','In review','Supported within scope','Deviation — action agreed','Alternative accepted','Risk accepted','Not applicable'];const TASKS=['Open','In progress','Waiting','Closed'];const RESULTS=['Passed','Failed','Investigate','Skipped','NotRun','Error'];const $=s=>document.querySelector(s);const node=(t,txt,cl)=>{let e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(cl)e.className=cl;return e};const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);const validId=s=>typeof s==='string'&&s.length>0&&s.length<=300&&!['__proto__','constructor','prototype'].includes(s);const iso=s=>typeof s==='string'&&Number.isFinite(Date.parse(s));const str=(v,max=500)=>typeof v==='string'?v.slice(0,max):'';const first=(max,...v)=>str(v.find(x=>typeof x==='string'&&x.trim())??'',max);const dict=()=>Object.create(null);
 function fresh(){return {format:'swiss-maester-assurance-project',version:1,catalogueVersion:CATALOGUE.version,tenantId:null,tenantName:'',profiles:[],runs:[],records:dict(),testRecords:dict(),custom:[]};}
-let project=fresh(),tab='overview',query='',packFilter=null,statusFilter='',resultFilter='',followFilter='',dirty=false,editing=null;
+let project=fresh(),tab='overview',query='',packFilter=null,statusFilter=null,resultFilter=null,followFilter=null,dirty=false,editing=null;
 const STORAGE_KEY='swiss-maester.assurance-project.v1';
 let remember=false,storedRaw=null,storageError='',storedAt='',storageConflict=false;
 function readStored(){return window.localStorage.getItem(STORAGE_KEY);}
@@ -167,7 +169,7 @@ function recordedAction(r){return !!(r.task&&r.task!=='Closed'&&(r.owner||r.next
 function reviewQueue(items){const priority=i=>followReasons(i).length?0:record(i.id).outcome==='Evidence requested'?1:recordedAction(record(i.id))?2:(record(i.id).outcome||'Unassessed')==='Unassessed'?3:4;return items.map(i=>({i,p:priority(i)})).filter(x=>x.p<4).sort((a,b)=>a.p-b.p||a.i.topic.localeCompare(b.i.topic)||a.i.title.localeCompare(b.i.title)).map(x=>x.i);}
 let viewFilters={};
 function captureFilters(){if(['review','tests'].includes(tab))viewFilters[tab]={query,packFilter,statusFilter,resultFilter,followFilter};}
-function loadFilters(){const f=viewFilters[tab]||{};query=f.query||'';packFilter=Array.isArray(f.packFilter)?f.packFilter:null;statusFilter=f.statusFilter||'';resultFilter=f.resultFilter||'';followFilter=f.followFilter||'';}
+function loadFilters(){const f=viewFilters[tab]||{};query=f.query||'';packFilter=Array.isArray(f.packFilter)?f.packFilter:null;statusFilter=Array.isArray(f.statusFilter)?f.statusFilter:null;resultFilter=Array.isArray(f.resultFilter)?f.resultFilter:null;followFilter=Array.isArray(f.followFilter)?f.followFilter:null;}
 function resetFilters(){viewFilters={};loadFilters();}
 function switchTab(next){if(next!==tab){if(!leaveEditor())return false;captureFilters();tab=next;loadFilters();}render();return true;}
 function jumpReview(i){if(!leaveEditor())return;captureFilters();tab='review';viewFilters.review={query:i.id};loadFilters();render();openEditor(i,'review');}
@@ -195,18 +197,42 @@ function select(opts,val,fn){let s=node('select');for(const [v,l] of opts){let o
 function table(headers,rows){let w=node('div',undefined,'tablewrap'),t=node('table'),h=node('thead'),tr=node('tr');headers.forEach(x=>tr.append(node('th',x)));h.append(tr);let b=node('tbody');for(const r of rows){let tr=node('tr');r.forEach(v=>{let td=node('td');td.append(typeof v==='string'?document.createTextNode(v):v);tr.append(td);});b.append(tr);}t.append(h,b);w.append(t);return w;}
 function titleCell(a,b,c){let d=node('div');d.append(node('strong',a),node('div',b,'quiet'));if(c)d.append(node('div',c,'quiet'));return d;}
 function editButton(item,kind){let b=node('button','Review');b.dataset.itemId=item.id;b.onclick=()=>openEditor(item,kind);return b;}
-function profileFilter(){
- const options=[...PROFILES,...(project.custom.length?['Custom']:[])],d=node('details',undefined,'profile-filter'),summary=node('summary'),group=node('fieldset',undefined,'profile-choices');
- d.id='profileFilter';group.setAttribute('aria-label','Filter by profile');
- const all=node('input');all.type='checkbox';const allLabel=node('label');allLabel.append(all,document.createTextNode('Select all profiles'));group.append(allLabel);
- const boxes=options.map(profile=>{const input=node('input');input.type='checkbox';const label=node('label');label.append(input,document.createTextNode(profile));group.append(label);return [profile,input];});
- function sync(){const n=boxes.filter(([,input])=>input.checked).length;all.checked=n===options.length;all.indeterminate=n>0&&n<options.length;summary.textContent=n===options.length?'All profiles':n===0?'No profiles selected':boxes.filter(([,input])=>input.checked).map(([profile])=>profile).join(', ');}
- function changed(){const selected=boxes.filter(([,input])=>input.checked).map(([profile])=>profile);packFilter=selected.length===options.length?null:selected;sync();drawRows('review');}
- for(const [profile,input] of boxes){input.checked=packFilter===null||packFilter.includes(profile);input.onchange=changed;}
- all.onchange=()=>{for(const [,input] of boxes)input.checked=all.checked;changed();};sync();d.append(summary,group);return d;
+function multiFilter(id,noun,options,selection,update,preset=null){
+ const d=node('details',undefined,'multi-filter'),summary=node('summary'),group=node('fieldset',undefined,'filter-choices');
+ d.id=id;group.setAttribute('aria-label',noun[0].toUpperCase()+noun.slice(1)+' filter choices');
+ const all=node('input');all.type='checkbox';const allLabel=node('label');allLabel.append(all,document.createTextNode('Select all '+noun));group.append(allLabel);
+ const boxes=options.map(([value,text])=>{const input=node('input');input.type='checkbox';const label=node('label');label.append(input,document.createTextNode(text));group.append(label);return {value,text,input};});
+ function sync(){const selected=boxes.filter(b=>b.input.checked),n=selected.length;all.checked=n===options.length;all.indeterminate=n>0&&n<options.length;
+  summary.textContent=all.checked?'All '+noun:n===0?'No '+noun+' selected':preset&&boxes.every(b=>b.input.checked===preset.match(b.value))?preset.label:n===1||noun==='profiles'?selected.map(b=>b.text).join(', '):n+' '+noun+' selected';
+  summary.title=summary.textContent;summary.setAttribute('aria-label',noun[0].toUpperCase()+noun.slice(1)+': '+summary.textContent);}
+ function changed(){const selected=boxes.filter(b=>b.input.checked).map(b=>b.value);sync();update(selected.length===options.length?null:selected);}
+ for(const b of boxes){b.input.checked=selection===null||selection.includes(b.value);b.input.onchange=changed;}
+ all.onchange=()=>{for(const b of boxes)b.input.checked=all.checked;changed();};
+ if(preset){const button=node('button',preset.label);button.type='button';button.onclick=()=>{for(const b of boxes)b.input.checked=preset.match(b.value);changed();};group.insertBefore(button,allLabel.nextSibling);}
+ sync();d.append(summary,group);return d;
 }
-function filters(container,kind){let f=node('div',undefined,'filters'),i=node('input');i.placeholder='Search by title, ID, source or owner';i.value=query;i.setAttribute('aria-label','Search');i.oninput=()=>{query=i.value;drawRows(kind);};f.append(i);if(kind==='review'){f.append(profileFilter(),select([['','All evidence states'],...OUTCOMES.map(x=>[x,x])],statusFilter,v=>{statusFilter=v;drawRows(kind)}));let b=node('button','Add review item');b.onclick=addCustom;f.append(b);}else{let verdict=select([['','All verdicts'],['NonPassed','Everything except passed'],...RESULTS.map(x=>[x,x]),['Missing','Not observed in latest run']],resultFilter,v=>{resultFilter=v;drawRows(kind);});verdict.setAttribute('aria-label','Verdict filter');f.append(verdict);}f.append(select([['','All follow-ups'],['attention','Needs attention'],['open','Recorded actions open'],['closed','Closed']],followFilter,v=>{followFilter=v;drawRows(kind)}));let ex=node('button','Export CSV');ex.onclick=()=>exportCsv(kind);f.append(ex);container.append(f,node('div',undefined,'results'));drawRows(kind);}
-function filtered(kind){const q=query.toLowerCase();const match=i=>!followFilter||(followFilter==='attention'?followReasons(i,kind).length>0:followFilter==='closed'?record(i.id,kind).task==='Closed':recordedAction(record(i.id,kind)));if(kind==='review')return activeItems().filter(i=>match(i)&&(packFilter===null||packFilter.includes(i.pack))&&(!statusFilter||(record(i.id).outcome||'Unassessed')===statusFilter)&&[i.id,i.title,i.source,record(i.id).owner||''].join(' ').toLowerCase().includes(q));return allTests().filter(t=>match(t)&&(!resultFilter||(resultFilter==='NonPassed'?(!t.current||t.result!=='Passed'):resultFilter==='Missing'?!t.current:t.current&&t.result===resultFilter))&&[t.id,t.title,...t.control,classificationText(t),record(t.id,'test').owner||''].join(' ').toLowerCase().includes(q));}
+// Native disclosure controls support keyboard activation; dismiss outside or on Escape.
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.multi-filter[open]'))if(!d.contains(e.target))d.open=false;});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=document.querySelector('.multi-filter[open]');if(d){d.open=false;d.querySelector('summary').focus();e.preventDefault();}});
+function filters(container,kind){
+ const f=node('div',undefined,'filters'),i=node('input');i.placeholder='Search by title, ID, source or owner';i.value=query;i.setAttribute('aria-label','Search');i.oninput=()=>{query=i.value;drawRows(kind);};f.append(i);
+ const filter=(id,noun,options,selection,set,preset)=>multiFilter(id,noun,options,selection,v=>{set(v);drawRows(kind);},preset);
+ if(kind==='review'){
+  const profiles=[...PROFILES,...(project.custom.length?['Custom']:[])];
+  f.append(filter('profileFilter','profiles',profiles.map(x=>[x,x]),packFilter,v=>packFilter=v),filter('statusFilter','evidence states',OUTCOMES.map(x=>[x,x]),statusFilter,v=>statusFilter=v));
+  const b=node('button','Add review item');b.onclick=addCustom;f.append(b);
+ }else{
+  f.append(filter('resultFilter','verdicts',[...RESULTS.map(x=>[x,x]),['Missing','Not observed in latest run']],resultFilter,v=>resultFilter=v,{label:'Everything except passed',match:v=>v!=='Passed'}));
+ }
+ f.append(filter('followFilter','follow-ups',[['attention','Needs attention'],['open','Recorded actions open'],['closed','Closed'],['other','No follow-up recorded']],followFilter,v=>followFilter=v));
+ const ex=node('button','Export CSV');ex.onclick=()=>exportCsv(kind);f.append(ex);container.append(f,node('div',undefined,'results'));drawRows(kind);
+}
+function filtered(kind){
+ const q=query.toLowerCase(),includes=(selection,value)=>selection===null||selection.includes(value);
+ const match=i=>{if(followFilter===null)return true;const r=record(i.id,kind),attention=followReasons(i,kind).length>0,open=recordedAction(r),closed=r.task==='Closed';return followFilter.some(v=>v==='attention'?attention:v==='open'?open:v==='closed'?closed:!attention&&!open&&!closed);};
+ if(kind==='review')return activeItems().filter(i=>match(i)&&includes(packFilter,i.pack)&&includes(statusFilter,record(i.id).outcome||'Unassessed')&&[i.id,i.title,i.source,record(i.id).owner||''].join(' ').toLowerCase().includes(q));
+ return allTests().filter(t=>match(t)&&includes(resultFilter,t.current?t.result:'Missing')&&[t.id,t.title,...t.control,classificationText(t),record(t.id,'test').owner||''].join(' ').toLowerCase().includes(q));
+}
 function drawRows(kind){let w=$('.results');if(!w)return;w.replaceChildren();let a=filtered(kind);if(!a.length){w.append(node('div',kind==='review'?'Select a profile or change your filters. No matching review items.':'Import a Maester JSON file or change your filters. No matching observations.','empty'));return;}
  if(kind==='review'){let t=table(['Review item','Latest linked evidence','Evidence outcome / action','Owner / due',''],a.map(i=>{let r=record(i.id),d=titleCell(i.title,i.id+' · '+i.pack,i.topic+' · '+i.mode),obs=node('div',observations(i.tests)||'Manual evidence only','result-details'),status=node('div',undefined,'row-status');status.append(outcomeTag(r.outcome),actionTag(r));for(const why of followReasons(i))status.append(node('span',why,'tag warn'));return [d,obs,status,followCell(i,'review'),editButton(i,'review')];}));t.classList.add('review-table');[...t.querySelectorAll('tbody tr')].forEach((tr,n)=>{if(editing?.kind==='review'&&editing.item.id===a[n].id)tr.classList.add('selected-row');});w.append(t);
  }else{let t=table(['Test','Latest verdict','Severity','Follow-up','Owner / due',''],a.map(i=>{let r=record(i.id,'test');return [titleCell(i.title,i.id,[i.control.join(' · '),classificationText(i)].filter(Boolean).join(' · ')),tag(i.current?i.result:'Not observed (last: '+i.result+')'),i.severity||'—',actionTag(r),followCell(i,'test'),editButton(i,'test')];}));t.classList.add('technical-table');[...t.querySelectorAll('tbody tr')].forEach((tr,n)=>{if(editing?.kind==='test'&&editing.item.id===a[n].id)tr.classList.add('selected-row');});w.append(t);}

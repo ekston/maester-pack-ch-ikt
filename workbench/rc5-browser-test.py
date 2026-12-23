@@ -154,8 +154,10 @@ with sync_playwright() as pw:
     upload('reportFile',{**first,'ExecutedAt':'2026-12-16T12:00:00Z','Tests':testrows[:-1]})
     page.get_by_text('Imported 6 uniquely identifiable test rows.',exact=False).wait_for()
     page.get_by_role('button',name='Technical findings').click()
-    verdict=page.get_by_label('Verdict filter')
-    verdict.select_option('NonPassed')
+    verdict=page.locator('#resultFilter')
+    verdict.locator('summary').click()
+    verdict.get_by_role('button',name='Everything except passed').click()
+    assert verdict.get_attribute('open') is not None
     assert page.locator('tbody tr').count()==6
     assert page.locator('tbody tr').filter(has_text='Not observed (last: Passed)').count()==1
     assert page.locator('tbody tr').filter(has=page.get_by_text('Passed',exact=True)).count()==0
@@ -166,9 +168,31 @@ with sync_playwright() as pw:
     page.get_by_role('textbox',name='Search').fill('Filter fixture 2')
     assert page.locator('tbody tr').count()==1
     page.get_by_role('textbox',name='Search').fill('')
-    verdict.select_option('Passed')
+    verdict.locator('summary').click()
+    verdict.get_by_role('checkbox',name='Select all verdicts').check()
+    verdict.get_by_role('checkbox',name='Select all verdicts').uncheck()
+    assert page.locator('tbody tr').count()==0
+    verdict.get_by_role('checkbox',name='Passed',exact=True).check()
     assert page.locator('tbody tr').count()==1
-    verdict.select_option('')
+    verdict.get_by_role('checkbox',name='Failed',exact=True).check()
+    verdict.get_by_role('checkbox',name='Investigate',exact=True).check()
+    assert page.locator('tbody tr').count()==3
+    assert verdict.locator('summary').inner_text()=='3 verdicts selected'
+    assert page.locator('tbody tr').filter(has_text='Not observed').count()==0
+    page.keyboard.press('Escape')
+    assert verdict.get_attribute('open') is None
+    verdict.locator('summary').click()
+    verdict.get_by_role('checkbox',name='Select all verdicts').check()
+    assert page.locator('tbody tr').count()==7
+    follow=page.locator('#followFilter')
+    follow.locator('summary').click()
+    assert verdict.get_attribute('open') is None
+    follow.get_by_role('checkbox',name='Select all follow-ups').uncheck()
+    follow.get_by_role('checkbox',name='No follow-up recorded',exact=True).check()
+    assert page.locator('tbody tr').count()==7
+    follow.get_by_role('checkbox',name='No follow-up recorded',exact=True).uncheck()
+    assert page.locator('tbody tr').count()==0
+    follow.get_by_role('checkbox',name='Select all follow-ups').check()
     assert page.locator('tbody tr').count()==7
     assert not errs,errs
     assert not [x for x in requests if x.startswith(('http:','https:'))],requests
