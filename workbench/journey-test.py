@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     assert page.locator('#overviewQueue').is_visible()
     stats=page.locator('#stats').inner_text()
     assert 'Unassessed prompts' in stats and '0\nRecorded review actions open' in stats
-    page.get_by_role('button',name='Evidence & decisions').click()
+    page.get_by_role('button',name='Evidence & decisions',exact=True).click()
     page.get_by_role('textbox',name='Search').fill('Are external collaborators confined')
     page.get_by_role('button',name='Review',exact=True).click()
     assert page.locator('#editor').is_visible()
