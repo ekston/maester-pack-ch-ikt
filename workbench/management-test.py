@@ -36,6 +36,8 @@ with sync_playwright() as pw:
     backup['testRecords']['MP.CHFINMA.1006']={'task':'Waiting','owner':'PRIVATE OWNER','due':'2000-01-01'}
     backup['custom']=[{'id':'CUSTOM.abc','title':'PRIVATE CUSTOM TITLE'}]
     backup['records']['CUSTOM.abc']={'outcome':'Evidence requested','task':'Open','owner':'PRIVATE OWNER'}
+    # Both project states are fictional; deliberately confirm replacement.
+    page.once('dialog',lambda dialog:dialog.accept())
     page.locator('#projectFile').set_input_files({'name':'synthetic-backup.json','mimeType':'application/json','buffer':json.dumps(backup).encode()})
     page.get_by_text('Project restored.',exact=True).wait_for()
     saved=export()
