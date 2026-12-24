@@ -11,7 +11,7 @@ inventory={}
 for directory in p.parent.glob('maester-pack-*'):
     manifest=json.loads((directory/'maester-pack.json').read_text())
     code=manifest['Code']
-    assert c['baseline']['packs'][code]==manifest['Version']
+    assert c['candidatePacks'][code]==manifest['Version']
     for f in (directory/'tests').glob('Test.MP.*.ps1'):
         tid=f.stem.removeprefix('Test.')
         text=f.read_text()

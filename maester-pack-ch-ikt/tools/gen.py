@@ -50,7 +50,7 @@ for t in cat['tests']:
     first = attrs[t['checks'][0]]
     a = {k: first[k] for k in ('Product', 'Feature', 'Area', 'ResourceType', 'Severity', 'UserImpact', 'ImplementationCost')}
     a['Mitre'] = merge(attrs[c]['Mitre'] for c in t['checks'])
-    a['Service'] = merge(attrs[c]['Service'] for c in t['checks'])
+    a['Service'] = (chr(39) + t['serviceOverride'] + chr(39)) if t.get('serviceOverride') else merge(attrs[c]['Service'] for c in t['checks'])
     a['License'] = merge(attrs[c]['License'] for c in t['checks'])
     lines = ["        Id = '%s'" % tid, "        Title = '%s (%s)'" % (ps(t['title']), t['m'])]
     if t.get("implementation") == "guarded-app-consent":
@@ -114,6 +114,13 @@ for t in cat['tests']:
           "<!--- Results --->\n%%TestResult%%\n") % (
         t['m'], cat['measures'][t['m']], 'check' if len(t['checks']) == 1 else 'checks', links, t['m'], t['s'], t['scope'],
         t['reading'], t['notshown'], links, PDF_EN)
+    if t['n'] in (1001,1002,1003,1004,1005,1007,1008):
+        md = md.replace('**What a fail means.** At least one built-in check failed. Read its own result under **What Maester found**.', '**Non-pass.** A native failure or a matched predicate with unresolved scope is reported as Investigate, not a finding against the Swiss measure. A skipped underlying check provides no verdict; execution or retrieval errors remain errors.')
+        md = md.replace('and reports the verdict under', 'and evaluates the reference predicate under')
+    if t['n'] in (1006,1010):
+        md = md.replace('**What a fail means.** At least one built-in check failed. Read its own result under **What Maester found**.', '**Non-pass.** A native failure is Failed for the technical predicate only. A native pass with unresolved inventory is Investigate. Skipped means no verdict; retrieval errors remain errors.')
+    if t['n'] == 1016:
+        md = md.replace('#### Related links', '#### Related links\n\n- [Microsoft Learn: authorisation and permission grant policies](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/user-consent). The documented owned-resource-only example is a sufficient condition; other policy IDs are not automatically accepted.')
     if t['n'] >= 1018:
         md = md.replace('and reports the verdict', 'and reports its verdict').replace('At least one built-in check failed. Read its own result under **What Maester found**.', 'The native reference predicate was not met. This is not a finding against the whole Swiss measure. Review applicability, actual configuration and alternative controls with the owner.').replace('Follow the remediation of %s.' % links, "Review %s and the organisation's policy before changing settings." % links).replace(PDF_EN, source)
     if t.get("implementation") == "guarded-app-consent":
@@ -152,7 +159,7 @@ manifest = {
     "Guid": guid,
     "Name": "Swiss ICT minimum standard 2023, technical evidence",
     "Description": "Mapping aid from Maester checks to the Swiss IKT-Minimalstandard 2023: %d of 108 measures have a partial test, none a direct one, all on the Microsoft 365 side. A result is technical evidence for the clause its test names; it never says that an organisation meets the standard, and it gives no maturity score. Not made, reviewed or endorsed by BACS or BWL." % len(covered),
-    "Version": "0.1.2-rc.5",
+    "Version": "0.1.2-rc.6",
     "Publisher": "ekston",
     "License": "MIT",
     "Homepage": REPO,

@@ -15,6 +15,7 @@ foreach ($file in $files) {
 . "$root/maester-pack-ch-bund/helpers/Test-MtChbundGraphValue.ps1"
 . "$root/maester-pack-ch-bund/helpers/Test-MtChbundDirectConnectBlock.ps1"
 . "$root/maester-pack-ch-finma/helpers/Invoke-MtChfinmaReferenceCheck.ps1"
+. "$root/maester-pack-ch-finma/helpers/Get-MtChfinmaRegistrationGrantReview.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaRemoteDomainForwarding.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaSharingCeiling.ps1"
 . "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaConsentRestriction.ps1"
@@ -26,12 +27,13 @@ function Get-RemoteDomain { [CmdletBinding()]param(); if ($script:domainError) {
 function Assert-Equal($actual,$expected,$label) { if ($null -eq $expected) {if ($null -ne $actual) {throw "$label expected null"}} elseif ($actual -ne $expected) {throw "$label expected $expected, got $actual"} }
 function Assert-Throws([scriptblock]$action,[string]$label) { $caught=$false;try { $null=& $action } catch { $caught=$true }; if(-not $caught){throw "$label expected error"} }
 foreach ($status in @('Passed','Failed','Investigate','Skipped','NotRun')) {
-    $script:rows = @([pscustomobject]@{Result=$status;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic detail'}})
+    $script:rows = @([pscustomobject]@{Id='FAKE';Result=$status;ReasonDetail='synthetic';ResultDetail=@{TestResult='synthetic detail'}})
     $script:detail=$null;$x=Invoke-MtChbundBuiltIn -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}elseif($status -eq 'Failed'){$false}else{$null};Assert-Equal $x $expect "BUND $status";Assert-Equal $script:detail.Investigate ($status -eq 'Investigate') "BUND flag $status"
     $script:detail=$null;$x=Invoke-MtChfinmaReferenceCheck -Id 'FAKE';$expect=if($status -eq 'Passed'){$true}else{$null};Assert-Equal $x $expect "FINMA $status";Assert-Equal $script:detail.Investigate ($status -in @('Failed','Investigate')) "FINMA flag $status"
     if ($status -in @('Skipped','NotRun')) {Assert-Equal $script:detail.SkippedBecause 'Custom' "skip $status"}
 }
-foreach ($case in @('Error','Unknown')) {$script:rows=@([pscustomobject]@{Result=$case});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} "FINMA $case";Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} "BUND $case"}
+foreach ($case in @('Error','Unknown')) {$script:rows=@([pscustomobject]@{Id='FAKE';Result=$case});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} "FINMA $case";Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} "BUND $case"}
+$script:rows=@([pscustomobject]@{Id='WRONG';Result='Passed'});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Mismatched FINMA result';Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} 'Mismatched BUND result'
 $script:rows=@();Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Missing native result';Assert-Throws {Invoke-MtChbundBuiltIn -Id FAKE} 'Missing native result BUND'
 $script:rows=@([pscustomobject]@{Result='Passed'},[pscustomobject]@{Result='Passed'});Assert-Throws {Invoke-MtChfinmaReferenceCheck -Id FAKE} 'Duplicate native results'
 $script:graphError=$false
@@ -55,10 +57,14 @@ foreach ($value in @('disabled','existingExternalUserSharingOnly','externalUserS
     foreach ($workload in @('SharePoint','OneDrive')) {
         $script:detail=$null
         $x=Test-MtChfinmaSharingCeiling -Workload $workload
-        $pass=if($workload -eq 'SharePoint'){$value -ne 'externalUserAndGuestSharing'}else{$value -in @('disabled','existingExternalUserSharingOnly')}
+        $pass=if($workload -eq 'SharePoint'){$value -ne 'externalUserAndGuestSharing'}else{$value -eq 'disabled'}
         $expect=if($pass){$true}else{$null}
         Assert-Equal $x $expect "$workload $value"
         Assert-Equal $script:detail.Investigate (-not $pass) "$workload flag $value"
+        if ($workload -eq 'OneDrive') {
+            if ($pass -and $script:detail.Result -notmatch 'Inferred evidence; the separate OneDrive setting was not read') { throw 'OneDrive pass must state evidence provenance' }
+            if (-not $pass -and $script:detail.Result -notmatch 'unresolved evidence, not a detected OneDrive deviation') { throw 'OneDrive inconclusive must not assert a deviation' }
+        }
     }
 }
 foreach ($case in @(@{},@{sharingCapability=$null},@{sharingCapability='unknownFutureValue'},@{sharingCapability=1})) {
@@ -229,8 +235,11 @@ if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.1.1)){throw 'Expected e
 $script:privRoles=@([pscustomobject]@{id='role'})
 $script:privInstances=@()
 if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1)){throw 'Expected empty PIM review'}
-$script:privInstances=@([pscustomobject]@{roleDefinitionId='role';principalId='principal'})
-Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1) '' 'Nonempty privileged inventory'
+$script:privInstances=@([pscustomobject]@{roleDefinitionId='role';principalId='principal';assignmentType='Activated'})
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1) '' 'Nonempty privileged inventory with activated assignment'
+$script:privInstances[0].assignmentType='Assigned'
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.3.1)){throw 'Permanent emergency assignment must be reviewed'}
+$script:privInstances[0].assignmentType='Activated'
 $script:chiktRows['CISA.MS.AAD.1.1']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.1.1 -Result Passed)
 Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.1.1 -Reading 'Synthetic') $null 'Native pass plus empty CA is investigate'
 Assert-Equal $script:detail.Investigate $true 'Guard investigation flag'
@@ -241,10 +250,89 @@ $script:caPolicies=@([pscustomobject]@{id='reg';state='enabled';conditions=@{use
 Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10) '' 'Registration URN recognized'
 $script:caPolicies[0].conditions.users.excludeUsers=@('synthetic')
 if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.10)){throw 'Expected registration scope review'}
+# FINMA trusted registration is a hybrid ambition; test the wrapper, not just its scope guard.
+function New-RegistrationPolicy {
+    [pscustomobject]@{
+        id='registration'; displayName='Untrusted label'; state='enabled'
+        conditions=@{users=@{includeUsers=@('All');excludeUsers=@();excludeGroups=@();excludeRoles=@()};applications=@{includeUserActions=@('urn:user:registersecurityinfo');excludeApplications=@()};clientAppTypes=@('all')}
+        grantControls=@{operator='OR';builtInControls=@('compliantDevice');termsOfUse=@();customAuthenticationFactors=@();authenticationStrength=$null}
+    }
+}
+$regId='CIS.M365.5.2.2.10'
+$script:chiktRows[$regId]=@(New-SyntheticChiktRow -Id $regId -Result Passed)
+$script:caPolicies=@(New-RegistrationPolicy)
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Compliant-device OR sole grant'
+if ($script:detail.Result -notmatch 'hybrid join alone does not demonstrate compliance') { throw 'Registration pass omitted caveat' }
+$script:caPolicies[0].grantControls.builtInControls=@('compliantDevice','domainJoinedDevice')
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Compliant or hybrid-joined'
+# Documented Graph beta metadata is not an alternate grant. Exercise dictionary and JSON-object forms.
+$script:caPolicies=@(New-RegistrationPolicy)
+$script:caPolicies[0].grantControls['authenticationStrength@odata.context']='https://graph.microsoft.com/beta/$metadata#synthetic'
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Graph-shaped compliant-device policy'
+$script:caPolicies=@(($script:caPolicies[0] | ConvertTo-Json -Depth 20 | ConvertFrom-Json))
+$script:caPolicies[0].grantControls.builtInControls=@('compliantDevice','domainJoinedDevice')
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Graph-shaped compliant-or-hybrid policy'
+$script:caPolicies[0].grantControls.authenticationStrength=@{id='synthetic'}
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Annotation must not mask a populated strength'
+foreach ($case in @('termsOfUse','customAuthenticationFactors','authenticationStrength','futureGrant','extraBuiltIn','duplicate','malformed','missing','narrowed','exclude','appFilter','wrongAction','reportOnly','strongerAnd','strongAuthOnly','unknownCondition','unknownUserScope','unknownAppScope','unknownPolicy','unknownAnnotation','clientAppTypesNull','servicePrincipalRisk','wrongUser')) {
+    $script:caPolicies=@(New-RegistrationPolicy)
+    $policy=$script:caPolicies[0]
+    switch ($case) {
+        'termsOfUse' {$policy.grantControls.termsOfUse=@('synthetic')}
+        'customAuthenticationFactors' {$policy.grantControls.customAuthenticationFactors=@('synthetic')}
+        'authenticationStrength' {$policy.grantControls.authenticationStrength=@{id='synthetic'}}
+        'futureGrant' {$policy.grantControls.futureGrant=@('synthetic')}
+        'extraBuiltIn' {$policy.grantControls.builtInControls=@('compliantDevice','mfa')}
+        'duplicate' {$policy.grantControls.builtInControls=@('compliantDevice','compliantDevice')}
+        'malformed' {$policy.grantControls.builtInControls='compliantDevice'}
+        'missing' {$policy.grantControls=$null}
+        'narrowed' {$policy.conditions.locations=@{includeLocations=@('synthetic')}}
+        'exclude' {$policy.conditions.users.excludeUsers=@('synthetic')}
+        'appFilter' {$policy.conditions.applications.applicationFilter=@{mode='exclude';rule='synthetic'}}
+        'wrongAction' {$policy.conditions.applications.includeUserActions=@('synthetic');$policy.displayName='Register security information'}
+        'reportOnly' {$policy.state='enabledForReportingButNotEnforced'}
+        'strongerAnd' {$policy.grantControls.operator='AND';$policy.grantControls.builtInControls=@('compliantDevice','mfa')}
+        'strongAuthOnly' {$policy.grantControls.builtInControls=@();$policy.grantControls.authenticationStrength=@{id='synthetic'}}
+        'unknownCondition' {$policy.conditions.futureCondition=@{scope='synthetic'}}
+        'unknownUserScope' {$policy.conditions.users.excludeFuturePrincipals=@('synthetic')}
+        'unknownAppScope' {$policy.conditions.applications.futureFilter=@{mode='exclude'}}
+        'unknownPolicy' {$policy | Add-Member -NotePropertyName futurePolicyScope -NotePropertyValue @{scope='synthetic'}}
+        'unknownAnnotation' {$policy.grantControls['futureGrant@odata.context']='synthetic'}
+        'clientAppTypesNull' {$policy.conditions.clientAppTypes=$null}
+        'servicePrincipalRisk' {$policy.conditions.servicePrincipalRiskLevels=@('high')}
+        'wrongUser' {$policy.conditions.users.includeUsers=@('synthetic')}
+    }
+    Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null "Registration $case must not pass"
+    Assert-Equal $script:detail.Investigate $true "Registration $case review flag"
+}
+$script:caPolicies=@((New-RegistrationPolicy),(New-RegistrationPolicy))
+$script:caPolicies[1].id='registration2'
+$script:caPolicies[1].grantControls.builtInControls=@('mfa')
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Additional registration policy requires combined-design review'
+if ($script:detail.Result -notmatch 'additional policies may strengthen protection') { throw 'Multiple registration policies misreported' }
+$script:caPolicies[1].state='disabled'
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $true 'Disabled additional registration policy does not block comparison'
+$script:caPolicies=@()
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Missing registration inventory'
+$script:chiktRows[$regId]=@(New-SyntheticChiktRow -Id $regId -Result Failed)
+Assert-Equal (Invoke-MtChfinmaReferenceCheck -Id $regId) $null 'Native non-match may be an alternative'
+if ($script:detail.Result -notmatch 'separate hybrid evidence') { throw 'Registration non-match omitted hybrid review' }
 $script:caPolicies=@([pscustomobject]@{id='mfa';state='enabled';conditions=@{users=@{includeUsers=@('All')};applications=@{includeApplications=@('All')}};grantControls=@{authenticationStrength=@{id='custom';displayName='Multifactor authentication'}}})
 if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2)){throw 'Custom strength name must not establish built-in ID'}
 $script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000002'
 Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Known built-in MFA strength'
+$script:caPolicies[0].conditions.applications.applicationFilter=@{mode='exclude';rule='synthetic'}
+if(-not (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2)){throw 'Excluded app filter must require review'}
+$script:caPolicies[0].conditions.applications.Remove('applicationFilter')
+$script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000004'
+$script:caPolicies[0].grantControls.operator='OR'
+foreach($field in @('termsOfUse','customAuthenticationFactors','builtInControls')){
+    $script:caPolicies[0].grantControls[$field]=@('synthetic')
+    if(-not (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.3.6)){throw "Alternative grant $field must require review"}
+    $script:caPolicies[0].grantControls.Remove($field)
+}
+Assert-Equal (Get-MtChiktReferenceScopeReview -Id CISA.MS.AAD.3.6) '' 'Strength alone'
+$script:caPolicies[0].grantControls.authenticationStrength.id='00000000-0000-0000-0000-000000000002'
 $script:caPolicies += [pscustomobject]@{id='session';state='enabled';conditions=@{users=@{includeUsers=@('All')}};grantControls=$null}
 Assert-Equal (Get-MtChiktReferenceScopeReview -Id CIS.M365.5.2.2.2) '' 'Unrelated session-only policy'
 Write-Host "PASS: $($files.Count) PowerShell files parsed and offline helper mock cases passed. Engine and live tenant validation still required."
@@ -286,6 +374,13 @@ foreach($platform in @('iOS','Android')){
     $script:responses[$uri]=@{value=@($policy)}
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $true "Matching $platform transfer"
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Encryption) $true "Matching $platform encryption"
+    $policy.assignments+=@{target=@{'@odata.type'='#microsoft.graph.exclusionGroupAssignmentTarget';groupId=$id2}}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Included plus excluded target'
+    $policy.assignments=@($policy.assignments[0])
+    $other=$policy.Clone();$other.id='other';$other.saveAsBlocked=$false
+    $script:responses[$uri]=@{value=@($policy,$other)}
+    Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Conflicting second assigned policy'
+    $script:responses[$uri]=@{value=@($policy)}
     $policy.isAssigned=$false
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Contradictory assignment'
     $policy.isAssigned=$true
@@ -306,3 +401,20 @@ foreach($platform in @('iOS','Android')){
     Assert-Equal (Test-MtChiktTargetedMamPolicy -Platform $platform -Setting Transfer) $null 'Empty MAM inventory is investigate'
 }
 Write-Host 'PASS: second-tranche CH-IKT predicate mocks'
+
+# Review D regressions for native positive-evidence guards.
+function Get-MtRoleMember { [CmdletBinding()]param([string]$RoleId); $script:gaMembers }
+$script:gaMembers=@()
+$script:chiktRows['CISA.MS.AAD.7.2']=@(New-SyntheticChiktRow -Id CISA.MS.AAD.7.2 -Result Passed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.7.2 -Reading 'Synthetic') $null 'Zero observed GA users cannot pass'
+$script:gaMembers=@(@{id=$id1;'@odata.type'='#microsoft.graph.user'})
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id CISA.MS.AAD.7.2 -Reading 'Synthetic') $true 'Nonempty GA user evidence'
+function Invoke-MtGraphRequest { [CmdletBinding()]param([string]$RelativeUri,[string]$Filter,[string[]]$Select); if($RelativeUri -ne 'users'){throw 'Unexpected endpoint'}; $script:enabledUsers }
+$script:enabledUsers=@()
+$script:chiktRows['DISA.V-270204']=@(New-SyntheticChiktRow -Id DISA.V-270204 -Result Passed)
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic') $null 'Empty enabled user inventory'
+$script:enabledUsers=@(@{id=$id1;accountEnabled=$true})
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic') $null 'Missing inactivity timestamps'
+$script:enabledUsers[0].createdDateTime='2026-12-20T00:00:00Z'
+Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic') $true 'Complete enabled user evidence'
+Write-Host 'PASS: Review D positive-evidence guard regressions'

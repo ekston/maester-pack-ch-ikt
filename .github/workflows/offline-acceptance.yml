@@ -38,6 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - run: pwsh -NoProfile -File validation/offline-powershell.ps1
+      - run: python3 validation/test-runtime-acceptance.py
 
   native-pack-scan:
     runs-on: ubuntu-latest
@@ -73,6 +74,8 @@ jobs:
         run: |
           .venv/bin/python workbench/rc5-browser-test.py
           .venv/bin/python workbench/storage-test.py
+          .venv/bin/python workbench/journey-test.py
+          .venv/bin/python workbench/management-test.py
       - name: Existing Chromium regressions
         if: matrix.browser == 'chromium'
         run: |

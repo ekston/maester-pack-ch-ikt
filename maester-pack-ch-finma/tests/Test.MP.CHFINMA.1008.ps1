@@ -1,7 +1,7 @@
 function Test-MtChfinmaRestrictUserConsent {
     <#
     .SYNOPSIS
-    Advisory reference ambition: Require authorised approval for ordinary user consent to third-party applications.
+    Unadmitted evidence lead: Require authorised approval for ordinary user consent to third-party applications.
     .DESCRIPTION
     Informed by FINMA 2023/1 margin nos. 64; not a regulatory prescription.
     .LINK
@@ -9,7 +9,7 @@ function Test-MtChfinmaRestrictUserConsent {
     #>
     [MaesterTest(
         Id = 'MP.CHFINMA.1008',
-        Title = 'Require authorised approval for ordinary user consent to third-party applications (reference ambition)',
+        Title = 'Require authorised approval for ordinary user consent to third-party applications (unadmitted evidence lead)',
         Product = 'entra',
         Feature = 'app-consent',
         Area = 'applications',
@@ -18,9 +18,8 @@ function Test-MtChfinmaRestrictUserConsent {
         UserImpact = 'Medium',
         ImplementationCost = 'Medium',
         Mitre = ('T1528', 'T1566.002'),
-        Control = 'ch-finma-reference:APP-CONSENT',
         Service = 'Graph',
-        Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-Partial'),
+        Tag = ('CHFINMA', 'CHFINMA-Advisory', 'CHFINMA-EvidenceLead'),
         Author = 'ekston',
         Permission = 'Graph:Scope:Policy.Read.All'
     )]

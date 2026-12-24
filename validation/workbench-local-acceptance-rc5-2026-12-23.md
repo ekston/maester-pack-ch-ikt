@@ -1,0 +1,10 @@
+# Scoped actual Workbench RC5 acceptance — 23 December 2026
+
+Candidate `6acf9e939dde24429da291c16ccd69cf3b9cb9d1`; Workbench 0.6-rc.4, catalogue 0.4.3, CHFINMA 0.2.2-rc.5, Maester 3.0.0. The operator exercised the local desktop file-based Workbench with private actual development-tenant reports. [Installed runtime acceptance](runtime-acceptance-finma-rc5-2026-12-23.md) and [browser CI](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/51190403144) passed for this candidate.
+
+- Operator confirmed review-note persistence through export, close and reimport.
+- Local backup metadata corroborated migration from catalogue 0.4.2 to 0.4.3, retaining two prior runs. Operator screenshot confirmed the old-predicate warning on the RC4 OneDrive observation.
+- Subsequent operator screenshot confirmed three run-history entries, with RC5 latest and correct aggregate counts (11 Passed, 3 Failed, 23 Investigate, 7 Skipped, no ambiguous rows, Error or NotRun). All three displayed pack identities have the intended versions and Ready status. Historical comparison is explicitly indicative for differing versions.
+- A local read-only test of the exact Workbench predicateVersionWarning, classificationText and allTests functions using projected public pack metadata and the two affected test IDs from the actual reports confirmed both MP.CHFINMA.1007 and 1010 select the latest observation and have no outdated-predicate notice for RC5; the RC4 notices remain present. Their imported verdicts remain Investigate. The operator screenshot shows run history rather than the two current finding rows; this last check is a local logic verification, not a direct visual observation of those rows.
+
+**Scoped local gate met.** No report, backup, screenshots, tenant IDs, notes or personal data are committed. This does not establish full usability, design approval, security assurance, predicate coverage or regulatory compliance. The design and naming remain a separate workstream; source admission, licensed evidence and publication approval remain open. No further tenant run needed for this candidate solely for the scoped local gate.

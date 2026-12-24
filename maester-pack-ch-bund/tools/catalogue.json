@@ -125,7 +125,7 @@
       "scope": "Tenant authentication methods policy; federal employee population is a subset",
       "rule": "The federal employee authentication methods table disallows Software OATH for the defined employee M365 context; privileged and emergency access are governed by AR015.",
       "passmsg": "Migration is complete, third-party software OATH is disabled, and the separate Microsoft Authenticator OTP flag explicitly reports false.",
-      "limit": "Configuration evidence only; does not establish effective authentication events, external identity-provider methods, or employee-population coverage. Enabled methods may be limited to identities outside the federal scope; review exceptions. Authenticator push and passwordless sign-in are distinct from its OTP code. The beta OTP property is optional evidence: if absent or unrecognised, review it manually. Do not disable Authenticator as a whole to obtain a pass.",
+      "limit": "Configuration evidence only; does not establish effective authentication events, external identity-provider methods, or employee-population coverage. Enabled methods may be limited to identities outside the federal scope; review exceptions. Authenticator push and passwordless sign-in are distinct from its OTP code. The beta OTP property must be explicitly false to pass; if absent or unrecognised, review it manually. Do not disable Authenticator as a whole to obtain a pass.",
       "remedy": "Review Entra admin centre > Authentication methods > Policies > Software OATH. Identify affected users and approved alternatives, then pilot changes. Do not lock out emergency or other authorised identities.",
       "service": "Graph",
       "product": "entra",

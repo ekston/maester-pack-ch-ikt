@@ -1,3 +1,8 @@
+## 0.1.2-rc.6 (2026-12-21) — unpublished review candidate
+
+- Consolidated RC5 reviewer corrections; installed runtime acceptance pending for the new digest.
+- Guard app filters, alternate grants, permanent privileged assignments, inventory gaps and conflicting MAM policies; align help and permission metadata.
+
 ## 0.1.2-rc.5 (2026-12-16)
 
 - Guard shared mailbox identity inventory completeness (1011).

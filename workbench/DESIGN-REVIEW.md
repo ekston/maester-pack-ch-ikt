@@ -1,4 +1,4 @@
-# Workbench 0.7 — design review synthesis and proposed implementation direction
+# Workbench design review — historical proposals and Second Reading direction
 
 16 December 2026 · Proposal for maintainer review. Baseline: [0.6-rc.1 / f72f64b](https://github.com/ekston/maester-pack-ch-ikt/tree/f72f64b2d8ba27c66f15468d48706e609949e1d5), [all seven CI jobs passed](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/49891010240). No pack change, release or change to saved project format is authorised by this document.
 
@@ -48,3 +48,15 @@ Preserve Maester 3.0.0 baseline and all 44 technical / 65 review IDs. Preserve p
 Claude's vanilla HTML concept is the most directly useful interaction and visual reference. The later React/Vite source contains useful edge cases, pagination, provenance and detailed inspector/engine ideas; the earlier React concept offers a useful alternative attention lens. Use the two text reviews to challenge semantics. Do not copy any engine, package or design archive wholesale; even a synthetic prototype that appears to work has not passed our contract. Keep the submitted prototypes private unless explicitly authorised for publication.
 
 **Proposed next milestone:** implement the 0.7 shell and persistent review inspector on the existing tested engine; run all browser and pack gates before expanding functionality.
+
+## 24 December 2026 — 0.8 visual direction
+
+Maintainer preferred the 0.8 review workflow after comparing identical two-run fictional assessments. A further four blind AI-generated design exercises were submitted independently (Corroborate, Swiss 365, Dossier, Evidence Ledger). All proposed warm paper and dark ink rather than a cool blue-grey dashboard. The submissions were React/Vite source archives, not standalone builds; reviewed statically, not executed or used as application code. A private appearance study over the existing 0.8 demo compared their design tokens and visual emphasis. The owner agreed to follow Dossier's document-like, light-navigation direction and Corroborate's visual distinction between the three evidence layers, and expressed a preference for Swiss 365's colour palette.
+
+Implement the resulting art direction in 0.8-preview.2: warm pale paper and charcoal text; serif document headings with locally available fallbacks; ruled surfaces and low-radius controls; restrained red only in the masthead and active-navigation marker; dark primary actions; explicit labelled lanes with deep teal, muted plum and ochre rules. Status words remain visible and semantic warning/failure colours remain distinct. Red is not a new evidence outcome or official Swiss affiliation. No external fonts, added dependencies, theme picker, additional stored fields, different verdict predicates, or source-admission changes.
+
+0.8-preview.1 remains the pinned interaction checkpoint at [9f4cfbc](https://github.com/ekston/maester-pack-ch-ikt/tree/9f4cfbceaad30dd4da80628918225b0adaf62443). The display name remains provisional. Browser regressions and scoped actual desktop acceptance are required before a separately approved labelled preview; this decision is not release authorisation.
+
+## Owner decision — 24 December 2026
+
+The 0.8 interaction and editorial dossier design were accepted; freeze the appearance for the preview. The application is **Second Reading — Security assessment review**; Swiss Maester remains the benchmark project and Maester the upstream engine. Naming exploration identified unrelated existing software names; this is a qualified project name, not trademark clearance. Use the existing repository, file path, browser storage key, schema, review IDs and catalogue. No source admission or technical behaviour changes follow from this naming decision. The earlier working title and aesthetic proposals above are historical.

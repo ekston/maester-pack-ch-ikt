@@ -10,11 +10,11 @@ function Test-MtChiktConsentRestriction {
     $review = 0
     foreach ($entry in $policies) {
         if ($entry -isnot [string] -or [string]::IsNullOrWhiteSpace($entry)) { throw 'Malformed permission-grant policy identifier.' }
-        # Only the explicitly documented owned-resource policy is compatible with this sufficient predicate.
+        # Microsoft Learn documents this exact owned-resource-only example: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/user-consent
         if ($entry -ne 'ManagePermissionGrantsForOwnedResource.DeveloperConsent') { $review++ }
     }
     $detail = "Default-user grant policies observed: $($policies.Count); policies requiring review: $review. This is the default role only, not an inventory of existing grants."
-    if ($review -eq 0) { Add-MtTestResultDetail -Result "$detail Reference predicate matched."; return $true }
+    if ($review -eq 0) { Add-MtTestResultDetail -Result "$detail Technical predicate matched."; return $true }
     Add-MtTestResultDetail -Result "$detail Review self-consent and custom policy definitions, approval paths and alternatives." -Investigate
     return $null
 }

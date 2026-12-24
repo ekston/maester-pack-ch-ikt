@@ -1,3 +1,22 @@
+## 0.2.2-rc.5 (2026-12-22) — unpublished corrective candidate
+
+- Recognise the documented Graph authentication-strength annotation, while retaining checks for real grants and unknown populated scope fields.
+- Clarify combined registration policies and emergency exclusions; do not remove safeguards to force a pass.
+- Preserve the 1007 inferred predicate, identify optional direct native OneDrive evidence, and clarify source limitations.
+- No new service, permission, regulatory claim or admission. Fresh digest validation required.
+
+## 0.2.2-rc.4 (2026-12-22) — unpublished owner-review candidate
+
+- Incorporate eleven scoped owner decisions and additional corroborating or historical sources, without promoting admission status.
+- Tighten 1007 inference to an internal-only SharePoint ceiling; direct OneDrive evidence and governed exceptions remain manual.
+- Guard 1010 against alternative OR grants and narrowing conditions; recognise controlled alternatives through hybrid review.
+- Retain all IDs, permissions, read-only execution and six/five classification; fresh validation required.
+
+## 0.2.2-rc.3 (2026-12-21) — unpublished review candidate
+
+- Consolidated RC5 reviewer corrections; installed runtime acceptance pending for the new digest.
+- Guard CA/PIM scope, align source claims, and move 1008 to unmapped evidence lead pending recommendation-level source review.
+
 # Changelog
 
 ## 0.2.2-rc.2 — unpublished

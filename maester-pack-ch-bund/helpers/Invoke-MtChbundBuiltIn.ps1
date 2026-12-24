@@ -5,6 +5,7 @@ function Invoke-MtChbundBuiltIn {
     $rows = @(Invoke-MtTest -Id $Id -ErrorAction Stop)
     if ($rows.Count -ne 1 -or $null -eq $rows[0]) { throw "Expected one result for $Id; received $($rows.Count)." }
     $row = $rows[0]
+    if ([string]$row.Id -ne $Id) { throw "Underlying result ID does not match $Id." }
     $detail = "Underlying test: $Id ($($row.Result))."
     if ($row.ResultDetail.TestResult) { $detail += "`n`n$($row.ResultDetail.TestResult)" }
     switch ([string]$row.Result) {

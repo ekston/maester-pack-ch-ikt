@@ -5,7 +5,7 @@ function Test-MtChiktAuditLogEnabled {
 
     .DESCRIPTION
     A pass supports the producing-logs part of PR.PT-1 for Microsoft 365: the unified audit log records activity and mailbox auditing is enabled.
-    It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs.
+    It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs. Relies on the pinned Maester Exchange Online cmdlet resolution; ambiguous Exchange/Security & Compliance connections require review.
 
     .LINK
     https://www.bacs.admin.ch/dam/en/sd-web/dJRSfIeFXoTP/ikt-minimalstandard-2023-en.pdf

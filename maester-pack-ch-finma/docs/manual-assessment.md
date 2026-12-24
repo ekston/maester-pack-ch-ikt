@@ -41,3 +41,15 @@ Reference: MP.CHFINMA.1005–1007. Review the tenant ceiling, but also the busin
 ## Record the outcome
 
 Copy this record for each question: `ID | applicable scope | source | approved policy | observed evidence link/date | exceptions and alternatives | review outcome | accountable owner | next review`. A pass against a native check is not a substitute for this record.
+
+## Owner-reviewed hybrid evidence — RC4
+
+| Review | Direct evidence to record, separately from Maester verdict |
+|---|---|
+| 1007 OneDrive | Internal-only inferred only when SharePoint ceiling is disabled; otherwise obtain the direct OneDrive Admin Center sharing slider or validated read-only property. Record value, scope, date, evidence reference, owner and governed SharePoint/Teams collaboration design. Inconclusive inference is not a detected deviation; for justified external-sharing exceptions record risk, compensating controls and review date. |
+| 1010 Registration | Record actual registration-policy target, all grant combinations, user/application exclusions and additional scope conditions. Managed-device configuration is an automated reference; hybrid join alone does not establish compliance. Verify controlled strong authentication, identity proofing and scoped/time-limited TAP issuance, supervised first enrolment, new/replacement/guest devices, recovery and actual registration events. Record the alternative rationale and evidence, not just a named policy. |
+| 1008 Consent | Functioning approval process, existing grants, roles, application-only access, restricted low-risk alternative and documented developer-owned-resource exception. |
+| 1009 Device code | Document authorised usage, device and scope restrictions, operational exceptions and sign-in monitoring. |
+| 1011 DKIM | Verify actual sending domains and gateways, public DNS selectors/keys, representative delivered signatures and DMARC alignment separately. |
+
+In Workbench use the linked CHFINMA.EXT.02/03 and CHFINMA.REV.02 reviews. Record scope and evidence references before marking supported; record explicit rationale for an alternative. A manual decision never rewrites the technical result. Older or unknown pack versions do not establish the revised 1007/1010 predicates. All decisions remain advisory and subject to independent admission.

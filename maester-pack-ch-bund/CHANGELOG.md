@@ -1,3 +1,8 @@
+## 0.1.2-rc.4 (2026-12-21) — unpublished review candidate
+
+- Consolidated RC5 reviewer corrections; installed runtime acceptance pending for the new digest.
+- Assert native result ID; correct source-scope and beta OTP help.
+
 # Changelog
 
 ## 0.1.2-rc.3 — unpublished

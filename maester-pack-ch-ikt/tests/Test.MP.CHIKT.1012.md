@@ -4,7 +4,7 @@ This test runs the built-in checks [CIS.M365.3.1.1](https://maester.dev/docs/tes
 
 **What a pass supports.** A pass supports the producing-logs part of PR.PT-1 for Microsoft 365: the unified audit log records activity and mailbox auditing is enabled.
 
-**What it does not show.** It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs.
+**What it does not show.** It does not show the log requirements PR.PT-1 asks the organisation to define, nor that anyone checks the logs. Relies on the pinned Maester Exchange Online cmdlet resolution; ambiguous Exchange/Security & Compliance connections require review.
 
 **What a fail means.** At least one built-in check failed. Read its own result under **What Maester found**.
 

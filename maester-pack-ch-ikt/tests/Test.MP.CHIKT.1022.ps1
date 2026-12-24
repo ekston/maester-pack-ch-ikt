@@ -19,8 +19,9 @@ function Test-MtChiktCollaborationMalwareDetection {
         ResourceType = 'Tenant',
         Severity = 'Medium',
         Control = 'ch-ikt-2023:DE.CM-4',
-        Service = ('ExchangeOnline', 'Graph'),
+        Service = 'ExchangeOnline',
         License = 'ATP_ENTERPRISE',
+        Permission = ('ExchangeOnline:Cmdlet:Get-AtpPolicyForO365'),
         Tag = ('CHIKT', 'CHIKT-Partial'),
         Author = 'ekston'
     )]

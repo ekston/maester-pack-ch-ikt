@@ -4,13 +4,13 @@ The federal employee authentication methods table disallows Voice call for the d
 
 **Evidence strength:** partial. **Scope:** Tenant authentication methods policy; federal employee population is a subset.
 
-Reads the migration state and the selected Graph v1.0 method configuration. For software OATH, also reads the documented Microsoft Authenticator OTP switch through the Graph beta endpoint. Beta property absence is unresolved evidence, not a pass.
+Reads the migration state and the selected Graph v1.0 method configuration.
 
 **What a pass supports:** Migration is complete and Voice call is disabled in the tenant authentication methods policy.
 
 **Limitations:** Configuration evidence only; does not establish effective authentication events, external identity-provider methods, or employee-population coverage. Enabled methods may be limited to identities outside the federal scope; review exceptions.
 
-**Non-pass:** An incomplete migration, enabled method or unresolved Authenticator OTP state is Investigate. Missing required modern method data or retrieval errors remain errors. This does not establish non-conformity of the federal employee population.
+**Non-pass:** An incomplete migration or enabled method is Investigate. Missing required modern method data or retrieval errors remain errors. This does not establish non-conformity of the federal employee population.
 
 #### Remediation action
 

@@ -14,6 +14,8 @@ Review the actual permission-grant policy definitions, default-user consent sett
 
 #### Related links
 
+- [Microsoft Learn: authorisation and permission grant policies](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/user-consent). The documented owned-resource-only example is a sufficient condition; other policy IDs are not automatically accepted.
+
 - [ICT minimum standard 2023 (English PDF, BACS)](https://www.bacs.admin.ch/dam/en/sd-web/dJRSfIeFXoTP/ikt-minimalstandard-2023-en.pdf). Measure text quoted under CC BY 4.0; published by FONES/BWL, now maintained by BACS.
 
 <!--- Results --->

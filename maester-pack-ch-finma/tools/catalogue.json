@@ -36,9 +36,9 @@
       "asd_support": "Requires phishing-resistant MFA for human users of online services and systems; the administrator subset is within that objective.",
       "rationale": "Credential compromise can allow privileged access to tenant resources and critical data. Stronger authentication reduces phishing exposure.",
       "scope": "Entra ID highly privileged roles and Conditional Access policy as evaluated by the underlying CISA check.",
-      "limitation": "Does not establish complete effective policy coverage, actual authentication events, workload identity protection, the complete privileged population, or protection of critical data outside the tenant.",
+      "limitation": "Does not establish complete effective policy coverage, actual authentication events, workload identity protection, the complete privileged population, or protection of critical data outside the tenant. The native strength display-name discrepancy remains a technical validation gate; verify the documented built-in ID and a positive path.",
       "alternative": "Evaluate equivalent phishing-resistant controls, emergency-access arrangements and federated authentication assurance; verify sign-in outcomes and exclusions.",
-      "action": "In Entra Conditional Access, stage a policy requiring phishing-resistant authentication strength for the applicable privileged roles and resources. Validate role coverage, exclusions, credential enrolment, recovery and report-only sign-in results before enforcement.",
+      "action": "In Entra Conditional Access, stage a policy requiring phishing-resistant authentication strength for the applicable privileged roles and resources. Validate role coverage, exclusions, credential enrolment, recovery and report-only sign-in results before enforcement. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead.",
       "origin": "derived-reference-ambition",
       "evidence": "partial",
       "admission": "provisional",
@@ -46,7 +46,7 @@
         {
           "issuer": "CISA",
           "id": "MS.AAD.3.6v1 (June 2023)",
-          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md",
           "support": "Requires phishing-resistant MFA for its defined highly privileged role population."
         },
         {
@@ -54,19 +54,32 @@
           "id": "ISM-1872 rev. 2 and ISM-1682 rev. 4 (September 2026)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
           "support": "Requires phishing-resistant MFA for human users of online services and systems; the administrator subset is within that objective."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1682 rev. 0 (September 2021; June 2022 edition)",
+          "url": "https://www.cyber.gov.au/sites/default/files/2023-03/Information%20Security%20Manual%20%28June%202022%29.pdf",
+          "support": "Historical guidance on verifier impersonation resistance predates the cited CISA revision."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1682 rev. 1 (March 2023)",
+          "url": "https://www.cyber.gov.au/sites/default/files/2023-03/15.%20ISM%20-%20Guidelines%20for%20System%20Hardening%20%28March%202023%29.pdf",
+          "support": "Historical phishing-resistant MFA guidance predates the cited June 2023 CISA revision; not proof of independent development."
         }
       ],
-      "independence": "Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.",
+      "independence": "Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "FINMA 2023/1 margin 2 and 19–21; confirm institution and tenant scope. Margins 78 and 80 do not apply to category 4/5 banks and securities firms under margin 20; margin 64 remains a relevant general cyber-risk anchor for in-scope institutions.",
       "policy": "No local policy assumed. Reference ambition only.",
       "product": "entra",
       "service": "Graph",
       "permission": [
-        "Graph:Scope:Policy.Read.All"
+        "Graph:Scope:Policy.Read.All",
+        "Graph:Scope:RoleManagement.Read.Directory"
       ],
       "category": "Identity and access",
       "severity": "High",
-      "corroboration_status": "provisional: source lineage and predicate require review"
+      "corroboration_status": "provisional: owner-reviewed scope; independent source lineage/admission and predicate validation pending"
     },
     {
       "id": "1002",
@@ -94,9 +107,9 @@
       "asd_support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services.",
       "rationale": "An authentication route that bypasses MFA can defeat stronger sign-in controls.",
       "scope": "Entra ID user sign-ins to cloud resources, within the legacy-client policy predicate of the built-in check.",
-      "limitation": "Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions.",
+      "limitation": "Does not prove that every protocol or workload identity is protected, nor that all actual legacy sign-ins have stopped. The native policy predicate checks broad inclusion, not all exclusions or conditions. Separate protocol-specific settings, such as SMTP AUTH, are not assessed by this CA predicate. Legacy authentication is not synonymous with older protocols using modern authentication.",
       "alternative": "Review protocol-specific blocks, federation controls and approved temporary migration exceptions; validate effective protection with sign-in logs.",
-      "action": "Inventory legacy clients using sign-in data, migrate them to modern authentication, test a legacy-client block in report-only mode, and enforce after validating dependencies and recovery access.",
+      "action": "Inventory legacy clients using sign-in data, migrate them to modern authentication, test a legacy-client block in report-only mode, and enforce after validating dependencies and recovery access. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead.",
       "origin": "derived-reference-ambition",
       "evidence": "partial",
       "admission": "provisional",
@@ -104,17 +117,23 @@
         {
           "issuer": "CISA",
           "id": "MS.AAD.1.1v1 (June 2023)",
-          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md",
           "support": "Calls for blocking legacy authentication protocols that lack MFA support."
         },
         {
           "issuer": "ASD",
           "id": "ISM-1919 rev. 1 (September 2026)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
-          "support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services."
+          "support": "Calls for disabling protocols without MFA capability when MFA protects human access to online services. The control first appeared in June 2024 according to the independent review of OSCAL history."
+        },
+        {
+          "issuer": "UK NCSC",
+          "id": "Incident trends report (October 2018–April 2019), Office 365 remediation",
+          "url": "https://www.ncsc.gov.uk/report/incident-trends-report",
+          "support": "Incident-driven recommendation to block legacy authentication predates the cited CISA and ASD revisions. Common Microsoft guidance remains possible."
         }
       ],
-      "independence": "Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.",
+      "independence": "Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "FINMA 2023/1 margin 2 and 19–21; confirm institution and tenant scope. Margins 78 and 80 do not apply to category 4/5 banks and securities firms under margin 20; margin 64 remains a relevant general cyber-risk anchor for in-scope institutions.",
       "policy": "No local policy assumed. Reference ambition only.",
       "product": "entra",
@@ -124,7 +143,7 @@
       ],
       "category": "Identity and access",
       "severity": "High",
-      "corroboration_status": "provisional: source lineage and predicate require review"
+      "corroboration_status": "provisional: owner-reviewed scope; independent source lineage/admission and predicate validation pending"
     },
     {
       "id": "1003",
@@ -155,8 +174,8 @@
       "asd_support": "Calls for just-in-time administration of systems and resources.",
       "rationale": "Reducing standing privileges limits exposure when an administrative identity is compromised and supports task-based access.",
       "scope": "Entra directory role assignments read by the CIS Maester check; native PIM reference implementation, not a test of all PAM approaches.",
-      "limitation": "The CIS predicate may be more restrictive than CISA exceptions. It does not verify approval quality, activation duration, application or Azure resource roles, group-PIM paths or external PAM effectiveness. Native 3.0.0 iterates returned assignments and can match an empty evaluated set; confirm collection completeness and actual privileged role population manually before relying on a pass.",
-      "alternative": "Review third-party PAM, group-based just-in-time activation and documented emergency/service access. Verify time-bound access and compensating controls outside this test.",
+      "limitation": "Native 3.0.0 accepts up to two listed emergency access users with permanent Global Administrator assignments and time-limited service principal assignments. The pack reports permanent assignments, including these native-accepted emergency accounts, as Investigate; approved emergency access should be retained. Empty or incomplete privileged inventories also require review. Does not verify approval quality, activation duration, application or Azure resource roles, group-PIM paths, or external PAM effectiveness. The CIS implementation differs from CISA 7.4, which allows stated emergency, service-account, group-PIM and alternative PAM exceptions.",
+      "alternative": "Review third-party PAM, group-based just-in-time activation and documented emergency/service access. Verify time-bound access and compensating controls outside this test. Microsoft recommends permanent active emergency Global Administrator assignments (https://learn.microsoft.com/en-gb/entra/identity/role-based-access-control/security-emergency-access); do not remove these merely to obtain a pass.",
       "action": "Inventory permanent privileged assignments, identify emergency and service exceptions, and consider eligible or time-limited access using PIM or equivalent PAM. Test recovery and approval workflows before changing assignments.",
       "origin": "derived-reference-ambition",
       "evidence": "partial",
@@ -165,7 +184,7 @@
         {
           "issuer": "CISA",
           "id": "MS.AAD.7.4v1 (June 2023)",
-          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md",
           "support": "Discourages permanent active assignments for highly privileged roles, with stated emergency, service account and group-PIM exceptions."
         },
         {
@@ -173,17 +192,32 @@
           "id": "ISM-1649 rev. 1 (June 2025)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
           "support": "Calls for just-in-time administration of systems and resources."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1649 rev. 0 (September 2021; December 2022 edition)",
+          "url": "https://www.cyber.gov.au/sites/default/files/2023-09/information_security_manual_december_2022.pdf",
+          "support": "Earlier just-in-time administration guidance predates the cited CISA revision."
+        },
+        {
+          "issuer": "UK NCSC",
+          "id": "Protecting system administration with PAM (15 August 2018)",
+          "url": "https://www.ncsc.gov.uk/blog-post/protecting-system-administration-with-pam",
+          "support": "Recommends privileged access on demand with limited duration; does not prescribe native Microsoft PIM."
         }
       ],
-      "independence": "Separate government publishers; substantive recommendations converge. Independent provenance review still required before release; Microsoft implementation docs do not count as corroboration.",
+      "independence": "Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "FINMA 2023/1 margin 2 and 19–21; confirm institution and tenant scope. Margins 78 and 80 do not apply to category 4/5 banks and securities firms under margin 20; margin 64 remains a relevant general cyber-risk anchor for in-scope institutions.",
       "policy": "No local policy assumed. Reference ambition only.",
       "product": "entra",
       "service": "Graph",
-      "permission": [],
+      "permission": [
+        "Graph:Scope:RoleManagement.Read.Directory",
+        "Graph:Scope:Directory.Read.All"
+      ],
       "category": "Identity and access",
       "severity": "High",
-      "corroboration_status": "provisional: source lineage and predicate require review"
+      "corroboration_status": "provisional: owner-reviewed scope; independent source lineage/admission and predicate validation pending"
     },
     {
       "id": "1004",
@@ -212,29 +246,35 @@
         {
           "issuer": "CISA",
           "id": "MS.SECURITYSUITE.5.1v1 (March 2026)",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/securitysuite.html#mssecuritysuite51v1",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/securitysuite.md#mssecuritysuite51v1",
           "support": "Specifically recommends enabling unified audit logging (supersedes MS.EXO.17.1)."
         },
         {
           "issuer": "CIS",
           "id": "M365 Foundations v7.0.0 §3.1.1",
           "url": "https://www.cisecurity.org/benchmark/microsoft_365",
-          "support": "Requires the Microsoft 365 audit log search to be enabled; the associated native check reads unified audit ingestion."
+          "support": "Requires the Microsoft 365 audit log search to be enabled; the associated native check reads unified audit ingestion. Author-side licensed edition inspection only; independent licensed confirmation pending."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Blueprint for Secure Cloud — Audit policies (accessed 22 December 2026)",
+          "url": "https://blueprint.asd.gov.au/configuration/purview/audit/audit-policies/",
+          "support": "Implementation/design example, not a second normative recommendation: Directs administrators to enable auditing before configuring audit policies; retention choices are outside this predicate."
         }
       ],
       "rationale": "Without audit ingestion, activity evidence for detection and response may be unavailable.",
       "scope": "Tenant-level unified audit ingestion flag via Exchange Online.",
-      "limitation": "Does not prove event completeness, actual event arrival, SIEM forwarding, retention, monitoring, or timely detection. See manual logging worksheet.",
+      "limitation": "Does not prove event completeness, actual event arrival, SIEM forwarding, retention, monitoring, or timely detection. See manual logging worksheet. Verify the EXO-qualified Get-AdminAuditLogConfig read against Maester; Security & Compliance can return a different value. Missing or inconsistent evidence cannot establish the flag.",
       "alternative": "Where an external SIEM is used, verify equivalent activity sources and end-to-end collection; do not assume it replaces all native audit events.",
       "action": "Review the Purview Audit status and the underlying read of Get-AdminAuditLogConfig; enable ingestion through an approved change if missing, then verify representative events arrive and are searchable.",
       "category": "Logging and monitoring",
       "origin": "derived-reference-ambition",
       "evidence": "indicator",
       "admission": "unadmitted-evidence-lead",
-      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0.",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "Confirm FINMA 2023/1 entity scope and proportionality in margins 2 and 19–21. Margin 65 concerns timely detection and logging; no universal product or retention duration is prescribed.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved"
+      "corroboration_status": "unadmitted-evidence-lead: owner-reviewed scope; independent source lineage/admission and predicate validation pending"
     },
     {
       "id": "1005",
@@ -265,29 +305,35 @@
         {
           "issuer": "CISA",
           "id": "MS.EXO.1.1v2 (March 2025)",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/exo.html#msexo11v2",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/exo.md#msexo11v2",
           "support": "Disables automatic external forwarding, with specifically approved domains permitted."
         },
         {
           "issuer": "CIS",
           "id": "M365 Foundations v7.0.0 §6.2.1",
           "url": "https://www.cisecurity.org/benchmark/microsoft_365",
-          "support": "Recommends blocking external forwarding mechanisms; broader than the selected remote-domain predicate."
+          "support": "Contextual comparator only: forwarding mechanisms audited differ from the local remote-domain predicate."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Blueprint for Secure Cloud — Remote domains (accessed 22 December 2026)",
+          "url": "https://blueprint.asd.gov.au/configuration/exchange-online/mail-flow/remote-domains/",
+          "support": "Implementation/design example, not a second normative recommendation: Disables automatic forwarding on the default wildcard remote domain; does not establish that every specific-domain exception must be disabled."
         }
       ],
       "rationale": "Automatic forwarding can persist after account compromise and disclose confidential correspondence.",
       "scope": "Exchange Online remote-domain settings. The reference ambition is all domains disabled; any enabled domain prompts review, including an approved exception.",
       "limitation": "Does not inspect mailbox forwarding, inbox rules, transport rules, outbound spam policies, connectors or other systems. A documented approved domain may be appropriate. No data is returned as a pass without a usable default remote domain.",
-      "alternative": "Allow documented operational exceptions only after validating domain ownership, business need and equivalent monitoring; examine other forwarding mechanisms separately.",
+      "alternative": "Allow documented operational exceptions only after validating domain ownership, business need and equivalent monitoring; examine other forwarding mechanisms separately. Equivalent enforcement through outbound anti-spam policies or other mechanisms needs separate assessment; remote-domain restrictions do not cover every administrator-configured forwarding path.",
       "action": "Review the default and other remote domains in Exchange Admin Center, Mail flow. Verify business justification for any enabled domain and the separate outbound spam policies, transport and inbox rules.",
       "category": "Data protection",
       "origin": "derived-reference-ambition",
       "evidence": "indicator",
       "admission": "unadmitted-evidence-lead",
-      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts.",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Maester 3.0.0 native CISA check treats empty output as passing and does not support the later AllowedForwardingDomains exception parameter. The local guarded read therefore tests the stricter default-off ambition and treats exceptions as review prompts. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved",
+      "corroboration_status": "unadmitted-evidence-lead: owner-reviewed scope; independent source lineage/admission and predicate validation pending",
       "implementation": "guarded-remote-domain"
     },
     {
@@ -320,37 +366,49 @@
         {
           "issuer": "CISA",
           "id": "MS.SHAREPOINT.1.1v1 (June 2023)",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint11v1",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/sharepoint.md#mssharepoint11v1",
           "support": "Recommends existing guests or internal only; both exclude anonymous Anyone links."
         },
         {
           "issuer": "CIS",
           "id": "M365 Foundations v7.0.0 §7.2.3",
           "url": "https://www.cisecurity.org/benchmark/microsoft_365",
-          "support": "Allows new and existing guests, existing guests, or internal only; all exclude Anyone links."
+          "support": "Allows new and existing guests, existing guests, or internal only; all exclude Anyone links. Author-side licensed edition inspection only; independent licensed confirmation pending."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Blueprint for Secure Cloud — SharePoint sharing design (accessed 22 December 2026)",
+          "url": "https://blueprint.asd.gov.au/design/shared-services/sharepoint-online/sharing/",
+          "support": "Implementation/design example, not a second normative recommendation: Cloud-native design allows new and existing authenticated guests with domain restrictions, excluding anonymous sharing. The reviewed design page also states an internal-only headline decision; the cloud-native table permits new/existing authenticated guests with domain restrictions. This inconsistency prevents treating it as a single unambiguous threshold."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Blueprint for Secure Cloud — Sharing configuration (accessed 22 December 2026)",
+          "url": "https://blueprint.asd.gov.au/configuration/sharepoint-online/policies/sharing/",
+          "support": "Implementation/design example, not a second normative recommendation: As-built configuration specifies internal-only sharing, a stricter option. Domain restrictions are not part of this predicate."
         }
       ],
-      "rationale": "Anonymous links weaken accountability and can be forwarded to unintended recipients.",
+      "rationale": "Anonymous links weaken accountability and can be forwarded to unintended recipients. The no-Anyone threshold is a derived minimum floor shared by the stricter configurations, not endorsement of every authenticated-external-sharing option.",
       "scope": "SharePoint tenant sharing ceiling, read directly via Microsoft Graph v1.0 /admin/sharepoint/settings. Allows authenticated new guests under the common minimum.",
-      "limitation": "Does not inspect individual sites, existing links, recipient authorisation, guest lifecycle, Teams shared channels, or sensitive-data protection. CISA is stricter than this common minimum. Missing or unrecognised values are skipped, not a pass.",
+      "limitation": "Does not inspect individual sites, existing links, recipient authorisation, guest lifecycle, Teams shared channels, or sensitive-data protection. CISA is stricter than this common minimum. Missing or unrecognised values are skipped, not a pass. A tenant allowing authenticated new guests can match this observation while not meeting the stricter CISA recommendation.",
       "alternative": "For sensitive sites consider existing-guests-only or internal-only, with controlled provisioning and explicit exception paths. Review business need for anonymous publishing outside sensitive collaboration.",
       "action": "Review SharePoint Admin Center, Policies > Sharing. Restrict the tenant ceiling and decide site-level restrictions and guest provisioning; test access and existing links before changing production.",
       "category": "External collaboration",
       "origin": "derived-reference-ambition",
       "evidence": "indicator",
       "admission": "unadmitted-evidence-lead",
-      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved",
+      "corroboration_status": "unadmitted-evidence-lead: owner-reviewed scope; independent source lineage/admission and predicate validation pending",
       "implementation": "graph-sharing-ceiling"
     },
     {
       "id": "1007",
       "key": "OD-SHARING",
       "fn": "OneDriveSharing",
-      "title": "Restrict OneDrive sharing to existing guests or internal users",
-      "check": "CISA.MS.SHAREPOINT.1.2",
+      "title": "Prefer internal-only OneDrive sharing (hybrid evidence)",
+      "check": "CIS.M365.7.2.4",
       "product": "sharepoint",
       "feature": "external-sharing",
       "area": "external-access",
@@ -375,39 +433,51 @@
         {
           "issuer": "CISA",
           "id": "MS.SHAREPOINT.1.2v1 (June 2023)",
-          "url": "https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/sharepoint.html#mssharepoint12v1",
+          "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/sharepoint.md#mssharepoint12v1",
           "support": "Recommends existing guests or internal only."
         },
         {
           "issuer": "CIS",
           "id": "M365 Foundations v7.0.0 §7.2.4 (L2)",
           "url": "https://www.cisecurity.org/benchmark/microsoft_365",
-          "support": "Recommends internal-only OneDrive sharing; that stronger setting also satisfies the chosen ceiling."
+          "support": "Level 2 internal-only OneDrive setting via a direct OneDriveSharingCapability read (author-side licensed inspection; independent licensed confirmation pending). The local test does not directly read that property."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Blueprint for Secure Cloud — OneDrive sharing (accessed 22 December 2026)",
+          "url": "https://blueprint.asd.gov.au/design/shared-services/onedrive/sharing/",
+          "support": "Implementation/design example, not a second normative recommendation: Recommends internal-only OneDrive, distinguishing personal storage from collaboration."
+        },
+        {
+          "issuer": "Government of Canada",
+          "id": "Security Playbook for Microsoft 365 §2.3.4 (accessed 22 December 2026)",
+          "url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/cloud-services/security-playbook-microsoft-365.html",
+          "support": "Recommends restricting OneDrive sharing to internal users; references CIS, so do not count this as independent development without lineage review. Independent reviews did not locate an explicit §7.2.4 citation in the extracted reference list; treat CIS and Canada as potentially common lineage."
         }
       ],
-      "rationale": "Personal workspaces can expose sensitive files via uncontrolled sharing.",
-      "scope": "Upper bound on OneDrive tenant sharing, inferred from the SharePoint ceiling read through Microsoft Graph. Microsoft documents that OneDrive cannot be more permissive than SharePoint.",
-      "limitation": "The separate OneDrive configuration is not read. If SharePoint is limited to existing guests or internal users, OneDrive must be at least as restrictive under documented service semantics. If SharePoint is more permissive, the OneDrive setting remains unknown; investigate it manually, do not infer a deviation. No assertion about actual file access, existing links, guest authorisation or CIS L2 internal-only configuration. Missing or unrecognised Graph values are skipped.",
-      "alternative": "Consider internal-only OneDrive and approved SharePoint sites for external collaboration; assess exceptions for valid use cases and equivalent data controls.",
-      "action": "If the upper bound is inconclusive, read the OneDrive slider in SharePoint Admin Center > Policies > Sharing and record its value in the Workbench; do not change it solely to satisfy this check. Decide whether external collaboration belongs in managed SharePoint sites.",
+      "rationale": "Personal workspaces and governed collaboration spaces have different risk profiles. Restrict external sharing from OneDrive by default and route legitimate external collaboration through governed SharePoint and Teams.",
+      "scope": "OneDrive internal-only reference ambition. Graph reads the SharePoint tenant ceiling as an inferred upper bound; only disabled establishes an internal-only OneDrive ceiling. More-permissive SharePoint settings require direct manual OneDrive evidence. Where SharePoint supports governed external collaboration, this inference will normally remain Investigate even if OneDrive is internal-only.",
+      "limitation": "The separate OneDrive setting is not read. Existing-guests-only, new/existing-guests and Anyone SharePoint ceilings leave OneDrive unknown; Investigate is unresolved evidence, not a detected OneDrive deviation. Missing or unrecognised Graph values are skipped. Does not establish actual file access, links, guest lifecycle, data classification or DLP. CISA permits existing guests; CIS L2, ASD and Canada support the stricter selected ambition; independent review remains open. ASD OneDrive guidance is internal-only; its SharePoint design page contains conflicting internal-only and restricted-guest examples. Treat these as implementation/design context rather than a second normative recommendation.",
+      "alternative": "Document justified OneDrive external-sharing exceptions, risk assessment, ownership and equivalent protections. Preserve governed external collaboration in SharePoint and Teams; do not restrict SharePoint solely to produce a pass.",
+      "action": "Obtain the direct OneDrive slider in SharePoint Admin Center > Policies > Sharing (or separately validated authorised read-only direct property) if inference is inconclusive. Record value, collection date, scope and evidence reference in the hybrid Workbench review. Internal-only supports the ambition; more-permissive direct evidence requires exception review. Never overwrite the imported technical verdict. If a separately authorised SharePoint Online connection is already available, prefer direct OneDriveSharingCapability evidence from the native Maester CIS.M365.7.2.4 check (Disabled), or the admin-centre setting; the pack neither connects to SharePoint Online nor requests new permissions.",
       "category": "External collaboration",
       "origin": "derived-reference-ambition",
       "evidence": "indicator",
       "admission": "unadmitted-evidence-lead",
-      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off.",
+      "independence": "Unadmitted evidence lead; no reference-profile coverage. Source independence and exact recommendation alignment are unresolved. Distinct publishers and substantive overlap; source lineage and exact built-in predicate still require independent review before admission to a release. The CIS requirement is referenced by identifier; verify against the official licensed benchmark v7.0.0. Microsoft documentation establishes the implementation semantics, not an independent hardening recommendation: https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off. Owner-reviewed revision recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "Confirm entity scope and FINMA 2023/1 margins 2, 19–21. Margin 64 applies as a general anchor; margins 76–78 are exempt for category 4/5 banks and securities firms under margin 20. Confirm whether M365 holds or processes critical data.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "not accepted: licensed CIS edition, source lineage and exact recommendation alignment unresolved",
+      "corroboration_status": "unadmitted-evidence-lead: owner-reviewed scope; independent source lineage/admission and predicate validation pending",
       "implementation": "graph-onedrive-bound"
     },
     {
       "origin": "derived-reference-ambition",
       "evidence": "partial",
-      "admission": "provisional",
-      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "admission": "unadmitted-evidence-lead",
+      "independence": "Unadmitted evidence lead. CISA explicitly presents administrator-only consent as its restrictive option, not its sole recommendation; ASD recommends administrator-only consent. Exact recommendation alignment and independent development are not established. Microsoft implementation documentation is not corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "corroboration_status": "unadmitted-evidence-lead: owner-reviewed scope; independent source lineage/admission and predicate validation pending",
       "id": "1008",
       "key": "APP-CONSENT",
       "fn": "RestrictUserConsent",
@@ -445,22 +515,28 @@
           "id": "ISM-2137 rev. 0 (September 2026)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
           "support": "Recommends that human users cannot consent to third-party OAuth apps; an authorised administrator grants consent."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Blueprint for Secure Cloud — User consent settings (accessed 22 December 2026)",
+          "url": "https://blueprint.asd.gov.au/configuration/entra-id/applications/enterprise-applications/consent-and-permissions/user-consent-settings/",
+          "support": "Implementation/design example, not a second normative recommendation: Configures no user consent. Reinforces ASD implementation alignment, not a distinct independent publisher."
         }
       ],
       "rationale": "A malicious delegated consent grant can persist beyond the original user authentication event and expose data.",
       "scope": "Graph authorizationPolicy.defaultUserRolePermissions.permissionGrantPoliciesAssigned. A conservative match is an explicit empty collection or only the documented owned-resource DeveloperConsent policy; no other default-user grant policy is accepted.",
-      "limitation": "Does not inspect existing grants, assigned/custom roles, application-only permissions, permission-grant policy definitions or effective exceptions; owned-resource developer consent is distinct from ordinary third-party self-consent. Native CIS only checks two known permissive entries and may pass missing data; it is comparison only. Unknown entries trigger review.",
+      "limitation": "Does not inspect existing grants, assigned/custom roles, application-only permissions, permission-grant policy definitions or effective exceptions; owned-resource developer consent is distinct from ordinary third-party self-consent. Native CIS only checks two known permissive entries and may pass missing data; it is comparison only. Unknown entries trigger review. The exact owned-resource-only example is documented at https://learn.microsoft.com/en-us/microsoft-365/admin/misc/user-consent. The setting does not prove an accountable approval workflow or the existing grant inventory. Microsoft documents the developer-owned-resource exception separately from ordinary user consent.",
       "alternative": "Where justified, consider limited low-risk verified-publisher consent with permission classification, approval and monitoring. Review existing grants, revoke excess privileges and investigate anomalous token use.",
-      "action": "Review default-user consent settings and establish accountable administrator approval. Verify existing grants and review privileged or developer-specific exceptions."
+      "action": "Review default-user consent settings and establish accountable administrator approval. Verify existing grants and review privileged or developer-specific exceptions. Manually record evidence of functioning approval workflows, existing grants, role assignments, custom policies and application-only permissions; see https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent?pivots=portal for implementation guidance."
     },
     {
       "origin": "derived-reference-ambition",
       "evidence": "partial",
       "admission": "provisional",
-      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "independence": "Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "corroboration_status": "provisional: owner-reviewed scope; independent source lineage/admission and predicate validation pending",
       "id": "1009",
       "key": "DEVICE-CODE",
       "fn": "BlockDeviceCode",
@@ -492,33 +568,39 @@
           "issuer": "CISA",
           "id": "MS.AAD.3.9v1 (February 2025)",
           "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad39v1",
-          "support": "Recommends blocking device-code authentication."
+          "support": "Recommends (SHOULD) blocking device-code authentication."
         },
         {
           "issuer": "ASD",
           "id": "ISM-2140 rev. 0 (September 2026)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
           "support": "Recommends disabling device-code flow unless required, with authorised user and managed device restrictions for exceptions."
+        },
+        {
+          "issuer": "Swiss NCSC",
+          "id": "Week 48: Device code phishing (1 December 2026)",
+          "url": "https://www.bacs.admin.ch/en/26w48-en",
+          "support": "Incident-driven guidance to disable when not needed, restrict necessary use by network/geography and review suspicious login activity; not a FINMA mandate or all ASD exception conditions."
         }
       ],
       "rationale": "Device-code phishing can induce a user to authorise an attacker-controlled session.",
       "scope": "Native CIS predicate requires at least one enabled Conditional Access policy covering the evaluated user/resource scope, targeting device-code flow and blocking access.",
-      "limitation": "A match is configuration evidence, not proof of effective enforcement or no device-code sign-ins. The native predicate is more restrictive than scoped exception approaches. Review exclusions, actual sign-in events and policy evaluation; no assertion about workload identities.",
-      "alternative": "Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring.",
-      "action": "Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change."
+      "limitation": "A match is configuration evidence, not proof of effective enforcement or no device-code sign-ins. The native predicate is more restrictive than scoped exception approaches. Review exclusions, actual sign-in events and policy evaluation; no assertion about workload identities. The guard does not establish that an exception meets both ASD conditions (authorised users and managed devices).",
+      "alternative": "Document operational need for input-constrained devices, restrict use to authorised identities and trusted devices where feasible, and verify equivalent monitoring. Retain documented Teams rooms/shared devices, registration and CLI workflows where needed; review authorised identity, device, resource/network restrictions and sign-in monitoring.",
+      "action": "Inventory device-code usage and dependencies, stage a blocking policy in report-only, validate exceptions and recovery paths, then enforce via approved change. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead."
     },
     {
       "origin": "derived-reference-ambition",
       "evidence": "partial",
       "admission": "provisional",
-      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "independence": "Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner-reviewed revision recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "corroboration_status": "provisional: owner-reviewed scope; independent source lineage/admission and predicate validation pending",
       "id": "1010",
       "key": "MFA-REG-TRUST",
       "fn": "TrustedRegistration",
-      "title": "Require trusted devices when registering security information",
+      "title": "Require trusted authentication-method registration",
       "check": "CIS.M365.5.2.2.10",
       "product": "entra",
       "feature": "conditional-access",
@@ -546,29 +628,47 @@
           "issuer": "CISA",
           "id": "MS.AAD.3.8v1 (June 2023)",
           "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/aad.md#msaad38v1",
-          "support": "Recommends managed devices for MFA registration."
+          "support": "Recommends (SHOULD) managed devices for MFA registration."
         },
         {
           "issuer": "ASD",
           "id": "ISM-1920 rev. 1 (September 2026)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-access",
           "support": "Prevents self-enrolment into MFA from untrustworthy devices for systems handling sensitive data."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-1920 rev. 0 (June 2024)",
+          "url": "https://www.cyber.gov.au/sites/default/files/2024-06/15.%20ISM%20-%20Guidelines%20for%20System%20Hardening%20%28June%202024%29.pdf#page=18",
+          "support": "Historical scope of trusted source devices for MFA self-enrolment; postdates cited CISA revision."
+        },
+        {
+          "issuer": "ASD",
+          "id": "Blueprint for Secure Cloud — Register security info with strong auth (accessed 22 December 2026)",
+          "url": "https://blueprint.asd.gov.au/configuration/entra-id/protection/conditional-access/policies/register-security-info/",
+          "support": "Implementation/design example, not a second normative recommendation: Illustrates phishing-resistant authentication and TAP authentication strength with defined exclusions instead of mandatory device grant; alternative requires review."
+        },
+        {
+          "issuer": "NIST",
+          "id": "SP 800-63B-4 — Authenticator Event Management (accessed 22 December 2026)",
+          "url": "https://pages.nist.gov/800-63-4/sp800-63b/events/",
+          "support": "Authenticator binding assurance and lifecycle requirements support controlled registration and recovery; no managed-device mandate."
         }
       ],
-      "rationale": "An adversary with stolen credentials may attempt to register an attacker-controlled authentication method.",
-      "scope": "Native CIS predicate checks an enabled all-users security-information registration CA policy with compliant device grant, optionally hybrid joined, OR combination and no other built-in grants.",
-      "limitation": "Does not prove actual enrolment coverage, device trustworthiness, no alternative grant or excluded condition, helpdesk enrolment, or the absence of malicious registrations. Other valid grant combinations may not match. ASD scope is sensitive data; all-user setting is a conservative reference.",
-      "alternative": "Consider supervised identity proofing, verified bootstrap devices and temporary access credentials with narrowly controlled issuance. Review equivalent trusted enrolment flows and recovery.",
-      "action": "Map enrolment and recovery journeys; review CA user-action policy and exclusions; pilot trusted device enrolment, then check actual registration events."
+      "rationale": "Unauthorised registration of new authentication methods can preserve access after credential compromise. Use trusted, controlled enrolment and recovery workflows.",
+      "scope": "Guarded native CIS managed-device reference implementation: enabled broad all-user Register security information CA, compliant-device grant alone or compliant device OR hybrid-joined device. Other grant paths and onboarding/recovery alternatives require separate manual evidence. Hybrid join alone does not establish compliance.",
+      "limitation": "The observed configuration is not proof of actual enrolment coverage, device trustworthiness, approved identity proofing, helpdesk recovery, absence of malicious registration or effective policy evaluation. Unsupported or bypass-capable alternative grants and narrowing conditions require Investigate. A stronger AND policy or a legitimate alternative can fail the native comparison. ASD scope is sensitive data; all-user setting is a conservative reference. Verify actual onboarding impact, including expansion to Windows Hello for Business and macOS Platform SSO; TAP does not satisfy compliant-device grant itself. Multiple enabled registration policies and exclusions remain Investigate intentionally: additional policies may strengthen protection and the guard is not an effective-policy simulator. Pilot new devices before enforcement; compliance may not yet be established during first enrolment.",
+      "alternative": "Review controlled strong authentication, identity-verified and scoped/time-limited Temporary Access Pass, supervised first enrolment, guest and recovery workflows. Verify strength combinations, issuance, identity proofing, scope, exclusions, monitoring and recovery outcomes; record evidence and rationale separately from the automated verdict. Assess guest onboarding separately; TAP cannot be assumed to be available for guests.",
+      "action": "Map registration and recovery journeys; validate CA user-action policy scope and complete grant semantics. Pilot onboarding of new/replacement/guest devices and emergency recovery. Review registration events and record direct evidence and approved exceptions in the hybrid Workbench review. See https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration for implementation and rollout details. Do not remove approved emergency-access exclusions merely to obtain a Passed verdict; record scope and equivalent safeguards instead."
     },
     {
       "origin": "derived-reference-ambition",
       "evidence": "partial",
       "admission": "provisional",
-      "independence": "Separate US and Australian government guidance; verify recommendation-level provenance and exact native predicate independently before stable release. Microsoft documentation is implementation evidence only.",
+      "independence": "Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Both sources cite NIST SP 800-177 Revision 1; potential common lineage must be reviewed. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.",
       "applicability": "FINMA 2023/1 margin 64 is a general protective-measures anchor; confirm entity scope, risk, data and proportionality under margins 2 and 19–21. This is not a prescribed configuration.",
       "policy": "Reference ambition only; no local policy assumed.",
-      "corroboration_status": "provisional: independent source lineage and predicate review pending",
+      "corroboration_status": "provisional: owner-reviewed scope; independent source lineage/admission and predicate validation pending",
       "id": "1011",
       "key": "MAIL-DKIM",
       "fn": "DkimSigning",
@@ -600,20 +700,38 @@
           "issuer": "CISA",
           "id": "MS.EXO.3.1v1 (June 2023)",
           "url": "https://github.com/cisagov/ScubaGear/blob/6e5a1a421b36c5a1fb3fd983b8c4bcd5b7a6c61d/PowerShell/ScubaGear/baselines/exo.md#msexo31v1",
-          "support": "Recommends DKIM for domains to authenticate senders and message integrity."
+          "support": "Recommends (SHOULD) DKIM for domains to authenticate senders and message integrity."
         },
         {
           "issuer": "ASD",
           "id": "ISM-0861 rev. 3 (September 2022; December 2026 edition)",
           "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-email",
           "support": "Recommends DKIM signing for outbound email from organisational domains, including subdomains."
+        },
+        {
+          "issuer": "ASD",
+          "id": "ISM-0861 rev. 3 (September 2022; December 2022 edition)",
+          "url": "https://www.cyber.gov.au/sites/default/files/2023-09/information_security_manual_december_2022.pdf#page=123",
+          "support": "Historical edition confirms the outbound DKIM recommendation before the cited CISA revision."
+        },
+        {
+          "issuer": "UK NCSC",
+          "id": "Create and manage a DKIM record (7 October 2019)",
+          "url": "https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing/configure-anti-spoofing-controls-/create-and-manage-a-dkim-record",
+          "support": "Recommends DKIM for sending domains and recognises gateway signing."
+        },
+        {
+          "issuer": "Swiss NCSC",
+          "id": "Week 17: Ongoing CEO scams targeting Swiss communes (29 April 2025)",
+          "url": "https://www.bacs.admin.ch/en/25w17-en",
+          "support": "Context only: sender verification mentions SPF, DKIM and DMARC; does not specifically recommend outbound DKIM signing."
         }
       ],
       "rationale": "Domain-aligned email authentication reduces sender impersonation risk.",
       "scope": "Exchange Online accepted-domain inventory and DKIM signing configuration; initial Microsoft and coexistence domains and explicitly sending-disabled domains are excluded. Checks only that the returned applicable domain configuration is enabled and reports Valid.",
-      "limitation": "No external DNS query, DKIM record/key inspection, message signature or DMARC alignment testing. Does not prove every organisational sending domain is in Exchange or that an external gateway signs messages. Missing or ambiguous domain metadata requires review; absence of applicable domains is skipped.",
+      "limitation": "No external DNS query, DKIM record/key inspection, message signature or DMARC alignment testing. Does not prove every organisational sending domain is in Exchange or that an external gateway signs messages. Missing or ambiguous domain metadata requires review; absence of applicable domains is skipped. Sending subdomains absent from the returned Exchange inventory are not assessed.",
       "alternative": "An approved external signing gateway may provide equivalent protection. Review domain ownership, parked domains, DNS records and sample delivered-message authentication results alongside SPF and DMARC policy.",
-      "action": "Inventory all sending domains and gateways. Review DKIM signing status, verify actual DNS and aligned authentication on representative outbound messages, and stage changes with the messaging owner."
+      "action": "Inventory all sending domains and gateways. Review DKIM signing status, verify actual DNS and aligned authentication on representative outbound messages, and stage changes with the messaging owner. Separately verify public DNS selectors/keys, representative delivered-message signatures and DMARC alignment for actual sending domains and external gateways."
     }
   ],
   "held": [
@@ -649,8 +767,8 @@
     },
     {
       "key": "OD-INTERNAL",
-      "proposal": "Require internal-only OneDrive",
-      "reason": "CIS L2 recommends internal-only; CISA allows existing guests. Stronger ambition needs local business decision and second source at that specificity."
+      "proposal": "Assert internal-only OneDrive as an admitted universal requirement",
+      "reason": "Owner-approved internal-only reference ambition is implemented as hybrid evidence lead 1007. ASD and Canada support the narrower ambition; CISA allows existing guests and Canada references CIS. Independent source lineage/admission and runtime validation remain open; direct OneDrive evidence or exceptions are assessed manually. No reference-profile mapping."
     },
     {
       "key": "DLP-US-TYPES",

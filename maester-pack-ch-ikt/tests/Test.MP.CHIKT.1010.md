@@ -4,9 +4,9 @@ This test runs the built-in check [DISA.V-270204](https://maester.dev/docs/tests
 
 **What a pass supports.** A pass supports the lifecycle part of PR.AC-1 for Microsoft Entra ID user accounts: no enabled account has gone longer than the organisation's own period without an interactive sign-in.
 
-**What it does not show.** It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set.
+**What it does not show.** It does not show that the procedure exists, only that its outcome holds today. The standard sets no period; the test is skipped until Chikt.InactiveDays is set. A native pass with an empty or incomplete enabled-user inventory becomes Investigate.
 
-**What a fail means.** At least one built-in check failed. Read its own result under **What Maester found**.
+**Non-pass.** A native failure is Failed for the technical predicate only. A native pass with unresolved inventory is Investigate. Skipped means no verdict; retrieval errors remain errors.
 
 #### Remediation action
 

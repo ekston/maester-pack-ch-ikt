@@ -24,6 +24,7 @@ function Test-MtChiktPrivilegedPhishingResistantMfa {
         Control = 'ch-ikt-2023:PR.AC-7',
         Service = 'Graph',
         License = 'AAD_PREMIUM',
+        Permission = ('Graph:Scope:Policy.Read.All', 'Graph:Scope:RoleManagement.Read.Directory'),
         Tag = ('CHIKT', 'CHIKT-Partial'),
         Author = 'ekston'
     )]

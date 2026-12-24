@@ -1,13 +1,18 @@
 # Developer handover
 
-17 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
+24 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
 
 ## State
 
-- Three Maester 3.0.0 packs at release-candidate stage: CH-IKT 0.1.2-rc.5 (26 IDs), CH-BUND 0.1.2-rc.3 (7), CH-FINMA 0.2.2-rc.2 (11). Pack code is frozen at `e403c97` for the independent review. Since then only documentation and manifest metadata changed (21 Dec pre-listing batch: wording, Homepage/Support, CHANGELOGs, LICENSE holder); test and helper code is unchanged, but the installed digests are not.
-- Assurance Workbench 0.6-rc.2, catalogue 0.4.0 (65 prompts, all 44 IDs linked).
+- Publication path: one consolidated candidate (PR #10, with earlier #6 and #9 preserved for provenance). Owner accepted the design and selected **Second Reading — Security assessment review**. Keep the three identities distinct; the application stays under `workbench/` for this preview. Display naming only; do not rename storage keys/paths, schema or IDs.
+- Proposed preview tag: `swiss-maester-v0.9.0-rc.1`. The existing RC5 runtime checkpoint is reusable if pack contents match. Finish the [actual local round trip](RUNBOOK.md#2-second-reading-local-acceptance-about-10-min), consolidated/final CI and explicit labelled preview decision; see [release notes](RELEASE-NOTES.md). Do not publish stable/index listing or promote FINMA classifications.
+
+- Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.5 (11). All four AI-assisted reviews of frozen RC5 received. Consolidated candidate `7c7202e` passed all seven CI jobs and fresh installed acceptance of all three matching pack digests.
+- Assurance Workbench 0.6-rc.4, catalogue 0.4.3 (65 prompts, all 44 IDs linked). Owner review completed 11/11; RC4 installed runtime acceptance passed; catalogue 0.4.2 scoped actual local report acceptance passed.
 - GitHub release `v0.1.0` ("First Release", 15 Dec 2026, the original 17-test CH-IKT at `12f460d`) is public. No Maester Packs index entry. The original CH-IKT `v0.1.0` tag must not move.
-- Blocking gates: independent source/predicate review (reviewer pack is ready, decisions pending) and local desktop Workbench acceptance with a real report. Both are human tasks; see PUBLICATION.md.
+- Previous preview technical gates passed at 7c7202e and catalogue 0.4.1. RC4 owner-review batch changes CH-FINMA digest; all seven CI jobs and native scan passed at `f0f49f5`; fresh installed acceptance and scoped actual local report validation passed. [Local acceptance](validation/workbench-local-acceptance-rc4-2026-12-22.md). [Offline checkpoint](validation/finma-owner-batch-validation-2026-12-22.md). Remaining: owner preview decision, CI on final publication commit and remote install verification after prerelease cooldown. Independent recommendation-level source review remains a stable admission/index-listing blocker. Actual older-project migration not confirmed; synthetic migration passed in CI.
+
+- Corrective RC5 and Workbench 0.6-rc.4 after all three targeted independent reviews: [reconciliation](validation/finma-owner-batch-review-reconciliation-2026-12-22.md). RC4 acceptance is historical. Corrective RC5 passed seven CI jobs and installed acceptance at `6acf9e9`; see [runtime record](validation/runtime-acceptance-finma-rc5-2026-12-23.md). [Scoped local browser acceptance](validation/workbench-local-acceptance-rc5-2026-12-23.md) met with actual migrated history and operator-confirmed persistence; independent human/licensed CIS source evidence remains open; no promotion authorised.
 
 ## Branches
 
@@ -81,21 +86,21 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 
 ## Open work, in order
 
-1. Collect the reviewer CSVs (`validation/reviewer-pack/checklist.csv` columns) and record decisions in `validation/review-register.json`. FINMA 1004–1007 stay unadmitted evidence leads unless a reviewer verifies independent support; the [CIS v7.0.0 cross-check](validation/cis-m365-v7-crosscheck-2026-12-17.md) found support for 1004 and 1006 only.
-2. Check the possible false Failed for CH-FINMA 1004 and CH-IKT 1012 when the Security & Compliance module is imported after Exchange Online (noted in the cross-check). Fix with the next pack batch if confirmed.
+1. All four targeted RC5 reviews received. See [A](validation/review-rc5-A-reconciliation-2026-12-21.md), [B](validation/review-rc5-B-reconciliation-2026-12-21.md), [C](validation/review-rc5-C-reconciliation-2026-12-21.md) and [D / consolidated candidate](validation/review-rc5-D-reconciliation-2026-12-21.md). Preserve raw returns privately. FINMA 1004–1008 remain unmapped; independent source review remains outstanding.
+2. Audit-log session-shadowing checked 21 Dec against pinned Maester 3.0.0: normal EXO + Security & Compliance connection is mitigated upstream; the unqualified fallback can still return a misleading value when no eligible EXO module exports the command. CH-IKT 1012 may fail; CH-FINMA 1004 would Investigate, not fail. No pack change proposed from synthetic evidence alone. The 21 Dec runtime acceptance used the authorised development tenant with both Graph and EXO connected; optional IPPS was not exercised. No claim that the fallback defect was reproduced on a live tenant. See [audit-log session verification](validation/audit-log-session-verification-2026-12-21.md).
 3. Final-RC pack batch, one digest change:
    - Done 21 Dec: CH-BUND "Unreleased" wording, Homepage/Support on CH-BUND and CH-FINMA, CH-BUND CHANGELOG, stale CHANGELOG headings, LICENSE holder ("ekston" everywhere), CH-IKT "direct or partial" wording (none is direct) and README report-reading and maintenance notes from the red-team review.
-   - Open: any accepted reviewer changes; a result-text disclaimer if wanted (test code change).
-4. Done 21 Dec: installed runtime acceptance on the batch, identical to RC5 ([record](validation/runtime-acceptance-2026-12-21.md)). CI and native scan passed at 7c24d76.
-5. Local desktop Workbench acceptance: RUNBOOK.md step 2.
+   - Review correction batch implemented in draft; see D reconciliation for residual limitations and retest requirements.
+4. Done: [consolidated installed acceptance](validation/runtime-acceptance-consolidated-2026-12-21.md), 44 exact IDs, all three digests matched, zero Error/NotRun. Historical checkpoint; [RC4 installed runtime acceptance](validation/runtime-acceptance-finma-owner-batch-2026-12-22.md) now confirms all three matching digests and 44 exact IDs.
+5. Done with scoped limitations: [22 Dec catalogue 0.4.1 real-report Workbench acceptance](validation/workbench-local-acceptance-2026-12-22.md). Operator confirmed import, classifications, note/owner persistence across close/reopen and export/reopen; exact browser version and actual older-project migration not confirmed.
 6. Pre-release tag, v0.1.0 note, and (after review) the index: RUNBOOK.md steps 3–5.
 
-Not scheduled: the Workbench 0.7 redesign in [DESIGN-REVIEW.md](workbench/DESIGN-REVIEW.md) is a proposal only, and the draft article was removed from the tree (recover it from history at `09c446c`).
+The accepted 0.8 design and Second Reading identity supersede the earlier proposals in [DESIGN-REVIEW.md](workbench/DESIGN-REVIEW.md). Formal trademark clearance, final usability/security/privacy assurance and public preview approval are separate. The historical article draft was removed from the tree (recover it from history at `09c446c`); prepare a current article only against the final release and its verified limitations.
 
 ## Records
 
 - Release gates and history: `PUBLICATION.md`, `validation/README.md`.
 - Runtime evidence: `validation/runtime-acceptance-rc5-2026-12-16.md`.
 - Source checks: `validation/federal-source-verification-2026-12-16.md`, `validation/cis-m365-v7-crosscheck-2026-12-17.md`.
-- Review state: `validation/review-register.json`, `validation/review-reconciliation.md`, `validation/reviewer-pack/`.
+- Review state: historical `validation/review-register.json`, `validation/review-reconciliation.md`, `validation/reviewer-pack/`, [RC5 review A intake](validation/review-rc5-A-reconciliation-2026-12-21.md), [RC5 review B intake](validation/review-rc5-B-reconciliation-2026-12-21.md), [RC5 review C intake](validation/review-rc5-C-reconciliation-2026-12-21.md).
 - Workbench behaviour and data contract: `workbench/README.md`.
