@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  saved=json.loads(Path(d.value.path()).read_text());assert saved['records']['CHFINMA.LOG.04']['owner']=='Security team';assert len(saved['runs'])==2
  page.get_by_role('button',name='New',exact=True).click();upload('projectFile',saved);assert 'Fictional demo' in page.locator('#projectTitle').inner_text();page.get_by_role('button',name='Evidence & decisions').click();assert 'Security team' in page.locator('tbody').inner_text();
  with page.expect_download() as d:page.get_by_role('button',name='Export CSV').click()
- assert 'Security team' in Path(d.value.path()).read_text();page.get_by_role('button',name='Run history').click();assert page.locator('tbody tr').count()>=2
+ assert 'Security team' in Path(d.value.path()).read_text();page.get_by_role('button',name='Project & runs').click();assert page.locator('tbody tr').count()>=2
  assert not errors,errors
  print('PASS: demo, edit, rerun, retained notes, missing rows, tenant separation, project export and restore, CSV, history; no browser JS errors.')
  b.close()

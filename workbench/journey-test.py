@@ -73,11 +73,12 @@ with sync_playwright() as pw:
         return styles.whiteSpace==='nowrap'&&styles.flexShrink==='0'&&rects.length===1&&el.scrollWidth<=el.clientWidth+1;
     }'''), 'Linked verdict label wrapped or overflowed'
     page.set_viewport_size({'width':1440,'height':900})
+    assert page.locator('[name=task]').input_value()==''
     assert 'direct OneDrive slider' in page.locator('#editContext').inner_text()
     assert 'Investigate' in page.locator('#editContext').inner_text()
     page.locator('[name=owner]').fill('Fictional platform owner')
     page.once('dialog',lambda dialog:dialog.dismiss())
-    page.get_by_role('button',name='Run history').click()
+    page.get_by_role('button',name='Project & runs').click()
     assert page.locator('#editor').is_visible() and page.locator('[name=owner]').input_value()=='Fictional platform owner'
     # Unapplied draft cannot be exported as if it had been saved.
     page.get_by_role('button',name='Export project').click()
@@ -96,7 +97,15 @@ with sync_playwright() as pw:
     upload({**report,'ExecutedAt':'2026-12-23T10:00:00Z','Tests':[{**report['Tests'][0],'Result':'Passed'},report['Tests'][1]]})
     assert 'Technical evidence changed' in page.locator('tbody').inner_text()
     assert 'Closed' in page.locator('tbody').inner_text()
+    page.get_by_role('button',name='Overview',exact=True).click()
+    changes=page.locator('#runChanges').inner_text()
+    assert all(v in changes for v in ('MP.CHFINMA.1007','Investigate','Passed','09:00 UTC','10:00 UTC')),changes
+    nav.click()
     page.get_by_role('button',name='Review',exact=True).click()
+    banner=page.locator('.change-banner').inner_text()
+    assert all(v in banner for v in ('Investigate','Passed','09:00 UTC','10:00 UTC','not approval')),banner
+    assert page.locator('#editLayers').get_by_text('Supported within scope',exact=True).is_visible()
+    assert page.locator('#editLayers').get_by_text('Closed',exact=True).is_visible()
     page.locator('[name=owner]').fill('Updated fictional owner')
     page.get_by_role('button',name='Apply changes').click()
     after=backup()
@@ -105,9 +114,8 @@ with sync_playwright() as pw:
     assert after['records'][rid]['evidenceSignature']==before['records'][rid]['evidenceSignature']
     page.get_by_role('button',name='Review',exact=True).click()
     page.set_viewport_size({'width':680,'height':900})
-    assert page.locator('#editor').bounding_box()['y']<page.locator('#content').bounding_box()['y']
+    assert page.locator('#editor').is_visible() and not page.locator('#content').is_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    assert_review_action_fits('.review-table')
     page.locator('#ackEvidence').check()
     page.get_by_role('button',name='Apply changes').click()
     assert 'Technical evidence changed' not in page.locator('tbody').inner_text()
@@ -117,12 +125,16 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Technical findings').click()
     page.get_by_role('textbox',name='Search').fill('MP.CHFINMA.1007')
     page.get_by_role('button',name='Review',exact=True).click()
-    assert_review_action_fits('.technical-table')
+    assert not page.locator('#content').is_visible()
     assert 'Related review items' in page.locator('#editContext').inner_text()
     page.locator('#editContext').get_by_role('button',name='Are external collaborators confined to the intended resources?').click()
     assert page.locator('#editor').is_visible() and page.locator('#editTitle').inner_text()=='Are external collaborators confined to the intended resources?'
+    page.get_by_role('button',name='Back to previous review').click()
+    assert page.locator('#editor').is_visible() and 'OneDrive' in page.locator('#editTitle').inner_text()
+    page.locator('#editContext').get_by_role('button',name='Are external collaborators confined to the intended resources?').click()
     # Three profiles in scope, with a separate list-only multi-filter.
     page.get_by_role('button',name='Close',exact=True).click()
+    page.locator('#assessmentSettings summary').click()
     page.locator('#profiles').get_by_role('checkbox',name='CH-IKT',exact=True).check()
     page.locator('#profiles').get_by_role('checkbox',name='CH-BUND',exact=True).check()
     page.get_by_role('textbox',name='Search').fill('')
@@ -206,4 +218,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     assert not [url for url in requests if url.startswith(('http:','https:'))],requests
     b.close()
-print('PASS '+engine+': overview/guidance, queue, responsive persistent inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-filter selections / CSV / scope isolation / dropdown dismissal and geometry, non-wrapping Review action and linked verdict / inspector reset / active-nav hover')
+print('PASS '+engine+': overview/guidance, queue, responsive split and sheet inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-filter selections / CSV / scope isolation / dropdown dismissal and geometry, non-wrapping Review action and linked verdict / inspector reset / active-nav hover')

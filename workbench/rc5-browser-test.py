@@ -63,7 +63,7 @@ with sync_playwright() as pw:
     assert 'Current catalogue: Unadmitted evidence lead' in page.locator('tbody').inner_text()
     page.get_by_role('textbox',name='Search').fill('Indicator')
     assert page.locator('tbody tr').count()==6
-    page.get_by_role('button',name='Run history').click()
+    page.get_by_role('button',name='Project & runs').click()
     assert all(v in page.locator('#content').inner_text() for v in c['candidatePacks'].values())
     # Migrate the prior catalogue with old passes for both revised predicates.
     prior=save()

@@ -25,7 +25,7 @@ try:
             return {'TenantId':'fictional-autosave','TenantName':'Fictional assessment','ExecutedAt':at,'CatalogVersion':'3.0.0','SchemaVersion':'2.1','Tests':[{'Id':'MP.CHIKT.1013','Title':'Encryption','Result':result,'ResultDetail':{'TestResult':'discard-this-detail'}}]}
         upload(page,'reportFile',report());page.get_by_text('Imported 1 uniquely identifiable',exact=False).wait_for()
         assert page.evaluate("localStorage.getItem('swiss-maester.assurance-project.v1')") is None
-        page.locator('#remember').check();page.get_by_text('Saved on this browser',exact=False).wait_for()
+        page.locator('#assessmentSettings summary').click();page.locator('#remember').check();page.get_by_text('Saved on this browser',exact=False).wait_for()
         assert page.locator('#forget').is_visible() and not page.locator('#resume').is_visible()
         def edit(page,owner):
             page.get_by_role('button',name='Evidence & decisions').click()
@@ -35,7 +35,7 @@ try:
             page.locator('#ackEvidence').check()
             page.get_by_role('button',name='Apply changes').click()
         edit(page,'Endpoint team');page.reload();page.get_by_text('Local assessment restored.',exact=True).wait_for()
-        page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Endpoint team' in page.locator('tbody').inner_text()
+        page.get_by_role('button',name='Evidence & decisions').click();page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Endpoint team' in page.locator('tbody').inner_text()
         upload(page,'reportFile',report('2026-12-16T11:00:00Z','Investigate'));page.get_by_text('Imported 1 uniquely identifiable',exact=False).wait_for()
         assert 'Technical evidence changed' in page.locator('tbody').inner_text()
         with page.expect_download() as d:page.get_by_role('button',name='Export project').click()
@@ -43,6 +43,7 @@ try:
         assert 'discard-this-detail' not in json.dumps(backup)
         page.get_by_role('button',name='Demo',exact=True).click()
         assert 'Fictional demo' in page.locator('#projectTitle').inner_text()
+        if page.locator('#assessmentSettings').get_attribute('open') is None:page.locator('#assessmentSettings summary').click()
         page.get_by_role('button',name='Resume saved assessment').click()
         assert 'Fictional assessment' in page.locator('#projectTitle').inner_text()
         # A second tab updates the copy: stale tab must not clobber the newer record.
@@ -53,7 +54,7 @@ try:
         saved=page.evaluate("JSON.parse(localStorage.getItem('swiss-maester.assurance-project.v1')).project")
         assert saved['records']['CHIKT.REV.07']['owner']=='Newer tab'
         page.reload();page.get_by_text('Local assessment restored.',exact=True).wait_for()
-        page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Newer tab' in page.locator('tbody').inner_text()
+        page.get_by_role('button',name='Evidence & decisions').click();page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Newer tab' in page.locator('tbody').inner_text()
         other.close()
         # A quota error never produces a saved indication.
         page.evaluate("() => { Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError')}; }")
@@ -61,7 +62,7 @@ try:
         with page.expect_download() as d:page.get_by_role('button',name='Export project').click()
         assert json.loads(Path(d.value.path()).read_text())['records']['CHIKT.REV.07']['owner']=='Unsaved quota'
         page.reload();page.get_by_text('Local assessment restored.',exact=True).wait_for()
-        page.get_by_role('button',name='Forget saved copy').click()
+        page.locator('#assessmentSettings summary').click();page.get_by_role('button',name='Forget saved copy').click()
         assert page.evaluate("localStorage.getItem('swiss-maester.assurance-project.v1')") is None
         assert 'Fictional assessment' in page.locator('#projectTitle').inner_text()
         assert not errs,errs
