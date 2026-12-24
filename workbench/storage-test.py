@@ -28,14 +28,14 @@ try:
         page.locator('#assessmentSettings summary').click();page.locator('#remember').check();page.get_by_text('Saved on this browser',exact=False).wait_for()
         assert page.locator('#forget').is_visible() and not page.locator('#resume').is_visible()
         def edit(page,owner):
-            page.get_by_role('button',name='Evidence & decisions').click()
+            page.get_by_role('button',name='Evidence & decisions',exact=True).click()
             page.get_by_role('textbox',name='Search').fill('actual encryption')
             page.get_by_role('button',name='Review',exact=True).click()
             page.locator('[name=owner]').fill(owner)
             page.locator('#ackEvidence').check()
             page.get_by_role('button',name='Apply changes').click()
         edit(page,'Endpoint team');page.reload();page.get_by_text('Local assessment restored.',exact=True).wait_for()
-        page.get_by_role('button',name='Evidence & decisions').click();page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Endpoint team' in page.locator('tbody').inner_text()
+        page.get_by_role('button',name='Evidence & decisions',exact=True).click();page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Endpoint team' in page.locator('tbody').inner_text()
         upload(page,'reportFile',report('2026-12-16T11:00:00Z','Investigate'));page.get_by_text('Imported 1 uniquely identifiable',exact=False).wait_for()
         assert 'Technical evidence changed' in page.locator('tbody').inner_text()
         with page.expect_download() as d:page.get_by_role('button',name='Export project').click()
@@ -54,7 +54,7 @@ try:
         saved=page.evaluate("JSON.parse(localStorage.getItem('swiss-maester.assurance-project.v1')).project")
         assert saved['records']['CHIKT.REV.07']['owner']=='Newer tab'
         page.reload();page.get_by_text('Local assessment restored.',exact=True).wait_for()
-        page.get_by_role('button',name='Evidence & decisions').click();page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Newer tab' in page.locator('tbody').inner_text()
+        page.get_by_role('button',name='Evidence & decisions',exact=True).click();page.get_by_role('textbox',name='Search').fill('actual encryption');assert 'Newer tab' in page.locator('tbody').inner_text()
         other.close()
         # A quota error never produces a saved indication.
         page.evaluate("() => { Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError')}; }")
