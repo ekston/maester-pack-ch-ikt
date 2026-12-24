@@ -1,8 +1,11 @@
 # Developer handover
 
-22 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
+24 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
 
 ## State
+
+- Publication path: one consolidated candidate (PR #10, with earlier #6 and #9 preserved for provenance). Owner accepted the design and selected **Second Reading — Security assessment review**. Keep the three identities distinct; the application stays under `workbench/` for this preview. Display naming only; do not rename storage keys/paths, schema or IDs.
+- Proposed preview tag: `swiss-maester-v0.9.0-rc.1`. The existing RC5 runtime checkpoint is reusable if pack contents match. Finish the [actual local round trip](RUNBOOK.md#2-second-reading-local-acceptance-about-10-min), consolidated/final CI and explicit labelled preview decision; see [release notes](RELEASE-NOTES.md). Do not publish stable/index listing or promote FINMA classifications.
 
 - Three unpublished Maester 3.0.0 review candidates: CH-IKT 0.1.2-rc.6 (26 IDs), CH-BUND 0.1.2-rc.4 (7), CH-FINMA 0.2.2-rc.5 (11). All four AI-assisted reviews of frozen RC5 received. Consolidated candidate `7c7202e` passed all seven CI jobs and fresh installed acceptance of all three matching pack digests.
 - Assurance Workbench 0.6-rc.4, catalogue 0.4.3 (65 prompts, all 44 IDs linked). Owner review completed 11/11; RC4 installed runtime acceptance passed; catalogue 0.4.2 scoped actual local report acceptance passed.
@@ -92,7 +95,7 @@ The last loop takes `CHROMIUM_PATH` if Chromium is not where Playwright expects 
 5. Done with scoped limitations: [22 Dec catalogue 0.4.1 real-report Workbench acceptance](validation/workbench-local-acceptance-2026-12-22.md). Operator confirmed import, classifications, note/owner persistence across close/reopen and export/reopen; exact browser version and actual older-project migration not confirmed.
 6. Pre-release tag, v0.1.0 note, and (after review) the index: RUNBOOK.md steps 3–5.
 
-Separate review: Workbench design and naming are provisional. The Workbench 0.7 redesign in [DESIGN-REVIEW.md](workbench/DESIGN-REVIEW.md) is a proposal only, and the draft article was removed from the tree (recover it from history at `09c446c`).
+The accepted 0.8 design and Second Reading identity supersede the earlier proposals in [DESIGN-REVIEW.md](workbench/DESIGN-REVIEW.md). Formal trademark clearance, final usability/security/privacy assurance and public preview approval are separate. The historical article draft was removed from the tree (recover it from history at `09c446c`); prepare a current article only against the final release and its verified limitations.
 
 ## Records
 

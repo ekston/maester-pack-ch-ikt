@@ -2,7 +2,13 @@
 
 **Selected Microsoft 365 configuration evidence for Swiss organisations.**
 
-Swiss Maester extends [Maester](https://maester.dev/) with independently maintained Swiss evidence packs and a local companion for the parts of an assessment that require human judgement.
+Swiss Maester extends [Maester](https://maester.dev/) with independently maintained Swiss evidence packs. [Second Reading](workbench/README.md) is the optional local companion for the parts of an assessment that require human judgement.
+
+| Project | Role |
+| --- | --- |
+| Maester | Upstream technical testing engine and reporting. |
+| Swiss Maester | Selected Swiss benchmark packs and their documented evidence scope. |
+| Second Reading | Review imported evidence, record local judgement and track follow-up. |
 
 It helps you answer three questions:
 
@@ -12,7 +18,7 @@ It helps you answer three questions:
 
 The project is independent of the Swiss authorities and FINMA. Neither a test result nor an assessment is a compliance certificate, a maturity assessment, or an endorsement of a particular configuration.
 
-> **Development preview, not a new public release.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. The revised Workbench 0.7-preview.4 requires separate browser and local acceptance. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
+> **Development preview, not a new public release.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. Second Reading 0.8-preview.3 uses the owner-accepted design; final browser regression and an existing-assessment local round trip are separate publication gates. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
 
 ## Choose the relevant pack
 
@@ -80,11 +86,11 @@ Assessment status and evidence strength are different:
 
 Do not calculate a compliance percentage from these verdicts, or infer that an absent result is a failure.
 
-## Optional: use the local assessment companion
+## Optional: review evidence with Second Reading
 
-Maester can be used by itself. The companion is useful if the next step is to review applicability, locate supporting evidence, document alternative controls, agree actions and return after the next run.
+Maester can be used by itself. Second Reading is useful if the next step is to review applicability, locate supporting evidence, document alternative controls, agree actions and return after the next run.
 
-1. Open `workbench/index.html` from the downloaded archive on an approved device. No server or sign-in is required. Try the fictional **Demo** first if you want to explore.
+1. Open `workbench/index.html` from the downloaded archive on an approved device, or download the identical standalone Second Reading HTML release asset once published. No server or sign-in is required. Try the fictional **Demo** first if you want to explore.
 2. Start your own assessment. Import the Maester results JSON **locally** and confirm the review profiles. The first report suggests profiles from recognised test IDs; this is a convenience, not an applicability decision. Selecting a profile does not decide whether the standard applies legally.
 3. Go to **Evidence & decisions**, or use the prioritised queue on **Overview**. Start with evidence gaps and changed observations, not attempts to turn everything green.
 4. For a review item, check the original source, the linked observations and their limitations. Record applicable scope, local policy, evidence references/dates, alternative rationale, owner, due date, next action, outcome and follow-up status. A local decision never changes the imported Maester result. Select **Acknowledge the current linked technical snapshot** deliberately after reviewing it; unrelated edits retain the previous acknowledgement and any evidence-change warning.
@@ -103,9 +109,9 @@ Rather than weakening the collaboration architecture to obtain a pass, inspect t
 - [Individual pack documentation](#choose-the-relevant-pack) describes source edition, clause, scope, permissions, and limitations.
 - [Assessment methodology](APPROACH.md) explains the distinction between evidence against an explicit source and reference hardening recommendations.
 - [Release status and limitations](PUBLICATION.md) records the tested versions, source admission gates and remaining validation.
-- [Companion documentation](workbench/README.md) covers data format, local persistence, use and troubleshooting.
+- [Second Reading documentation](workbench/README.md) covers data format, local persistence, use and troubleshooting.
 - [Issues](https://github.com/ekston/maester-pack-ch-ikt/issues) are welcome, especially findings about ambiguous predicates, source alignment, installation and legitimate alternatives. Use synthetic or carefully redacted reproductions, never raw tenant reports.
 
 The original code is MIT-licensed. Source publications retain their respective terms.
 
-For maintainers: [handover](HANDOVER.md), [release runbook](RUNBOOK.md), [validation](validation/README.md), and the [prior README at the validated documentation checkpoint](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/README.md) preserve technical and release history. The final production name, tagged release, remote installation verification and independent source/security review remain open.
+For maintainers: [handover](HANDOVER.md), [release runbook](RUNBOOK.md), [validation](validation/README.md), and the [prior README at the validated documentation checkpoint](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/README.md) preserve technical and release history. The application identity is agreed for the preview. Tagged release, remote installation verification and independent source/security review remain open.

@@ -1,12 +1,12 @@
-# Maester Assurance Workbench — 0.8-preview.2
+# Second Reading — 0.8-preview.3
 
-A standalone, local companion to the Swiss Maester packs. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
+**Security assessment review.** An independent, open-source, standalone local companion for Maester reports, initially using Swiss Maester review profiles. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
-**Design candidate, not a release.** Built alongside 0.7-preview.4 after independent UX reviews. Do not replace the previous candidate before comparative acceptance. This branch keeps catalogue 0.4.3, all 65 review IDs, all 44 linked Swiss test IDs, the project schema and storage key. The shell and review interaction require separate browser acceptance. The owner selected the 0.8 interaction design, then a warm editorial dossier identity with light navigation, restrained red branding and three distinguishable evidence layers after four independent blind design exercises. The display name is retained as the working name; this visual revision does not change the application engine.
+**Publication candidate, not a released version.** The owner accepted the 0.8 interaction and visual identity on 24 December, and selected Second Reading as the application name. The final local backup/import/review/export acceptance and labelled preview approval remain separate gates. Catalogue 0.4.3, all 65 review IDs, all 44 linked Swiss test IDs, the project schema and storage key remain unchanged. This naming revision changes only visible identity and guidance; it does not change the application engine. See [publication gates](../PUBLICATION.md).
 
 ## Getting started
 
-1. Open `index.html` locally in an approved browser (download the complete, version-pinned source archive). No server, account or automatic network requests. Choose **Demo** to explore fictional data; start a new assessment before using actual reports.
+1. Open `index.html` locally in an approved browser from the version-pinned Swiss Maester source archive, or the identical standalone HTML release asset once published. No server, account or automatic network requests. Choose **Demo** to explore fictional data; start a new assessment before using actual reports.
 2. Use Maester 3.0.0 and run only the authorised packs. See the [root README](../README.md). Import the Maester results JSON, such as `TestResults-…json`, from the Maester output folder, not the HTML report, an affected-objects export, or the acceptance summary.
 3. Open **Assessment settings** (or **Project & runs**) and confirm the relevant **Assessment profiles**. The first import suggests profiles from recognised Swiss test IDs if none has been selected; profile selection does not establish legal applicability. The 65 starter prompts link all 44 candidate technical IDs to manual or hybrid evidence routes, not an exhaustive requirements catalogue.
 

@@ -1,8 +1,22 @@
 # Publication candidate — Swiss Maester
 
-16 December 2026 · trunk `main` (from 17 December; see [HANDOVER.md](HANDOVER.md))
+Updated 24 December 2026 · trunk `main` (see [HANDOVER.md](HANDOVER.md))
 
 This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It is not a compliance assessment. The first publication should be an explicitly labelled preview for review, not a stable claim of validated coverage. The release stays on the existing monorepo. Do not move the original CH-IKT v0.1.0 tag.
+
+## Current preview decision
+
+The owner accepted the visual design and chose three separate identities: Maester (upstream engine), Swiss Maester (packs), and **Second Reading — Security assessment review** (optional local companion). The proposed monorepo pre-release is `swiss-maester-v0.9.0-rc.1`, with Second Reading 0.8-preview.3. A qualified application name is not a claim of trademark clearance. This record does not authorise publication by itself.
+
+| Gate | State |
+| --- | --- |
+| Installed packs RC5, Maester 3.0.0 | Met at `6acf9e9` with matching digests and 44 exact IDs; seven skipped. Reuse only if final pack trees/digests match. |
+| Second Reading design and name | Owner accepted; keep design frozen. |
+| Browser CI | All seven jobs passed on visual checkpoint `d5cda28` ([run](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/51586262901)); require green CI on consolidated candidate and tested final main commit. |
+| Existing private assessment round trip | Pending on Second Reading 0.8-preview.3. No new tenant run if pack content matches. See [runbook step 2](RUNBOOK.md#2-second-reading-local-acceptance-about-10-min). |
+| Labelled GitHub preview | Pending owner approval following final gates. Draft [release notes](RELEASE-NOTES.md). |
+| Remote installation | Post-publication, after prerelease cooldown; verify all three named-tag installs before announcing installation support. |
+| Stable 1.0 / Maester Packs index | Deferred: independent source/predicate review, remaining positive-path checks and security/privacy validation. No new stable admissions. |
 
 ## Candidate content
 
@@ -69,18 +83,18 @@ Since then CH-IKT has guarded checks of its own, and the README states that no t
 Recommendation, pending the owner's decision:
 
 1. Publish a GitHub **pre-release** `swiss-maester-v0.9.0-rc.1` after runbook steps 1 and 2. Maester ignores pre-releases unless the tag is named.
-2. Publish the article around the mapping and the Workbench, linking that tag.
+2. Publish the article around Swiss Maester and Second Reading, linking that immutable tag after remote verification.
 3. Defer the Maester Packs index until reviewer decisions are recorded.
 
 Step-by-step: [RUNBOOK.md](RUNBOOK.md).
 
-## Workbench status (21 Dec 2026)
+## Workbench history (through 23 Dec 2026)
 
 0.6-rc.2 passes CI in Chromium, Firefox and WebKit on synthetic reports. The 21 Dec scoped desktop check passed in actual Safari on a real report with save/reload and backup restore (runbook step 2). The corrected catalogue 0.4.1 passed browser CI, and on 22 Dec the operator confirmed the repeat local desktop acceptance, including close/reopen persistence and backup reopen. RC4 / catalogue 0.4.2 also passed the scoped actual local hybrid evidence and project backup restore check. The 23 Dec scoped RC5 local acceptance corroborated actual migration from catalogue 0.4.2 to 0.4.3, retained history, stale-evidence warning, latest-run semantics and operator-confirmed persistence. See [actual local acceptance](validation/workbench-local-acceptance-rc5-2026-12-23.md). This does not establish every historical migration or browser combination. Single-editor local tool, not an evidence system; no security review. Acceptable for a labelled preview, not for a stable release.
 
 ## Independent review follow-up
 
-The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No stable publication or index listing until source-admission blockers are resolved. A clearly labelled preview requires owner approval and final CI.
+The previously frozen 04190ed remains a valid technical checkpoint, not the publication candidate after source review. RC3 changes 1009 and 1014; re-run offline and native scan and batch targeted live validation after remaining accepted fixes. All 44 IDs remain. See [review reconciliation](validation/review-reconciliation.md). No stable publication or index listing until source-admission blockers are resolved. A clearly labelled preview requires owner approval, local Second Reading acceptance and final CI.
 
 CH-BUND RC3 adds migration and Authenticator OTP guards (1003–1005). Graph beta OTP read and installed execution confirmed at RC5; official source verification remains.
 

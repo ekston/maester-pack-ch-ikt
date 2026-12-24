@@ -1,6 +1,6 @@
 # Publication runbook
 
-21 December 2026. Step-by-step for the human-only gates in [PUBLICATION.md](PUBLICATION.md). Run in order. Steps marked *verify* could not be confirmed without a live Maester install or the packs.maester.cloud UI.
+24 December 2026. Step-by-step for the human-only gates in [PUBLICATION.md](PUBLICATION.md). Run in order. Steps marked *verify* could not be confirmed without a live Maester install or the packs.maester.cloud UI.
 
 ## 0. Prerequisites
 
@@ -10,7 +10,7 @@
 
 ## Quick path for the operator
 
-The release maintainer reviews the source and CI first. If a fresh report and matching installed candidate already exist, hand them off for provenance verification instead of repeating the run. See the [21 Dec checkpoint](validation/runtime-acceptance-2026-12-21.md). The operator should only run the approved development-tenant acceptance when needed and check the local Workbench. The following helper automates the native scan, project-scoped installation, digest match, combined run and privacy-allowlisted acceptance summary.
+The release maintainer reviews the source and CI first. The corrected RC5 installed-runtime gate was met on 23 Dec at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md), with all three digests matching. If the final preview pack trees are unchanged, proceed directly to step 2 using the existing private report or project backup. Do not connect to the tenant merely to test the renamed application. If any pack content changed, repeat the runtime gate. The operator should only run the approved development-tenant acceptance when needed and check the local Workbench. The following helper automates the native scan, project-scoped installation, digest match, combined run and privacy-allowlisted acceptance summary.
 
 From the root of a fresh Git checkout of the reviewed commit, in a private approved local directory (not a shared or synchronised repository containing reports):
 
@@ -35,7 +35,7 @@ The summary has synthetic regression coverage (`python3 validation/test-runtime-
 
 ## 1. Installed runtime re-run (about 10 min)
 
-The consolidated review batch changes predicates, metadata and help. It invalidates the 21 Dec installed-digest acceptance for the previous pack versions. Wait for candidate CI before running against an authorised development tenant. This step is complete for the previous `7c7202e` candidate. RC4 passed installed acceptance at f0f49f5. Corrective RC5 changes CH-FINMA content; repeat after CI passes, using the exact new commit.
+The consolidated review batch changes predicates, metadata and help. It invalidates the 21 Dec installed-digest acceptance for the previous pack versions. Wait for candidate CI before running against an authorised development tenant. This step is complete for the previous `7c7202e` candidate. RC4 passed installed acceptance at f0f49f5. Corrective RC5 changed CH-FINMA content and passed installed acceptance at `6acf9e9` on 23 Dec. Repeat only if pack content changes relative to that checkpoint.
 
 ```powershell
 # Start in the parent of the freshly cloned swiss-maester directory.
@@ -75,16 +75,18 @@ For the audit checks CHIKT 1012 and CHFINMA 1004, review the underlying `CIS.M36
 
 Record the source commit, counts, versions and the three lock-file digests in a new `validation/runtime-acceptance-<date>.md`. No raw reports, tenant IDs, lock files or local paths.
 
-## 2. Workbench local acceptance (about 15 min)
+## 2. Second Reading local acceptance (about 10 min)
 
-Complete for the consolidated candidate `7c7202e` on 22 Dec; see [operator acceptance](validation/workbench-local-acceptance-2026-12-22.md). Repeat if relevant Workbench or report format changes. Earlier detailed procedure: [validation/workbench-local-acceptance.md](validation/workbench-local-acceptance.md). Short form:
+The previous local RC5 gate [passed on 23 Dec](validation/workbench-local-acceptance-rc5-2026-12-23.md). The new 0.8-preview.3 presentation and interaction need a final scoped test in an actual approved desktop browser. No new Maester run is needed when the pack trees match the accepted digests.
 
-1. Download `workbench/index.html` with GitHub's Download raw file. Open the local file in Safari.
-2. Import `report.json` from the quick-path helper, or `test-results/*.json` from the manual step 1 (the main results JSON, not the HTML or an affected-objects export). Expect 44 tests and 65 prompts.
-3. In Technical findings, search "Unadmitted evidence lead" (5 rows) and "Indicator" (6 rows).
-4. Edit one item with a fictional note and owner, enable Remember on this browser, close and reopen. The note must persist.
-5. Export project and reopen the export. Skip the catalogue 0.3 migration step unless an old saved project exists.
-6. Record browser version and the outcome of import, save, reopen and export. No real notes or tenant names.
+1. In your previous Workbench, select **Export project** after applying any open changes. Save the JSON to approved storage and retain the original as a backup. If no project exists, use the already-generated private Maester results JSON instead.
+2. Download the pinned candidate's `workbench/index.html` (GitHub file page, **Download raw file**) or an identical standalone HTML copy provided by the maintainer. Open it locally in Safari or your approved desktop browser. The title must read Second Reading, 0.8-preview.3. Do not load Demo into an existing real assessment.
+3. Select **Import project backup** for the prior assessment JSON, or **Import Maester JSON** for the existing results JSON. Check the assessment, run history, 44 expected observations for a combined latest RC5 report, and existing notes, owners and action state if present. The catalogue has 65 starter prompts; selecting fewer profiles intentionally displays fewer prompts.
+4. In **Evidence & decisions**, open a recorded review. Verify imported Observed, Judged and Follow-up states remain distinct. Try a multi-select filter; return to the review. In **Technical findings**, check MP.CHFINMA.1007/1010, their current classifications and historical version warnings where relevant. Do not change actual evidence or mark it acknowledged just for the test.
+5. Export a *new* project backup and import that exported JSON back into Second Reading; the same history and decisions must remain. If you opt in to **Remember on this browser** under Assessment settings on an approved origin, close/reopen and confirm the applied copy restores. Otherwise session-only is expected; test portability instead. Retain the original backup.
+6. Report browser/version and whether import, review/filter, export/reimport, and (if opted in) close/reopen passed. Share no report, screenshots with tenant details, project backups, notes or tenant IDs.
+
+If anything fails, stop using the candidate for actual work, keep your original backup, and report only the sanitised symptom. The maintainer records the outcome and re-runs CI if a fix is needed.
 
 ## 3. Tag and release
 
@@ -93,8 +95,8 @@ Only after steps 1 and 2 pass and the listing decision (PUBLICATION.md) is taken
 1. GitHub > Releases > Draft a new release.
 2. Tag `swiss-maester-v0.9.0-rc.1` on the tested `main` commit. Do not touch `v0.1.0`.
 3. Title "Swiss Maester packs 0.9.0-rc.1 (preview)". Tick **Set as a pre-release**.
-4. Body: the three pack versions, the not-endorsed and not-a-compliance-assessment lines from PUBLICATION.md, "Independent recommendation-level source admission and licensed CIS verification remain pending. This preview is not a compliance assessment or endorsement.".
-5. Publish.
+4. Use [the prepared release notes](RELEASE-NOTES.md); replace the candidate/checkpoint placeholders with verified final links and test status. Attach the final generated `workbench/index.html` as `Second-Reading-0.8-preview.3.html` and a SHA-256 checksum. Verify byte equality to the final tagged source. The release notes and source archives are public; no tenant report, project backup or result export belongs in these assets.
+5. Publish only as a pre-release after owner approval. Record the release URL and tag SHA. Verify remote installation below before publicising the remote-install path.
 
 Maester's default resolution ignores pre-releases, so only users who name the tag get it. After the cooldown (*verify* the period shown), test remote installs in a clean session:
 
