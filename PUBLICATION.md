@@ -6,14 +6,14 @@ This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It 
 
 ## Current preview decision
 
-The owner accepted the visual design and chose three separate identities: Maester (upstream engine), Swiss Maester (packs), and **Second Reading — Security assessment review** (optional local companion). The proposed monorepo pre-release is `swiss-maester-v0.9.0-rc.1`, with Second Reading 0.8-preview.4. A qualified application name is not a claim of trademark clearance. This record does not authorise publication by itself.
+The owner accepted the visual design and chose three separate identities: Maester (upstream engine), Swiss Maester (packs), and **Second Reading — Security assessment review** (optional local companion). The proposed monorepo pre-release is `swiss-maester-v0.9.0-rc.1`, with Second Reading 0.8-preview.5. A qualified application name is not a claim of trademark clearance. This record does not authorise publication by itself.
 
 | Gate | State |
 | --- | --- |
 | Installed packs RC5, Maester 3.0.0 | Met at `6acf9e9` with matching digests and 44 exact IDs; seven skipped. Reuse only if final pack trees/digests match. |
 | Second Reading design and name | Owner accepted; keep design frozen. |
 | Browser CI | All seven jobs passed on visual checkpoint `d5cda28` ([run](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/51586262901)); require green CI on consolidated candidate and tested final main commit. |
-| Existing private assessment round trip | Pending on Second Reading 0.8-preview.4. No new tenant run if pack content matches. See [runbook step 2](RUNBOOK.md#2-second-reading-local-acceptance-about-10-min). |
+| Existing private assessment round trip | Pending on Second Reading 0.8-preview.5. No new tenant run if pack content matches. See [runbook step 2](RUNBOOK.md#2-second-reading-local-acceptance-about-10-min). |
 | Labelled GitHub preview | Pending owner approval following final gates. Draft [release notes](RELEASE-NOTES.md). |
 | Remote installation | Post-publication, after prerelease cooldown; verify all three named-tag installs before announcing installation support. |
 | Stable 1.0 / Maester Packs index | Deferred: independent source/predicate review, remaining positive-path checks and security/privacy validation. No new stable admissions. |
