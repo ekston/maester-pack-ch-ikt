@@ -1,8 +1,8 @@
-# Maester Assurance Workbench — 0.8-preview.1
+# Maester Assurance Workbench — 0.8-preview.2
 
 A standalone, local companion to the Swiss Maester packs. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
-**Design candidate, not a release.** Built alongside 0.7-preview.4 after independent UX reviews. Do not replace the previous candidate before comparative acceptance. This branch keeps catalogue 0.4.3, all 65 review IDs, all 44 linked Swiss test IDs, the project schema and storage key. The shell and review interaction require separate browser acceptance. The owner selected the compact slate and blue Workbench design; the display name is retained for this preview.
+**Design candidate, not a release.** Built alongside 0.7-preview.4 after independent UX reviews. Do not replace the previous candidate before comparative acceptance. This branch keeps catalogue 0.4.3, all 65 review IDs, all 44 linked Swiss test IDs, the project schema and storage key. The shell and review interaction require separate browser acceptance. The owner selected the 0.8 interaction design, then a warm editorial dossier identity with light navigation, restrained red branding and three distinguishable evidence layers after four independent blind design exercises. The display name is retained as the working name; this visual revision does not change the application engine.
 
 ## Getting started
 

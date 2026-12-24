@@ -1,4 +1,4 @@
-"""Synthetic 0.7 journey, split inspector, explicit evidence acknowledgement and draft guard."""
+"""Synthetic 0.8 journey, split inspector, explicit evidence acknowledgement and draft guard."""
 import csv, json, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -32,10 +32,24 @@ with sync_playwright() as pw:
     assert 'Unassessed prompts' in stats and '0\nRecorded review actions open' in stats
     nav=page.get_by_role('button',name='Evidence & decisions',exact=True)
     nav.click()
-    # The active tab retains a dark background while hovered, rather than white-on-white.
+    # The active tab must remain readable and visibly selected while hovered.
+    def colors(locator):
+        return locator.evaluate("el=>({fg:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor,shadow:getComputedStyle(el).boxShadow})")
+    def luminance(rgb):
+        import re
+        channels=[int(x)/255 for x in re.findall(r'\d+',rgb)[:3]]
+        assert len(channels)==3,rgb
+        linear=[x/12.92 if x<=0.04045 else ((x+0.055)/1.055)**2.4 for x in channels]
+        return sum(x*y for x,y in zip(linear,(0.2126,0.7152,0.0722)))
+    def contrast(fg,bg):
+        low,high=sorted([luminance(fg),luminance(bg)])
+        return (high+0.05)/(low+0.05)
+    page.mouse.move(0,0)
+    before=colors(nav)
     nav.hover()
-    active=nav.evaluate("el=>({fg:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor})")
-    assert active=={'fg':'rgb(255, 255, 255)','bg':'rgb(62, 87, 113)'},active
+    active=colors(nav)
+    assert active==before and active['shadow']!='none',active
+    assert contrast(active['fg'],active['bg'])>=4.5,active
     # Review one item, scroll to its fields, then open a different item from the same list.
     # A fresh review must start with its title/source and observations, not the previous form position.
     search=page.get_by_role('textbox',name='Search')
@@ -52,6 +66,15 @@ with sync_playwright() as pw:
     assert page.locator('#editor').is_visible()
     assert page.locator('#content').is_visible()
     assert page.locator('#editor').bounding_box()['x']>page.locator('#content').bounding_box()['x']
+    # Three evidence lanes have separate readable labels and visually distinct rules,
+    # but the imported verdict and human/action labels remain independent of the palette.
+    layers=page.locator('#editLayers > div')
+    assert layers.count()==3
+    assert len(set(layers.evaluate_all("els=>els.map(el=>getComputedStyle(el).borderTopColor)")))==3
+    for label in layers.locator('.quiet').all():
+        visual=label.evaluate("el=>({fg:getComputedStyle(el).color,bg:getComputedStyle(el.parentElement).backgroundColor})")
+        assert contrast(visual['fg'],visual['bg'])>=4.5,visual
+
     def assert_review_action_fits(table):
         button=page.locator(table).get_by_role('button',name='Review',exact=True).first
         assert button.is_visible()

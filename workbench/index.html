@@ -101,8 +101,85 @@ section[aria-label="Current assessment"]{padding:10px 14px}
 @media(max-width:1150px){.overview-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.workspace.split{display:block}.workspace.split #content{display:none}.workspace.split #editor{display:block;position:static;max-height:none;min-width:0}.editor-footer{bottom:0}.change-row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:730px){.navigation{min-height:auto}.masthead h1{font-size:17px}main{padding:12px 10px}.project-controls{justify-content:flex-start}.project-bar .actions{justify-content:flex-start}.layers{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 0.8-preview.2 — editorial dossier identity.
+   The 0.8 layout, interaction model and stored records remain intact.
+   Red is an identity/selection marker, not an additional verdict or action colour.
+   The three evidence lanes use named headings and restrained rules, never colour alone. */
+:root{
+ --bg:#f4f2ea;--panel:#fcfaf5;--ink:#242321;--muted:#5e594f;--line:#dcd7ca;
+ --accent:#294f62;--wash:#e5e9e7;--amber:#80501d;
+ --header:#f6f3eb;--rail:#eae5d9;--rail-hover:#e0dacd;--rule:#c4bdac;
+ --brand:#a40018;--table:#eeebe2;--heading:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+ --layer-observed:#1f5b63;--layer-judged:#694756;--layer-follow:#7e5c25;
+}
+body{background:var(--bg);color:var(--ink)}
+.masthead{background:var(--header);color:var(--ink);border-color:var(--rule)}
+.masthead .brand h1{
+ font-size:19px;font-weight:750;letter-spacing:-.025em;
+ border-left:3px solid var(--brand);padding-left:11px
+}
+.masthead small,.masthead .quiet{color:var(--muted)}
+.navigation{background:var(--rail);color:var(--ink);border-color:var(--rule)}
+.navigation p,.navnote{color:var(--muted)}
+.navnote{border-top-color:var(--rule)}
+.tabs button{color:var(--ink);background:transparent;border-radius:2px}
+.tabs button:hover{background:var(--rail-hover);color:var(--ink)}
+.tabs button.active,.tabs button.active:hover{
+ background:var(--panel);color:var(--ink);box-shadow:inset 3px 0 var(--brand);font-weight:650
+}
+.panel,.reference-panel,.stats,.tablewrap{
+ background:var(--panel);border-color:var(--line);border-radius:2px;box-shadow:none
+}
+section[aria-label="Current assessment"]{border-top:2px solid var(--rule)}
+h2{font-family:var(--heading);font-weight:600;letter-spacing:-.012em}
+#content>h2{font-size:24px;line-height:1.25}
+.inspector h2{font-size:22px;line-height:1.25}
+.project-bar h2{font-size:18px}
+.reference-panel h2{font-size:18px}
+#snapshot{background:var(--header);border-color:var(--line)}
+#runChanges>h3,#overviewQueue>h3,#technicalQueue>h3{
+ font-family:var(--heading);font-weight:600;font-size:20px;letter-spacing:0;
+ border-bottom:1px solid var(--line);padding-bottom:7px
+}
+.reference-item,.reference-tech{border-color:var(--line)}
+.ref-code{color:var(--muted)}
+button,.filebtn,input,select,textarea,.multi-filter{
+ background:var(--panel);border-color:var(--rule);border-radius:3px
+}
+button:hover,.filebtn:hover{background:var(--wash)}
+button.primary,.filebtn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+button.primary:hover,.filebtn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,
+.filebtn:focus-within,.multi-filter summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#notice{border-color:var(--rule)}
+.queue-link{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 5px}
+.queue-link:hover{background:var(--wash)}
+th{background:var(--table);color:var(--muted);font-size:11px;letter-spacing:.045em}
+.tablewrap tr:hover{background:var(--wash)}
+.context .callout,.context .obs-row{background:var(--header);border-color:var(--line);border-radius:2px}
+.layers>div{background:var(--header);border-radius:2px;border-top:2px solid var(--layer-observed)}
+/* Review has 3 layers; a technical follow-up has 2 (no human outcome). */
+.layers>div:nth-child(2):nth-last-child(2){border-top-color:var(--layer-judged)}
+.layers>div:last-child{border-top-color:var(--layer-follow)}
+.editor-heading{color:var(--layer-observed);font-size:15px;letter-spacing:.005em}
+#judgementHeading{color:var(--layer-judged)}
+.editor-section:last-of-type .editor-heading{color:var(--layer-follow)}
+.editor-footer{background:var(--panel)}
+.ack-area{border-radius:2px;border-left:2px solid var(--layer-observed)}
+.filter-choices{background:var(--panel);border-color:var(--rule);border-radius:3px}
+.tag{border-radius:2px;font-weight:650}
+.tag.info,.tag.human:not(.warn){background:var(--wash);color:var(--ink)}
+.tag.mute,.tag.action:not(.warn){background:var(--table);color:var(--muted)}
+/* Preserve space for the working surface on narrower windows. */
+@media(max-width:730px){
+ .masthead .brand h1{font-size:17px}
+ #content>h2{font-size:22px}
+ .inspector h2{font-size:20px}
+ .tabs button.active,.tabs button.active:hover{box-shadow:inset 0 -2px var(--brand)}
+}
 </style></head><body>
-<header class="masthead"><div class="brand"><h1>Maester Assurance Workbench</h1><small>Swiss Maester · 0.8-preview.1</small></div><span class="quiet">Local assessment companion</span></header>
+<header class="masthead"><div class="brand"><h1>Maester Assurance Workbench</h1><small>Swiss Maester · 0.8-preview.2</small></div><span class="quiet">Local assessment companion</span></header>
 <div class="shell">
 <aside class="navigation" aria-label="Workbench navigation"><p>Assessment</p><nav class="tabs" id="tabs" aria-label="Assessment views">
 <button data-tab="overview" class="active">Overview</button><button data-tab="review">Evidence &amp; decisions</button><button data-tab="tests">Technical findings</button><button data-tab="history">Project &amp; runs</button><button data-tab="help">Help &amp; references</button>
