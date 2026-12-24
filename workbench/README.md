@@ -1,8 +1,8 @@
-# Second Reading — 0.8-preview.3
+# Second Reading — 0.8-preview.4
 
 **Security assessment review.** An independent, open-source, standalone local companion for Maester reports, initially using Swiss Maester review profiles. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
-**Publication candidate, not a released version.** The owner accepted the 0.8 interaction and visual identity on 24 December, and selected Second Reading as the application name. The final local backup/import/review/export acceptance and labelled preview approval remain separate gates. Catalogue 0.4.3, all 65 review IDs, all 44 linked Swiss test IDs, the project schema and storage key remain unchanged. This naming revision changes only visible identity and guidance; it does not change the application engine. See [publication gates](../PUBLICATION.md).
+**Publication candidate, not a released version.** The owner accepted the 0.8 interaction and visual identity on 24 December, and selected Second Reading as the application name. The final local backup/import/review/export acceptance and labelled preview approval remain separate gates. Catalogue 0.4.3, all 65 review IDs, all 44 linked Swiss test IDs, the project schema and storage key remain unchanged. This preview also corrects the selected-row marker inset in split review and technical finding lists. The application engine is unchanged. See [publication gates](../PUBLICATION.md).
 
 ## Getting started
 

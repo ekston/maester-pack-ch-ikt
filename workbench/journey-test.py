@@ -86,9 +86,25 @@ with sync_playwright() as pw:
             const rects = Array.from(r.getClientRects()).filter(x => x.width && x.height);
             return rects.length === 1 && rects[0].width <= el.clientWidth && el.scrollWidth <= el.clientWidth + 1;
         }'''), 'Review label wrapped or overflowed'
+    def assert_selected_row_inset(table):
+        row=page.locator(table+' tbody tr.selected-row')
+        assert row.count()==1 and row.is_visible()
+        geometry=row.evaluate('''el=>{
+            const first=el.querySelector('td:first-child'), bounds=el.getBoundingClientRect();
+            const texts=[...first.querySelectorAll('strong, .quiet')].flatMap(n=>{
+                const r=document.createRange(); r.selectNodeContents(n);
+                return Array.from(r.getClientRects()).filter(x=>x.width && x.height).map(x=>x.left-bounds.left);
+            });
+            return {rowShadow:getComputedStyle(el).boxShadow,cellShadow:getComputedStyle(first).boxShadow,
+                    inset:Math.min(...texts),textCount:texts.length};
+        }''')
+        assert 'inset' in geometry['rowShadow'] and '3px' in geometry['rowShadow'],geometry
+        assert geometry['cellShadow']=='none' and geometry['textCount']>=3 and geometry['inset']>=8,geometry
     assert_review_action_fits('.review-table')
+    assert_selected_row_inset('.review-table')
     page.set_viewport_size({'width':1100,'height':900})
     assert_review_action_fits('.review-table')
+    assert_selected_row_inset('.review-table')
     # The imported verdict word remains whole at a narrow split-inspector width.
     observation=page.locator('#editContext .obs-row .tag').filter(has_text='Investigate').first
     assert observation.is_visible()
@@ -152,6 +168,12 @@ with sync_playwright() as pw:
     page.get_by_role('textbox',name='Search').fill('MP.CHFINMA.1007')
     page.get_by_role('button',name='Review',exact=True).click()
     assert not page.locator('#content').is_visible()
+    # A technical finding uses the same split grid; verify the marker at wide
+    # and near-sheet widths, then return to the narrow linked-review journey.
+    for width in (1440, 1024):
+        page.set_viewport_size({'width':width,'height':900})
+        assert_selected_row_inset('.technical-table')
+    page.set_viewport_size({'width':680,'height':900})
     assert 'Related review items' in page.locator('#editContext').inner_text()
     page.locator('#editContext').get_by_role('button',name='Are external collaborators confined to the intended resources?').click()
     assert page.locator('#editor').is_visible() and page.locator('#editTitle').inner_text()=='Are external collaborators confined to the intended resources?'
@@ -244,4 +266,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     assert not [url for url in requests if url.startswith(('http:','https:'))],requests
     b.close()
-print('PASS '+engine+': overview/guidance, queue, responsive split and sheet inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-filter selections / CSV / scope isolation / dropdown dismissal and geometry, non-wrapping Review action and linked verdict / inspector reset / active-nav hover')
+print('PASS '+engine+': overview/guidance, queue, responsive split and sheet inspector, draft discard/export guard, explicit acknowledgement, related review link, immutable imported observations, multi-filter selections / CSV / scope isolation / dropdown dismissal and geometry, non-wrapping Review action and linked verdict / inspector reset / active-nav hover / selected-row marker inset')

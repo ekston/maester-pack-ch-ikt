@@ -77,10 +77,10 @@ Record the source commit, counts, versions and the three lock-file digests in a 
 
 ## 2. Second Reading local acceptance (about 10 min)
 
-The previous local RC5 gate [passed on 23 Dec](validation/workbench-local-acceptance-rc5-2026-12-23.md). The new 0.8-preview.3 presentation and interaction need a final scoped test in an actual approved desktop browser. No new Maester run is needed when the pack trees match the accepted digests.
+The previous local RC5 gate [passed on 23 Dec](validation/workbench-local-acceptance-rc5-2026-12-23.md). The new 0.8-preview.4 presentation and interaction need a final scoped test in an actual approved desktop browser. No new Maester run is needed when the pack trees match the accepted digests.
 
 1. In your previous Workbench, select **Export project** after applying any open changes. Save the JSON to approved storage and retain the original as a backup. If no project exists, use the already-generated private Maester results JSON instead.
-2. Download the pinned candidate's `workbench/index.html` (GitHub file page, **Download raw file**) or an identical standalone HTML copy provided by the maintainer. Open it locally in Safari or your approved desktop browser. The title must read Second Reading, 0.8-preview.3. Do not load Demo into an existing real assessment.
+2. Download the pinned candidate's `workbench/index.html` (GitHub file page, **Download raw file**) or an identical standalone HTML copy provided by the maintainer. Open it locally in Safari or your approved desktop browser. The title must read Second Reading, 0.8-preview.4. Do not load Demo into an existing real assessment.
 3. Select **Import project backup** for the prior assessment JSON, or **Import Maester JSON** for the existing results JSON. Check the assessment, run history, 44 expected observations for a combined latest RC5 report, and existing notes, owners and action state if present. The catalogue has 65 starter prompts; selecting fewer profiles intentionally displays fewer prompts.
 4. In **Evidence & decisions**, open a recorded review. Verify imported Observed, Judged and Follow-up states remain distinct. Try a multi-select filter; return to the review. In **Technical findings**, check MP.CHFINMA.1007/1010, their current classifications and historical version warnings where relevant. Do not change actual evidence or mark it acknowledged just for the test.
 5. Export a *new* project backup and import that exported JSON back into Second Reading; the same history and decisions must remain. If you opt in to **Remember on this browser** under Assessment settings on an approved origin, close/reopen and confirm the applied copy restores. Otherwise session-only is expected; test portability instead. Retain the original backup.
@@ -95,7 +95,7 @@ Only after steps 1 and 2 pass and the listing decision (PUBLICATION.md) is taken
 1. GitHub > Releases > Draft a new release.
 2. Tag `swiss-maester-v0.9.0-rc.1` on the tested `main` commit. Do not touch `v0.1.0`.
 3. Title "Swiss Maester packs 0.9.0-rc.1 (preview)". Tick **Set as a pre-release**.
-4. Use [the prepared release notes](RELEASE-NOTES.md); replace the candidate/checkpoint placeholders with verified final links and test status. Attach the final generated `workbench/index.html` as `Second-Reading-0.8-preview.3.html` and a SHA-256 checksum. Verify byte equality to the final tagged source. The release notes and source archives are public; no tenant report, project backup or result export belongs in these assets.
+4. Use [the prepared release notes](RELEASE-NOTES.md); replace the candidate/checkpoint placeholders with verified final links and test status. Attach the final generated `workbench/index.html` as `Second-Reading-0.8-preview.4.html` and a SHA-256 checksum. Verify byte equality to the final tagged source. The release notes and source archives are public; no tenant report, project backup or result export belongs in these assets.
 5. Publish only as a pre-release after owner approval. Record the release URL and tag SHA. Verify remote installation below before publicising the remote-install path.
 
 Maester's default resolution ignores pre-releases, so only users who name the tag get it. After the cooldown (*verify* the period shown), test remote installs in a clean session:

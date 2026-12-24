@@ -18,7 +18,7 @@ It helps you answer three questions:
 
 The project is independent of the Swiss authorities and FINMA. Neither a test result nor an assessment is a compliance certificate, a maturity assessment, or an endorsement of a particular configuration.
 
-> **Development preview, not a new public release.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. Second Reading 0.8-preview.3 uses the owner-accepted design; final browser regression and an existing-assessment local round trip are separate publication gates. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
+> **Development preview, not a new public release.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. Second Reading 0.8-preview.4 uses the owner-accepted design; final browser regression and an existing-assessment local round trip are separate publication gates. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
 
 ## Choose the relevant pack
 

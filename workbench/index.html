@@ -91,6 +91,11 @@ section[aria-label="Current assessment"]{padding:10px 14px}
 .workspace.split .review-table tbody,.workspace.split .technical-table tbody{display:block}
 .workspace.split .review-table tr,.workspace.split .technical-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 9px;padding:10px;border-bottom:1px solid var(--line)}
 .workspace.split .review-table tr:last-child,.workspace.split .technical-table tr:last-child{border-bottom:0}
+/* Split rows have padding on the grid row, not its cells. Put the selection rule
+   at the row edge so it cannot paint over the title, ID or metadata. */
+.workspace.split .review-table tr.selected-row,.workspace.split .technical-table tr.selected-row{box-shadow:inset 3px 0 var(--accent)}
+.workspace.split .review-table tr.selected-row td:first-child,.workspace.split .technical-table tr.selected-row td:first-child{box-shadow:none}
+
 .workspace.split .review-table tbody tr td:nth-child(n),.workspace.split .technical-table tbody tr td:nth-child(n){display:block;width:auto;min-width:0;padding:0;border:0;overflow-wrap:anywhere}
 .workspace.split .review-table td:first-child,.workspace.split .review-table td:nth-child(2),.workspace.split .technical-table td:first-child{grid-column:1/-1}
 .workspace.split .review-table td:last-child,.workspace.split .technical-table td:last-child{grid-column:1/-1;text-align:right}
@@ -179,7 +184,7 @@ th{background:var(--table);color:var(--muted);font-size:11px;letter-spacing:.045
  .tabs button.active,.tabs button.active:hover{box-shadow:inset 0 -2px var(--brand)}
 }
 </style></head><body>
-<header class="masthead"><div class="brand"><h1>Second Reading</h1><small>Security assessment review · 0.8-preview.3</small></div><span class="quiet">Independent companion for Maester</span></header>
+<header class="masthead"><div class="brand"><h1>Second Reading</h1><small>Security assessment review · 0.8-preview.4</small></div><span class="quiet">Independent companion for Maester</span></header>
 <div class="shell">
 <aside class="navigation" aria-label="Assessment navigation"><p>Assessment</p><nav class="tabs" id="tabs" aria-label="Assessment views">
 <button data-tab="overview" class="active">Overview</button><button data-tab="review">Evidence &amp; decisions</button><button data-tab="tests">Technical findings</button><button data-tab="history">Project &amp; runs</button><button data-tab="help">Help &amp; references</button>

@@ -11,14 +11,14 @@ Swiss Maester extends the upstream [Maester](https://maester.dev/) testing engin
 | CH-IKT | 0.1.2-rc.6 | 26 | Selected partial evidence and indicators for the Swiss ICT Minimum Standard 2023 |
 | CH-BUND | 0.1.2-rc.4 | 7 | Selected evidence against federal M365 architecture directive AR009; voluntary reference outside its defined scope |
 | CH-FINMA | 0.2.2-rc.5 | 11 | Six provisional reference ambitions and five unadmitted evidence leads; not a FINMA-mandated settings list |
-| Second Reading | 0.8-preview.3 | 65 review prompts | Local evidence review linked to all 44 technical IDs, catalogue 0.4.3 |
+| Second Reading | 0.8-preview.4 | 65 review prompts | Local evidence review linked to all 44 technical IDs, catalogue 0.4.3 |
 
 This independent project is not endorsed by the Swiss authorities, FINMA or the Maester project. It is not a compliance certificate, a maturity score, exhaustive coverage or an assurance of operational effectiveness. Assess the applicable scope, the original guidance and approved alternative controls. The 44 IDs can share underlying observations; do not add them up as coverage.
 
 ## How to try it
 
 1. Download and extract the complete source archive at this release tag. Follow the root README for the PowerShell 7 and Maester **3.0.0** local installation and authorised read-only tenant collection process. Review permissions and service prerequisites. Do not change tenant settings simply to achieve a pass.
-2. Read the Maester HTML report. For human review, optionally open `workbench/index.html` or the identical standalone `Second-Reading-0.8-preview.3.html` release asset locally. Open Demo for fictional data; import actual reports only on your approved device.
+2. Read the Maester HTML report. For human review, optionally open `workbench/index.html` or the identical standalone `Second-Reading-0.8-preview.4.html` release asset locally. Open Demo for fictional data; import actual reports only on your approved device.
 3. Confirm review profiles and applicability, record evidence references, local decisions, alternatives and follow-ups, then export a project JSON backup. Import subsequent reports for the same tenant into that project; a changed observation is a prompt for review, not a change to the recorded judgement.
 
 Second Reading keeps Observed (imported verdict), Judged (human decision), and Follow-up (action/review) separate. It does not modify Maester results or automatically close actions. No login, account, telemetry or automatic upload; browser storage is optional and unencrypted by the application. Use approved evidence storage for actual reports and references. One tenant, single editor per project; not a formal approval or immutable audit system.
