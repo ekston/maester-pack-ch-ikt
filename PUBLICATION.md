@@ -12,8 +12,8 @@ The owner accepted the visual design and chose three separate identities: Maeste
 | --- | --- |
 | Installed packs RC5, Maester 3.0.0 | Met at `6acf9e9` with matching digests and 44 exact IDs; seven skipped. Reuse only if final pack trees/digests match. |
 | Second Reading design and name | Owner accepted; keep design frozen. |
-| Browser CI | All seven jobs passed on visual checkpoint `d5cda28` ([run](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/51586262901)); require green CI on consolidated candidate and tested final main commit. |
-| Existing private assessment round trip | Pending on Second Reading 0.8-preview.5. No new tenant run if pack content matches. See [runbook step 2](RUNBOOK.md#2-second-reading-local-acceptance-about-10-min). |
+| Browser CI | All seven jobs passed on consolidated code checkpoint `f88981f` ([run](https://github.com/ekston/maester-pack-ch-ikt/actions/runs/51602440702)); require green CI on the final main commit. |
+| Existing private assessment round trip | Met on 0.8-preview.5: operator confirmed existing assessment import, project export and management summary print. [Scoped acceptance record](validation/second-reading-local-acceptance-2026-12-24.md). No new tenant run if pack content matches. |
 | Labelled GitHub preview | Pending owner approval following final gates. Draft [release notes](RELEASE-NOTES.md). |
 | Remote installation | Post-publication, after prerelease cooldown; verify all three named-tag installs before announcing installation support. |
 | Stable 1.0 / Maester Packs index | Deferred: independent source/predicate review, remaining positive-path checks and security/privacy validation. No new stable admissions. |

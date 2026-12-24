@@ -77,7 +77,7 @@ Record the source commit, counts, versions and the three lock-file digests in a 
 
 ## 2. Second Reading local acceptance (about 10 min)
 
-The previous local RC5 gate [passed on 23 Dec](validation/workbench-local-acceptance-rc5-2026-12-23.md). The new 0.8-preview.5 presentation and interaction need a final scoped test in an actual approved desktop browser. No new Maester run is needed when the pack trees match the accepted digests.
+The previous local RC5 gate [passed on 23 Dec](validation/workbench-local-acceptance-rc5-2026-12-23.md). The owner confirmed 0.8-preview.5 import, export and management print on 24 Dec; see [scoped desktop acceptance](validation/second-reading-local-acceptance-2026-12-24.md). Repeat the following if application behaviour changes. No new Maester run is needed when pack trees match the accepted digests.
 
 1. In your previous Workbench, select **Export project** after applying any open changes. Save the JSON to approved storage and retain the original as a backup. If no project exists, use the already-generated private Maester results JSON instead.
 2. Download the pinned candidate's `workbench/index.html` (GitHub file page, **Download raw file**) or an identical standalone HTML copy provided by the maintainer. Open it locally in Safari or your approved desktop browser. The title must read Second Reading, 0.8-preview.5. Do not load Demo into an existing real assessment.
