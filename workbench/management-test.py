@@ -18,17 +18,18 @@ with sync_playwright() as pw:
     assert 'Two imported runs are needed' in page.locator('#summaryChanges').inner_text()
     assert not page.locator('#currentAssessment').is_visible()
     page.get_by_role('button',name='Overview',exact=True).click()
-    def upload(report):
+    def upload(report, expected_runs):
         page.locator('#reportFile').set_input_files({'name':'synthetic.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
-        assert 'Imported' in page.locator('#notice').inner_text()
+        page.wait_for_function('(count)=>document.querySelector("#projectMeta").textContent.includes(count+" run(s)")',arg=expected_runs)
+        page.get_by_text('Imported 4 uniquely identifiable',exact=False).wait_for()
     def export():
         with page.expect_download() as d:page.get_by_role('button',name='Export project',exact=True).click()
         return json.loads(Path(d.value.path()).read_text())
     def test(id,result,reason=''):
         return {'Id':id,'Title':'PRIVATE TEST TITLE','Result':result,'Severity':'High','ReasonCode':reason}
     base={'TenantId':'PRIVATE-TENANT-ID','TenantName':'PRIVATE DISPLAY NAME','CatalogVersion':'3.0.0','SchemaVersion':'2.1','Packs':[{'Code':'CHFINMA','Version':'0.2.2-rc.4','Id':'ekston.ch-finma','Status':'Ready'}]}
-    upload({**base,'ExecutedAt':'2026-12-22T09:00:00Z','Tests':[test('MP.CHFINMA.1004','Passed'),test('MP.CHFINMA.1007','Failed'),test('MP.CHFINMA.1005','Investigate'),test('MP.CHFINMA.1006','Passed')]})
-    upload({**base,'Packs':[{**base['Packs'][0],'Version':'0.2.2-rc.5'}],'ExecutedAt':'2026-12-23T09:00:00Z','Tests':[test('MP.CHFINMA.1004','Investigate'),test('MP.CHFINMA.1007','Skipped'),test('MP.CHFINMA.1005','Investigate','new'),test('MP.CHFINMA.1008','Passed'),test('MP.CHFINMA.1009','Failed'),test('MP.CHFINMA.1009','Failed'),test('','Error')]})
+    upload({**base,'ExecutedAt':'2026-12-22T09:00:00Z','Tests':[test('MP.CHFINMA.1004','Passed'),test('MP.CHFINMA.1007','Failed'),test('MP.CHFINMA.1005','Investigate'),test('MP.CHFINMA.1006','Passed')]},1)
+    upload({**base,'Packs':[{**base['Packs'][0],'Version':'0.2.2-rc.5'}],'ExecutedAt':'2026-12-23T09:00:00Z','Tests':[test('MP.CHFINMA.1004','Investigate'),test('MP.CHFINMA.1007','Skipped'),test('MP.CHFINMA.1005','Investigate','new'),test('MP.CHFINMA.1008','Passed'),test('MP.CHFINMA.1009','Failed'),test('MP.CHFINMA.1009','Failed'),test('','Error')]},2)
     backup=export()
     backup['records']['CHFINMA.EXT.02']={'outcome':'Evidence requested','task':'Open','owner':'PRIVATE OWNER','next':'PRIVATE ACTION','due':'2000-01-01','updatedAt':'2026-12-22T09:00:00Z','evidenceSignature':'old'}
     backup['records']['CHFINMA.LOG.04']={'outcome':'Supported within scope','task':'Closed','owner':'PRIVATE OWNER','updatedAt':'2026-12-22T09:00:00Z'}
@@ -36,6 +37,7 @@ with sync_playwright() as pw:
     backup['custom']=[{'id':'CUSTOM.abc','title':'PRIVATE CUSTOM TITLE'}]
     backup['records']['CUSTOM.abc']={'outcome':'Evidence requested','task':'Open','owner':'PRIVATE OWNER'}
     page.locator('#projectFile').set_input_files({'name':'synthetic-backup.json','mimeType':'application/json','buffer':json.dumps(backup).encode()})
+    page.get_by_text('Project restored.',exact=True).wait_for()
     saved=export()
     nav.click()
     def pairs(sel):
