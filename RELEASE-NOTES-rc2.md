@@ -1,6 +1,6 @@
 # Swiss Maester 0.9.0-rc.2 — proposed preview release notes
 
-**Candidate draft, not published.** The existing `swiss-maester-v0.9.0-rc.1` remains unchanged. Publish a new tag only after the current acceptance gates are satisfied; report the exact commit and acceptance evidence at release. Use Maester 3.0.0 and the explicit release tag when available.
+**Preview release candidate.** The existing `swiss-maester-v0.9.0-rc.1` remains unchanged. The scoped installed runtime and local companion round-trip are accepted for the tested revision; the final header-only adjustment does not change those behaviours. Use Maester 3.0.0 and the explicit `swiss-maester-v0.9.0-rc.2` release tag once published and remotely verified.
 
 | Pack or companion | Candidate version | Scope |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 ## Changes
 
 - Stronger direct evidence for privileged MFA, standing privileged assignments and unified audit ingestion; manual exception and operational evidence remain essential. Corrects 1003 external-pack compatibility with the actual Maester 3.0.0 module.
-- Optional uniquely identifiable same-run native OneDrive evidence, changed-predicate warnings and unchanged raw machine verdicts in Second Reading.
+- Optional uniquely identifiable same-run native OneDrive evidence, changed-predicate warnings and unchanged raw machine verdicts in Second Reading, the companion for Swiss Maester.
 - Source and alternative-control qualifications from the 30 December owner review, with no silent promotion of provisional or unadmitted sources.
 - Maintainer QA and ongoing real-world community feedback, rather than commissioned independent reviewer sign-off as a release gate.
 

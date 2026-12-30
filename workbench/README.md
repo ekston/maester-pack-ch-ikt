@@ -1,6 +1,6 @@
 # Second Reading — 0.8-preview.7
 
-**Security assessment review.** An independent, open-source, standalone local companion for Maester reports, initially using Swiss Maester review profiles. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
+**Security assessment review.** An independent, open-source, standalone local companion for Swiss Maester assessments, using Maester JSON reports and the Swiss Maester review profiles. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
 **Candidate preview, not a stable release.** The owner-accepted 0.8 design remains unchanged. The [scoped local import/export and print acceptance](../validation/second-reading-local-acceptance-2026-12-24.md) applies to 0.8-preview.5. This candidate uses catalogue 0.4.5, retains all 65 review IDs and 44 linked Swiss test IDs, and adds the documented evidence semantics and migration regression. Project schema and storage key remain unchanged. See the [current assurance policy](../ASSURANCE.md) and [candidate checkpoint](../validation/candidate-2026-12-30.md).
 
