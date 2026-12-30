@@ -20,7 +20,7 @@ It helps you answer three questions:
 
 The project is independent of the Swiss authorities and FINMA. Neither a test result nor an assessment is a compliance certificate, a maturity assessment, or an endorsement of a particular configuration.
 
-> **Preview build; not a stable release or registry listing.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. Second Reading 0.8-preview.5 uses the owner-accepted design; the consolidated code CI and [scoped actual desktop acceptance](validation/second-reading-local-acceptance-2026-12-24.md) passed. Verify the final immutable preview tag before distribution. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
+> **Candidate build; not a stable release or registry listing.** The published preview `swiss-maester-v0.9.0-rc.1` remains unchanged. This candidate retains CHIKT 0.1.2-rc.6 and CHBUND 0.1.2-rc.4 and revises CHFINMA to 0.2.2-rc.6 and Second Reading to 0.8-preview.6 (catalogue 0.4.4). Maester 3.0.0 is the tested engine. The prior [installed runtime acceptance](validation/runtime-acceptance-finma-rc5-2026-12-23.md) and [actual desktop round trip](validation/second-reading-local-acceptance-2026-12-24.md) apply to their stated versions only. See the [candidate checkpoint](validation/candidate-2026-12-30.md) and [current assurance policy](ASSURANCE.md). Six CHFINMA ambitions remain provisional; five remain unadmitted evidence leads.
 
 ## Choose the relevant pack
 
