@@ -1,5 +1,7 @@
 # Publication candidate — Swiss Maester
 
+> **Current decision, 30 December 2026:** [Release assurance and community review](ASSURANCE.md) supersedes the historical mandatory commissioned independent-review gate below. Historical checkpoints are preserved; author verification and transparent unresolved source limitations remain required. Do not wait for recruited reviewers or a minimum feedback count.
+
 Updated 24 December 2026 · trunk `main` (see [HANDOVER.md](HANDOVER.md))
 
 This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It is not a compliance assessment. The first publication should be an explicitly labelled preview for review, not a stable claim of validated coverage. The release stays on the existing monorepo. Do not move the original CH-IKT v0.1.0 tag.

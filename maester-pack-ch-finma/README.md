@@ -1,5 +1,7 @@
 # CH-FINMA — Swiss financial-sector M365 reference hardening
 
+> **Current candidate:** See [30 December owner decisions](../validation/finma-owner-review-2026-12-30.md) and [assurance policy](../ASSURANCE.md). Commissioned external review is no longer a publication gate; actual community corroboration is separate. The 1001, 1003 and 1004 native checks are comparisons only for the revised guarded predicates.
+
 Unpublished corrective release candidate 0.2.2-rc.5. An independent community project, not made, reviewed or endorsed by FINMA. It is not a FINMA compliance benchmark.
 
 The pack helps architects identify hardening opportunities and discuss potential blind spots. It presents six provisional reference ambitions and five unadmitted evidence leads informed by FINMA Circular 2023/1, Operational risks and resilience – banks. Confirm entity scope (including securities firms and other specified entities), not all FINMA-supervised institutions. The leads are excluded from the reference framework because corroboration is unresolved. The control catalogue records which parts of the sources support each assertion, scope, alternatives and limitations. No claim is made about compliance with the circular or the prevalence of these settings among Swiss peers.

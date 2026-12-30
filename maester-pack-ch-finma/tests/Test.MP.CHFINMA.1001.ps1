@@ -29,5 +29,5 @@ function Test-MtChfinmaPrivilegedMfa {
     [OutputType([bool])]
     param()
 
-    Invoke-MtChfinmaReferenceCheck -Id 'CISA.MS.AAD.3.6'
+    Test-MtChfinmaPrivilegedMfaReference
 }

@@ -1,3 +1,9 @@
+## 0.2.2-rc.6 (2026-12-30) — candidate
+
+- Revise 1001, 1003 and 1004 predicates; keep all IDs, permissions and six/five classifications.
+- Record owner decisions and further source context. Community feedback remains ongoing rather than a commissioned review gate.
+- Fresh digest and candidate verification required.
+
 ## 0.2.2-rc.5 (2026-12-22) — unpublished corrective candidate
 
 - Recognise the documented Graph authentication-strength annotation, while retaining checks for real grants and unknown populated scope fields.

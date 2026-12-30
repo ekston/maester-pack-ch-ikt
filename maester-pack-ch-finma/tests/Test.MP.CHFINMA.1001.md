@@ -13,11 +13,11 @@
 - [ASD ISM-1682 rev. 0 (September 2021; June 2022 edition)](https://www.cyber.gov.au/sites/default/files/2023-03/Information%20Security%20Manual%20%28June%202022%29.pdf): Historical guidance on verifier impersonation resistance predates the cited CISA revision.
 - [ASD ISM-1682 rev. 1 (March 2023)](https://www.cyber.gov.au/sites/default/files/2023-03/15.%20ISM%20-%20Guidelines%20for%20System%20Hardening%20%28March%202023%29.pdf): Historical phishing-resistant MFA guidance predates the cited June 2023 CISA revision; not proof of independent development.
 
-Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
+Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository. Owner re-reviewed 30 December 2026. Publish author-verified evidence and unresolved source/lineage limits transparently; community feedback is ongoing, not a publication prerequisite. No admission upgrade by owner decision alone.
 
-**Scope:** Entra ID highly privileged roles and Conditional Access policy as evaluated by the underlying CISA check.
+**Scope:** Direct enabled Conditional Access policy requiring the documented built-in phishing-resistant strength ID and exact inclusion of the pinned CISA highly privileged role IDs, broad application and client scope, no narrowing conditions or bypassing OR grants.
 
-**Limitations:** Does not establish complete effective policy coverage, actual authentication events, workload identity protection, the complete privileged population, or protection of critical data outside the tenant. The native strength display-name discrepancy remains a technical validation gate; verify the documented built-in ID and a positive path.
+**Limitations:** Configuration evidence only; custom strengths, complementary policies and approved emergency exclusions remain manual. Does not establish effective coverage, actual sign-ins, workload identity protection, all privileged populations or protection outside the tenant. The native CISA display-name comparison may disagree; it does not override the stable-ID predicate. Author validation and authorised positive-path collection remain distinct.
 
 **Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 
@@ -27,7 +27,7 @@ Review the finding with the control owner before any change. In Entra Conditiona
 
 #### Related links
 
-- Reuses the native Maester check. [Maester comparison check CISA.MS.AAD.3.6](https://maester.dev/docs/tests/CISA.MS.AAD.3.6/)
+- Direct CA predicate by stable strength ID and exact role inclusion; native display-name check is a separate comparator. [Maester comparison check CISA.MS.AAD.3.6](https://maester.dev/docs/tests/CISA.MS.AAD.3.6/)
 
 <!--- Results --->
 %TestResult%

@@ -1,5 +1,7 @@
 # Reference-source acceptance ledger
 
+> **30 December 2026:** The [owner record](../../validation/finma-owner-review-2026-12-30.md) and [assurance policy](../../ASSURANCE.md) supersede the mandatory external reviewer gate. Earlier dispositions remain historical; no classifications or independent assurance claims are upgraded.
+
 Updated 22 December 2026. This is an owner/author-side review ledger, not independent approval. Six reference objectives remain provisional; five (1004–1008) are unadmitted evidence leads, excluded from the reference framework. A successful runtime result does not establish source independence.
 
 Owner review completed 22 December: nine scoped approvals and two revisions. See the [decision register](../../validation/finma-owner-admission-review.md). RC4 incorporates the sources and scoped reference ambitions without promoting a control. Historical sources may demonstrate temporal precedence, not absence of common influence.

@@ -1,5 +1,7 @@
 # Swiss Maester evidence packs — implementation approach
 
+> **Current decision, 30 December 2026:** [Release assurance and community review](ASSURANCE.md) supersedes the historical mandatory commissioned independent-review gate below. Historical checkpoints are preserved; author verification and transparent unresolved source limitations remain required. Do not wait for recruited reviewers or a minimum feedback count.
+
 15 December 2026 | Working plan
 
 ## Objective

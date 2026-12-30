@@ -1,0 +1,61 @@
+name: Assessment feedback
+description: Report a technical observation, source challenge, or architectural exception
+title: "[Assessment feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing Swiss Maester. Use fictional or sanitised evidence only. **Do not attach real Maester reports, project exports, tenant IDs, account names, tokens, internal policy details, or other sensitive information.** For security vulnerabilities, request a private reporting channel rather than sharing exploit details publicly.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feedback type
+      options:
+        - Unexpected technical result or error
+        - Source or regulatory interpretation
+        - Alternative architecture or exception
+        - Workbench / Second Reading behaviour
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Maester and Swiss Maester pack / companion versions
+      placeholder: "Maester 3.0.0; CHFINMA 0.2.2-rc.x"
+    validations:
+      required: true
+  - type: input
+    id: test
+    attributes:
+      label: Test ID / review item (if applicable)
+      placeholder: MP.CHFINMA.1001
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Evidence basis
+      options:
+        - Real-world usage (sanitised description)
+        - Synthetic reproduction
+        - Source or code review
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result and expected behaviour
+      description: Describe the result or interpretation, applicable scope, and why you think it differs.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction or source evidence
+      description: Provide a fictional, minimal configuration or official public source URL, edition and locator. No exports or identifiable data.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I have removed tenant, account, credential and other confidential information and have not attached a real assessment report.
+          required: true

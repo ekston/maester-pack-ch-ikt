@@ -36,7 +36,10 @@
       "OneDrive internal-only: only an internal-only SharePoint ceiling supports the inferred upper bound. For other known ceilings review the direct OneDrive setting manually in the hybrid evidence route; an inconclusive bound is not a deviation.",
       "Consent: review functioning approval workflow, existing grants, developer-owned-resource exception and approved low-risk alternatives separately.",
       "DKIM checks Exchange configuration only; verify DNS, external gateways and message alignment separately. Get-AcceptedDomain and Get-DkimSigningConfig read permissions are needed.",
-      "Trusted registration uses a guarded managed-device reference; review strong-authentication/TAP/recovery alternatives, full grant scope and onboarding separately. Imported verdict and manual evidence remain distinct."
+      "Trusted registration uses a guarded managed-device reference; review strong-authentication/TAP/recovery alternatives, full grant scope and onboarding separately. Imported verdict and manual evidence remain distinct.",
+      "Privileged MFA uses the documented stable strength ID and exact role coverage; native result is comparison only.",
+      "Privileged assignment validation uses Maester EmergencyAccessAccounts; separately assess emergency access.",
+      "Unified audit validates Exchange Online session provenance; ambiguous or shadowed resolution requires review."
     ]
   }
 }

@@ -1,5 +1,7 @@
 # Swiss Maester
 
+> **Community feedback:** Swiss Maester is maintainer-verified against its documented scope, with limitations stated explicitly. Independent user findings and source challenges are welcomed through [GitHub issues](https://github.com/ekston/maester-pack-ch-ikt/issues/new/choose); see the [assurance process](ASSURANCE.md). Community uptake is not a prerequisite for publication. Do not attach real tenant reports.
+
 **Selected Microsoft 365 configuration evidence for Swiss organisations.**
 
 Swiss Maester extends [Maester](https://maester.dev/) with independently maintained Swiss evidence packs. [Second Reading](workbench/README.md) is the optional local companion for the parts of an assessment that require human judgement.
