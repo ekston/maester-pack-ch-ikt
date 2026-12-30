@@ -1,5 +1,7 @@
 # Validation
 
+> **30 December:** [Current release assurance](../../ASSURANCE.md) supersedes prior mandatory commissioned review; reproducible checks and transparent source limitations remain required.
+
 RC1 executed in one development tenant using Maester 3.0.0: five FINMA Graph/Exchange tests ran without errors, two SharePoint tests skipped. RC2 sharing wrappers passed the combined live v0.7 and v0.8 runs. RC 0.2.2 adds four provisional checks requiring new validation.
 
 Before publication:

@@ -1,5 +1,7 @@
 # Swiss Maester
 
+> **Community feedback:** Swiss Maester is maintainer-verified against its documented scope, with limitations stated explicitly. Independent user findings and source challenges are welcomed through [GitHub issues](https://github.com/ekston/maester-pack-ch-ikt/issues/new/choose); see the [assurance process](ASSURANCE.md). Community uptake is not a prerequisite for publication. Do not attach real tenant reports.
+
 **Selected Microsoft 365 configuration evidence for Swiss organisations.**
 
 Swiss Maester extends [Maester](https://maester.dev/) with independently maintained Swiss evidence packs. [Second Reading](workbench/README.md) is the optional local companion for the parts of an assessment that require human judgement.
@@ -18,7 +20,7 @@ It helps you answer three questions:
 
 The project is independent of the Swiss authorities and FINMA. Neither a test result nor an assessment is a compliance certificate, a maturity assessment, or an endorsement of a particular configuration.
 
-> **Preview build; not a stable release or registry listing.** The three pack versions in this branch retain the RC5 installed acceptance at [6acf9e9](validation/runtime-acceptance-finma-rc5-2026-12-23.md); Maester 3.0.0 is the tested engine. Second Reading 0.8-preview.5 uses the owner-accepted design; the consolidated code CI and [scoped actual desktop acceptance](validation/second-reading-local-acceptance-2026-12-24.md) passed. Verify the final immutable preview tag before distribution. Six CH-FINMA reference ambitions remain provisional; five are unadmitted evidence leads. No new stable or registry release has been approved. See [publication gates](PUBLICATION.md) and [source review](validation/finma-source-admission-shortlist-2026-12-23.md).
+> **Candidate build; not a stable release or registry listing.** The published preview `swiss-maester-v0.9.0-rc.1` remains unchanged. This candidate retains CHIKT 0.1.2-rc.6 and CHBUND 0.1.2-rc.4 and revises CHFINMA to 0.2.2-rc.7 and Second Reading to 0.8-preview.7 (catalogue 0.4.5). Maester 3.0.0 is the tested engine. The prior [installed runtime acceptance](validation/runtime-acceptance-finma-rc5-2026-12-23.md) and [actual desktop round trip](validation/second-reading-local-acceptance-2026-12-24.md) apply to their stated versions only. See the [candidate checkpoint](validation/candidate-2026-12-30.md) and [current assurance policy](ASSURANCE.md). Six CHFINMA ambitions remain provisional; five remain unadmitted evidence leads.
 
 ## Choose the relevant pack
 

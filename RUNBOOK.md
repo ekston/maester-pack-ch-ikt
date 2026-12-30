@@ -1,5 +1,7 @@
 # Publication runbook
 
+> **Current decision, 30 December 2026:** [Release assurance and community review](ASSURANCE.md) supersedes the historical mandatory commissioned independent-review gate below. Historical checkpoints are preserved; author verification and transparent unresolved source limitations remain required. Do not wait for recruited reviewers or a minimum feedback count.
+
 24 December 2026. Step-by-step for the human-only gates in [PUBLICATION.md](PUBLICATION.md). Run in order. Steps marked *verify* could not be confirmed without a live Maester install or the packs.maester.cloud UI.
 
 ## 0. Prerequisites

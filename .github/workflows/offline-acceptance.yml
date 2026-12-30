@@ -76,6 +76,7 @@ jobs:
           .venv/bin/python workbench/storage-test.py
           .venv/bin/python workbench/journey-test.py
           .venv/bin/python workbench/management-test.py
+          .venv/bin/python workbench/community-evidence-test.py
       - name: Existing Chromium regressions
         if: matrix.browser == 'chromium'
         run: |

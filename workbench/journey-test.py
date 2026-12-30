@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     page.goto((p/'index.html').resolve().as_uri())
     assert page.title()=='Second Reading — Security assessment review'
     assert page.get_by_role('heading', name='Second Reading', exact=True).is_visible()
-    assert page.get_by_text('Independent companion for Maester',exact=True).is_visible()
+    assert page.get_by_text('Companion for Swiss Maester',exact=True).is_visible()
     assert page.locator('#overview').is_visible()
     assert page.get_by_role('button',name='Overview',exact=True).get_attribute('aria-current')=='page'
     assert page.get_by_role('complementary',name='Assessment references').is_visible()
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     def backup():
         with page.expect_download() as d: page.get_by_role('button',name='Export project',exact=True).click()
         return json.loads(Path(d.value.path()).read_text())
-    report={'TenantId':'fictional-journey','TenantName':'Fictional journey tenant','ExecutedAt':'2026-12-23T09:00:00Z','CatalogVersion':'3.0.0','SchemaVersion':'2.1','Packs':[{'Id':'ekston.ch-finma','Code':'CHFINMA','Version':'0.2.2-rc.5','Status':'Ready'}],'Tests':[{'Id':'MP.CHFINMA.1007','Title':'OneDrive internal-only reference','Result':'Investigate','Tag':['CHFINMA-EvidenceLead']},{'Id':'MP.CHFINMA.1004','Title':'Unified audit ingestion','Result':'Passed','Tag':['CHFINMA-EvidenceLead']}]}
+    report={'TenantId':'fictional-journey','TenantName':'Fictional journey tenant','ExecutedAt':'2026-12-23T09:00:00Z','CatalogVersion':'3.0.0','SchemaVersion':'2.1','Packs':[{'Id':'ekston.ch-finma','Code':'CHFINMA','Version':'0.2.2-rc.7','Status':'Ready'}],'Tests':[{'Id':'MP.CHFINMA.1007','Title':'OneDrive internal-only reference','Result':'Investigate','Tag':['CHFINMA-EvidenceLead']},{'Id':'MP.CHFINMA.1004','Title':'Unified audit ingestion','Result':'Passed','Tag':['CHFINMA-EvidenceLead']}]}
     upload(report)
     page.get_by_role('button',name='Overview',exact=True).click()
     assert page.locator('#overviewQueue').is_visible()
@@ -163,7 +163,7 @@ with sync_playwright() as pw:
     assert 'Technical evidence changed' not in page.locator('tbody').inner_text()
     final=backup();assert final['records'][rid]['acknowledgedRun']==final['runs'][-1]['at']
     assert final['records'][rid]['outcome']=='Supported within scope' and final['records'][rid]['task']=='Closed'
-    assert len(final['runs'])==2 and final['version']==1 and final['catalogueVersion']=='0.4.3'
+    assert len(final['runs'])==2 and final['version']==1 and final['catalogueVersion']=='0.4.5'
     page.get_by_role('button',name='Technical findings').click()
     page.get_by_role('textbox',name='Search').fill('MP.CHFINMA.1007')
     page.get_by_role('button',name='Review',exact=True).click()

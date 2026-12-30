@@ -27,7 +27,10 @@ function Test-MtChfinmaStandingPrivilege {
     )]
     [CmdletBinding()]
     [OutputType([bool])]
-    param()
+    param(
+        [MaesterParameter(Setting = 'EmergencyAccessAccounts')]
+        [object[]] $EmergencyAccessAccounts = @()
+    )
 
-    Invoke-MtChfinmaReferenceCheck -Id 'CIS.M365.5.3.1'
+    Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts $EmergencyAccessAccounts
 }

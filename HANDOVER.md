@@ -1,5 +1,7 @@
 # Developer handover
 
+> **Current decision, 30 December 2026:** [Release assurance and community review](ASSURANCE.md) supersedes the historical mandatory commissioned independent-review gate below. Historical checkpoints are preserved; author verification and transparent unresolved source limitations remain required. Do not wait for recruited reviewers or a minimum feedback count.
+
 24 December 2026. Read this first, then [PUBLICATION.md](PUBLICATION.md) for the release gates and listing decision, [RUNBOOK.md](RUNBOOK.md) for the human-only steps, and [APPROACH.md](APPROACH.md) for assessment semantics.
 
 ## State

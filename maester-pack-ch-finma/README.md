@@ -1,13 +1,15 @@
 # CH-FINMA — Swiss financial-sector M365 reference hardening
 
-Unpublished corrective release candidate 0.2.2-rc.5. An independent community project, not made, reviewed or endorsed by FINMA. It is not a FINMA compliance benchmark.
+> **Current candidate:** See [30 December owner decisions](../validation/finma-owner-review-2026-12-30.md) and [assurance policy](../ASSURANCE.md). Commissioned external review is no longer a publication gate; actual community corroboration is separate. The 1001, 1003 and 1004 native checks are comparisons only for the revised guarded predicates.
+
+Corrective release candidate 0.2.2-rc.7; not yet released. An independent community project, not made, reviewed or endorsed by FINMA. It is not a FINMA compliance benchmark.
 
 The pack helps architects identify hardening opportunities and discuss potential blind spots. It presents six provisional reference ambitions and five unadmitted evidence leads informed by FINMA Circular 2023/1, Operational risks and resilience – banks. Confirm entity scope (including securities firms and other specified entities), not all FINMA-supervised institutions. The leads are excluded from the reference framework because corroboration is unresolved. The control catalogue records which parts of the sources support each assertion, scope, alternatives and limitations. No claim is made about compliance with the circular or the prevalence of these settings among Swiss peers.
 
 ## Run in a development tenant
 
 1. Install the candidate’s target version: `Install-Module Maester -RequiredVersion 3.0.0 -Scope CurrentUser`.
-2. Install the local pack using the supported local-pack mechanism for your installed Maester version; consult [Maester pack documentation](https://maester.dev/) for the exact install command. No public package has been published. Verify that CHFINMA is discoverable before running.
+2. Install the local pack using the supported local-pack mechanism for your installed Maester version; consult [Maester pack documentation](https://maester.dev/) for the exact install command. The earlier public preview contains rc.5. Install this candidate from an explicitly verified commit or its eventual immutable release tag. Verify that CHFINMA is discoverable before running.
 3. Connect to the development tenant: `Connect-Maester -Service Graph,ExchangeOnline`. Confirm both connections target the same tenant. Graph scopes include Policy.Read.All, Directory.Read.All, RoleManagement.Read.Directory, and SharePointTenantSettings.Read.All. Exchange: verify read access to Get-AdminAuditLogConfig, Get-RemoteDomain, Get-AcceptedDomain and Get-DkimSigningConfig. SharePoint settings are collected through Graph; no PnP registration or SharePoint write consent is required by this pack. Validate service roles and scopes before use.
 4. Run `Invoke-Maester -Pack CHFINMA -SkipBuiltIn`. Remove `-SkipBuiltIn` if you also want the native benchmark results.
 

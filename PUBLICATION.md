@@ -1,10 +1,12 @@
 # Publication candidate — Swiss Maester
 
-Updated 24 December 2026 · trunk `main` (see [HANDOVER.md](HANDOVER.md))
+> **Current decision, 30 December 2026:** [Release assurance and community review](ASSURANCE.md) supersedes the historical mandatory commissioned independent-review gate below. Historical checkpoints are preserved; author verification and transparent unresolved source limitations remain required. Do not wait for recruited reviewers or a minimum feedback count.
+
+Current candidate: [30 December release checkpoint](validation/candidate-2026-12-30.md). The rest of this document is the historical 24 December publication record; the existing rc.1 tag remains immutable. Proposed next distinct monorepo tag: `swiss-maester-v0.9.0-rc.2`, after current gates. Use the [current assurance policy](ASSURANCE.md) and [next candidate notes](RELEASE-NOTES-rc2.md) for next-release decisions.
 
 This project is not endorsed by BACS, BWL/FONES, the Confederation or FINMA. It is not a compliance assessment. The first publication should be an explicitly labelled preview for review, not a stable claim of validated coverage. The release stays on the existing monorepo. Do not move the original CH-IKT v0.1.0 tag.
 
-## Current preview decision
+## Historical preview decision (24 December 2026)
 
 The owner accepted the visual design and chose three separate identities: Maester (upstream engine), Swiss Maester (packs), and **Second Reading — Security assessment review** (optional local companion). The proposed monorepo pre-release is `swiss-maester-v0.9.0-rc.1`, with Second Reading 0.8-preview.5. A qualified application name is not a claim of trademark clearance. This record does not authorise publication by itself.
 

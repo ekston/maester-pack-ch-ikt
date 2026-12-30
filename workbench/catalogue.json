@@ -1,5 +1,5 @@
 {
-  "version": "0.4.3",
+  "version": "0.4.5",
   "items": [
     {
       "id": "CHFINMA.LOG.01",
@@ -135,7 +135,7 @@
       "topic": "External collaboration",
       "title": "Who may invite external identities and share sensitive information?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. Review authenticated new guest provisioning and the stricter existing-guests/internal-only options; the tenant ceiling is not site-level protection.",
+      "evidence": "Guest provisioning workflow, role assignments, approved domains, access reviews and sponsor accountability Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. Review authenticated new guest provisioning and the stricter existing-guests/internal-only options; the tenant ceiling is not site-level protection. A uniquely identified, top-level native CIS.M365.7.2.4 result reported by Maester 3.0.0 in the same latest tenant run is displayed as optional corroboration, never a replacement verdict; confirm the direct setting if missing, ambiguous or nonpassing.",
       "ownerHint": "IAM / business",
       "tests": [
         "MP.CHFINMA.1005",
@@ -150,7 +150,7 @@
       "topic": "External collaboration",
       "title": "Are external collaborators confined to the intended resources?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, the reference ambition is internal-only OneDrive and governed external collaboration in SharePoint/Teams. A SharePoint internal-only ceiling supplies inferred evidence only; otherwise obtain the direct OneDrive slider (SharePoint Admin Center > Policies > Sharing) or authorised validated read-only direct setting. Record actual value, evidence reference, date and scope separately from the imported verdict. Do not restrict SharePoint to obtain a pass. Governed SharePoint collaboration normally leaves the inferred 1007 verdict Investigate. Prefer separately authorised native CIS.M365.7.2.4 direct OneDrive result when available (no new pack dependency).",
+      "evidence": "Sample effective site, group and file permissions; Teams shared-channel and cross-tenant access review Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, the reference ambition is internal-only OneDrive and governed external collaboration in SharePoint/Teams. A SharePoint internal-only ceiling supplies inferred evidence only; otherwise obtain the direct OneDrive slider (SharePoint Admin Center > Policies > Sharing) or authorised validated read-only direct setting. Record actual value, evidence reference, date and scope separately from the imported verdict. Do not restrict SharePoint to obtain a pass. Governed SharePoint collaboration normally leaves the inferred 1007 verdict Investigate. Prefer separately authorised native CIS.M365.7.2.4 direct OneDrive result when available (no new pack dependency). A uniquely identified, top-level native CIS.M365.7.2.4 result reported by Maester 3.0.0 in the same latest tenant run is displayed as optional corroboration, never a replacement verdict; confirm the direct setting if missing, ambiguous or nonpassing.",
       "ownerHint": "M365 platform",
       "tests": [
         "MP.CHFINMA.1005",
@@ -165,7 +165,7 @@
       "topic": "External collaboration",
       "title": "Are legitimate exceptions governed?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, more-permissive direct OneDrive evidence requires documented risk, justification, owner, safeguards and review date; an inconclusive inferred upper bound is not a confirmed deviation. For 1005 record approved domain exceptions and separately verify other forwarding paths.",
+      "evidence": "Approved domain list, link exceptions, expiry, compensating controls and validation Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. For 1007, more-permissive direct OneDrive evidence requires documented risk, justification, owner, safeguards and review date; an inconclusive inferred upper bound is not a confirmed deviation. For 1005 record approved domain exceptions and separately verify other forwarding paths. A uniquely identified, top-level native CIS.M365.7.2.4 result reported by Maester 3.0.0 in the same latest tenant run is displayed as optional corroboration, never a replacement verdict; confirm the direct setting if missing, ambiguous or nonpassing.",
       "ownerHint": "Control owner",
       "tests": [
         "MP.CHFINMA.1005",
@@ -180,7 +180,7 @@
       "topic": "External collaboration",
       "title": "Are historic links and unowned external accounts addressed?",
       "source": "FINMA 2023/1 mn. 64, 76–78 — confirm applicability",
-      "evidence": "Inventory, access review evidence and revocation samples Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements.",
+      "evidence": "Inventory, access review evidence and revocation samples Linked technical observations are unadmitted evidence leads, not admitted reference ambitions or regulatory requirements. A uniquely identified, top-level native CIS.M365.7.2.4 result reported by Maester 3.0.0 in the same latest tenant run is displayed as optional corroboration, never a replacement verdict; confirm the direct setting if missing, ambiguous or nonpassing.",
       "ownerHint": "M365 platform / IAM",
       "tests": [
         "MP.CHFINMA.1005",
@@ -748,7 +748,7 @@
       "topic": "Provisional reference ambitions",
       "title": "Review privileged authentication and standing access",
       "source": "Advisory architecture; FINMA 2023/1 context, not a prescribed product setting",
-      "evidence": "Privileged role population, approved MFA strength, emergency access, activation and assignment design, review records and alternatives. Reference ambitions remain provisional.",
+      "evidence": "Privileged role population, approved MFA strength, emergency access, activation and assignment design, review records and alternatives. Reference ambitions remain provisional. Verify declared emergency-account protection, monitoring and recovery tests separately, even where the configuration predicate passes.",
       "ownerHint": "IAM / privileged access",
       "tests": [
         "MP.CHFINMA.1001",
@@ -942,52 +942,52 @@
     },
     "MP.CHFINMA.1001": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1002": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1003": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1004": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1005": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1006": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1007": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1008": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1009": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1010": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1011": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.5"
+      "version": "0.2.2-rc.7"
     }
   },
   "candidatePacks": {
     "CHIKT": "0.1.2-rc.6",
     "CHBUND": "0.1.2-rc.4",
-    "CHFINMA": "0.2.2-rc.5"
+    "CHFINMA": "0.2.2-rc.7"
   }
 }

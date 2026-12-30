@@ -13,11 +13,11 @@
 - [ASD ISM-1649 rev. 0 (September 2021; December 2022 edition)](https://www.cyber.gov.au/sites/default/files/2023-09/information_security_manual_december_2022.pdf): Earlier just-in-time administration guidance predates the cited CISA revision.
 - [UK NCSC Protecting system administration with PAM (15 August 2018)](https://www.ncsc.gov.uk/blog-post/protecting-system-administration-with-pam): Recommends privileged access on demand with limited duration; does not prescribe native Microsoft PIM.
 
-Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository.
+Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository. Owner re-reviewed 30 December 2026. Publish author-verified evidence and unresolved source/lineage limits transparently; community feedback is ongoing, not a publication prerequisite. No admission upgrade by owner decision alone.
 
-**Scope:** Entra directory role assignments read by the CIS Maester check; native PIM reference implementation, not a test of all PAM approaches.
+**Scope:** Direct guarded active privileged directory role and principal inventory; uses the Maester EmergencyAccessAccounts setting and public Graph reads for exactly resolved declared emergency users. Native CIS comparison only; not all PAM approaches.
 
-**Limitations:** Native 3.0.0 accepts up to two listed emergency access users with permanent Global Administrator assignments and time-limited service principal assignments. The pack reports permanent assignments, including these native-accepted emergency accounts, as Investigate; approved emergency access should be retained. Empty or incomplete privileged inventories also require review. Does not verify approval quality, activation duration, application or Azure resource roles, group-PIM paths, or external PAM effectiveness. The CIS implementation differs from CISA 7.4, which allows stated emergency, service-account, group-PIM and alternative PAM exceptions.
+**Limitations:** Accepts activated user/group assignments, time-limited service principal assignments and up to two declared permanent Global Administrator emergency users under the native reference treatment. Count is not a universal recommendation. Empty or incomplete inventories, other standing privileges and unknown assignments require review. Every matched emergency candidate requires separate human review of protection, monitoring and recovery testing. Does not verify approval quality, activation duration, application or Azure roles, effective group-PIM paths or external PAM.
 
 **Interpretation:** Passed = reference predicate matched. Investigate = deviation or unresolved evidence; not a FINMA non-conformity. Skipped = no verdict. Retrieval or execution errors are not configuration evidence.
 
@@ -27,7 +27,7 @@ Review the finding with the control owner before any change. Inventory permanent
 
 #### Related links
 
-- Reuses the native Maester check. [Maester comparison check CIS.M365.5.3.1](https://maester.dev/docs/tests/CIS.M365.5.3.1/)
+- Local guarded privilege inventory and Maester-declared emergency access; native check is a comparison reference only. [Maester comparison check CIS.M365.5.3.1](https://maester.dev/docs/tests/CIS.M365.5.3.1/)
 
 <!--- Results --->
 %TestResult%

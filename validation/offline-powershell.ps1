@@ -418,3 +418,92 @@ Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic')
 $script:enabledUsers[0].createdDateTime='2026-12-20T00:00:00Z'
 Assert-Equal (Invoke-MtChiktBuiltInCheck -Id DISA.V-270204 -Reading 'Synthetic') $true 'Complete enabled user evidence'
 Write-Host 'PASS: Review D positive-evidence guard regressions'
+
+# 30 Dec owner-review revision: exercise helpers with fictional positive and negative paths.
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaPrivilegedMfaReference.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaStandingPrivilegeReference.ps1"
+. "$root/maester-pack-ch-finma/helpers/Test-MtChfinmaUnifiedAuditReference.ps1"
+function Get-MtConditionalAccessPolicy {[CmdletBinding()]param();$script:caPolicies}
+function New-MfaReferencePolicy {
+    @{id='fictional';state='enabled';conditions=@{users=@{includeRoles=@('62e90394-69f5-4237-9190-012177145e10','fe930be7-5e62-47db-91af-98c3a49a38b1','29232cdf-9323-42fd-ade2-1d097af3e4de','f28a1f50-f6e7-4571-818b-6a12f2af6b6c','9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3','e8611ab8-c189-46e8-94e1-60213ab1f814','158c047a-c907-4556-b7ef-446551a6b5f7','8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2');excludeUsers=@()};applications=@{includeApplications=@('All')};clientAppTypes=@('all')};grantControls=@{operator='OR';authenticationStrength=@{id='00000000-0000-0000-0000-000000000004';displayName='Phishing resistant MFA'};builtInControls=@()}}
+}
+$script:caPolicies=@(New-MfaReferencePolicy)
+Assert-Equal (Test-MtChfinmaPrivilegedMfaReference) $true 'Stable ID despite display name'
+$script:caPolicies[0].grantControls.authenticationStrength.Remove('displayName')
+Assert-Equal (Test-MtChfinmaPrivilegedMfaReference) $true 'Stable ID without display name'
+foreach($case in @('roleMissing','roleSubstring','excluded','narrow','bypass','unknown','unknownUser','unknownApp','wrongStrength','reportOnly','unknownOperator','clientMissing','wrongApps')) {
+    $script:caPolicies=@(New-MfaReferencePolicy);$p=$script:caPolicies[0]
+    switch($case){
+        roleMissing {$p.conditions.users.includeRoles=$p.conditions.users.includeRoles[0..6]}
+        roleSubstring {$p.conditions.users.includeRoles[0]='x'+$p.conditions.users.includeRoles[0]}
+        excluded {$p.conditions.users.excludeUsers=@('fictional')}
+        narrow {$p.conditions.locations=@{includeLocations=@('fake')}}
+        bypass {$p.grantControls.builtInControls=@('mfa')}
+        unknown {$p.grantControls.futureGrant='fictional'}
+        unknownUser {$p.conditions.users.futureScope=@('fictional')}
+        unknownApp {$p.conditions.applications.futureScope=@('fictional')}
+        wrongStrength {$p.grantControls.authenticationStrength.id='fictional'}
+        reportOnly {$p.state='enabledForReportingButNotEnforced'}
+        unknownOperator {$p.grantControls.operator='unknown'}
+        clientMissing {$p.conditions.Remove('clientAppTypes')}
+        wrongApps {$p.conditions.applications.includeApplications=@('fictional')}
+    }
+    Assert-Equal (Test-MtChfinmaPrivilegedMfaReference) $null "MFA $case"
+    Assert-Equal $script:detail.Investigate $true "MFA $case review"
+}
+function Invoke-MtGraphRequest {
+    [CmdletBinding()]param([string]$RelativeUri,[string]$ApiVersion,[string]$Filter,[hashtable]$QueryParameters,[string[]]$Select)
+    switch ($RelativeUri) {
+        'roleManagement/directory/roleDefinitions' {$script:privRoles}
+        'roleManagement/directory/roleAssignmentScheduleInstances' {$script:privInstances}
+        'users' {
+            if ($script:userLookupError) {throw 'Synthetic access error'}
+            if ($Filter -notin @("id eq '$userId'","userPrincipalName eq 'emergency@example.invalid'","userPrincipalName eq 'o''neil@example.invalid'")) {throw 'Unexpected user query'}
+            $script:resolvedUsers
+        }
+        default {throw 'Unexpected Graph route'}
+    }
+}
+$ga='62e90394-69f5-4237-9190-012177145e10'
+$userId='11111111-1111-4111-8111-111111111111'
+$script:privRoles=@(@{id=$ga});$script:resolvedUsers=@();$script:userLookupError=$false
+$script:privInstances=@(@{id='a';roleDefinitionId=$ga;principalId=$userId;principal=@{id=$userId;'@odata.type'='#microsoft.graph.user'};assignmentType='Activated';endDateTime='2027-01-01T00:00:00Z'})
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference) $true 'Activated assignment'
+$script:privInstances[0].assignmentType='Assigned';$script:privInstances[0].endDateTime=$null
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference) $null 'Undeclared permanent assignment'
+$script:resolvedUsers=@(@{id=$userId;userPrincipalName='emergency@example.invalid'})
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $true 'Declared GUID emergency user'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{UserPrincipalName='emergency@example.invalid'})) $true 'Declared UPN emergency user'
+if($script:detail.Result -notmatch 'Mandatory manual review'){throw 'Emergency assurance caveat missing'}
+$script:resolvedUsers[0].userPrincipalName="o'neil@example.invalid"
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{UserPrincipalName="o'neil@example.invalid"})) $true 'Escaped exact UPN'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId;Type='group'})) $null 'Group never establishes user exception'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id='not-a-guid'})) $null 'Malformed identifier'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId;Type='unknown'})) $null 'Unknown type'
+$script:resolvedUsers=@(@{id='22222222-2222-4222-8222-222222222222';userPrincipalName='emergency@example.invalid'})
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Wrong resolved id'
+$script:resolvedUsers=@();Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Missing resolved user'
+$script:resolvedUsers=@(@{id=$userId},@{id=$userId});Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Ambiguous resolution'
+$script:userLookupError=$true;Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Lookup error requires review'
+$script:userLookupError=$false;$script:resolvedUsers=@(@{id=$userId})
+$script:privInstances[0].Remove('endDateTime')
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Missing end date field cannot pass'
+$script:privInstances=@()
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference) $null 'Missing assignments'
+function Get-ConnectionInformation {[CmdletBinding()]param();$script:connections}
+function Get-Command {[CmdletBinding()]param([string]$Name);$script:auditCommand}
+function Get-AdminAuditLogConfig {[CmdletBinding()]param();$script:auditResponse}
+$script:connections=@(@{State='Connected';IsEopSession=$false;ModuleName='tmpEXO_fictional'})
+$script:auditCommand=@{ModuleName='tmpEXO_fictional';CommandType='Function'}
+$script:auditResponse=@(@{UnifiedAuditLogIngestionEnabled=$true})
+Assert-Equal (Test-MtChfinmaUnifiedAuditReference) $true 'EXO-specific positive'
+$script:auditResponse=@(@{UnifiedAuditLogIngestionEnabled=$false})
+Assert-Equal (Test-MtChfinmaUnifiedAuditReference) $null 'EXO negative'
+foreach($v in @('True',1,$null)){$script:auditResponse=@(@{UnifiedAuditLogIngestionEnabled=$v});Assert-Equal (Test-MtChfinmaUnifiedAuditReference) $null 'Malformed Boolean'}
+$script:auditResponse=@(@{UnifiedAuditLogIngestionEnabled=$true},@{UnifiedAuditLogIngestionEnabled=$false})
+Assert-Equal (Test-MtChfinmaUnifiedAuditReference) $null 'Contradictory EXO evidence'
+$script:auditResponse=@(@{UnifiedAuditLogIngestionEnabled=$true});$script:auditCommand.ModuleName='tmpIPPS_fictional'
+Assert-Equal (Test-MtChfinmaUnifiedAuditReference) $null 'IPPS shadowed command'
+$script:connections=@()
+Assert-Equal (Test-MtChfinmaUnifiedAuditReference) $null 'No connected EXO session'
+Write-Host 'PASS: 30 Dec revised CHFINMA reference predicates (synthetic only)'
