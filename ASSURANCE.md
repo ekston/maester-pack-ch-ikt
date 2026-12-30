@@ -19,4 +19,4 @@ Maintainers triage technical defects, source/architectural challenges, and envir
 
 ## Current candidate
 
-CHFINMA 0.2.2-rc.6 and Second Reading 0.8-preview.6 / catalogue 0.4.4 implement the [30 December owner decision](validation/finma-owner-review-2026-12-30.md). CHIKT and CHBUND remain unchanged. Six provisional reference ambitions and five unadmitted evidence leads remain; no source admission is silently promoted. The published preview tag is immutable. Until this candidate is verified and released, use the existing explicit release tag rather than a moving branch.
+CHFINMA 0.2.2-rc.7 and Second Reading 0.8-preview.7 / catalogue 0.4.5 implement the [30 December owner decision](validation/finma-owner-review-2026-12-30.md). CHIKT and CHBUND remain unchanged. Six provisional reference ambitions and five unadmitted evidence leads remain; no source admission is silently promoted. The published preview tag is immutable. Until this candidate is verified and released, use the existing explicit release tag rather than a moving branch.

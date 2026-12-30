@@ -1,8 +1,8 @@
-# Second Reading — 0.8-preview.6
+# Second Reading — 0.8-preview.7
 
 **Security assessment review.** An independent, open-source, standalone local companion for Maester reports, initially using Swiss Maester review profiles. Use it to assess the human side of configuration evidence, document local architecture decisions and track follow-ups. It is not a compliance certification, formal risk acceptance system, or regulator-approved tool.
 
-**Candidate preview, not a stable release.** The owner-accepted 0.8 design remains unchanged. The [scoped local import/export and print acceptance](../validation/second-reading-local-acceptance-2026-12-24.md) applies to 0.8-preview.5. This candidate uses catalogue 0.4.4, retains all 65 review IDs and 44 linked Swiss test IDs, and adds the documented evidence semantics and migration regression. Project schema and storage key remain unchanged. See the [current assurance policy](../ASSURANCE.md) and [candidate checkpoint](../validation/candidate-2026-12-30.md).
+**Candidate preview, not a stable release.** The owner-accepted 0.8 design remains unchanged. The [scoped local import/export and print acceptance](../validation/second-reading-local-acceptance-2026-12-24.md) applies to 0.8-preview.5. This candidate uses catalogue 0.4.5, retains all 65 review IDs and 44 linked Swiss test IDs, and adds the documented evidence semantics and migration regression. Project schema and storage key remain unchanged. See the [current assurance policy](../ASSURANCE.md) and [candidate checkpoint](../validation/candidate-2026-12-30.md).
 
 ## Getting started
 
@@ -36,16 +36,16 @@ Example: a OneDrive observation may remain Investigate if the SharePoint ceiling
 
 The tool processes input locally; there is no account, telemetry, server, or automatic upload. It retains sanitised project metadata (tenant identifier/name, report provenance, test IDs, title, verdict, severity, parent/control references, known tags and reason codes), review records and action fields. Raw report contents, affected objects, detailed verdicts, raw scripts and account information are discarded, but retained identifiers, titles and notes may still contain sensitive information. Do not enter secrets or attach source evidence. Record references; keep original reports and authoritative evidence in the approved evidence store.
 
-Reads the Maester result JSON (`Tests`, `TenantId`, `ExecutedAt` with Z or UTC offset; 3.0 schema 2.1 and compatible 2.x fields). [Result schema](https://maester.dev/docs/result-schema). Review IDs independent of test IDs. Test records use exact instance IDs; hybrid association can use parent IDs. One tenant and single editor per project. No authentication, role separation, formal approvals, tamper-proof history or guaranteed future migrations. Supported historical catalogue versions are 0.1.0 through 0.4.4 as explicitly implemented.
+Reads the Maester result JSON (`Tests`, `TenantId`, `ExecutedAt` with Z or UTC offset; 3.0 schema 2.1 and compatible 2.x fields). [Result schema](https://maester.dev/docs/result-schema). Review IDs independent of test IDs. Test records use exact instance IDs; hybrid association can use parent IDs. One tenant and single editor per project. No authentication, role separation, formal approvals, tamper-proof history or guaranteed future migrations. Supported historical catalogue versions are 0.1.0 through 0.4.5 as explicitly implemented.
 
 ## Build and test
 
-The standalone `index.html` is generated from `template.html` and `catalogue.json` using `python3 workbench/build.py` from the repository root. Review IDs, pack metadata and catalogue classifications are unchanged; do not recycle IDs. Existing importer, validation, storage, project migration and CSV contracts are retained. Explicit consent is still required to acknowledge linked evidence when saving a record. Project format and classifications are unchanged. Catalogue 0.4.4 includes revised predicate warnings and optional same-run native OneDrive evidence in the review evidence signature. Previous acknowledgements remain historical records, not approvals.
+The standalone `index.html` is generated from `template.html` and `catalogue.json` using `python3 workbench/build.py` from the repository root. Review IDs, pack metadata and catalogue classifications are unchanged; do not recycle IDs. Existing importer, validation, storage, project migration and CSV contracts are retained. Explicit consent is still required to acknowledge linked evidence when saving a record. Project format and classifications are unchanged. Catalogue 0.4.5 includes revised predicate warnings and optional same-run native OneDrive evidence in the review evidence signature. Previous acknowledgements remain historical records, not approvals.
 
 Browser matrix: Chromium, Firefox and WebKit use `rc5-browser-test.py`, `storage-test.py`, `journey-test.py`, `management-test.py` and `community-evidence-test.py`. Existing Chromium fixture tests run `smoke-test.py`, `regression-test.py`, `security-test.py` and `combined-test.py`. Tests use synthetic fixtures; they are not live-tenant or production security validation.
 
 The previous validated checkpoint, change history and limitations remain at the [0.6-rc.4 README](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/workbench/README.md), [runtime record](../validation/runtime-acceptance-finma-rc5-2026-12-23.md) and [actual local Workbench acceptance](../validation/workbench-local-acceptance-rc5-2026-12-23.md). The design direction is recorded in [DESIGN-REVIEW.md](DESIGN-REVIEW.md); further UX, formal security/privacy review and stable release remain separate decisions.
 
-### Catalogue 0.4.4
+### Catalogue 0.4.5
 
 When the same latest tenant run reports Maester 3.0.0 and a unique top-level native CIS.M365.7.2.4 result, the linked OneDrive review displays it as optional corroboration. A pass supports the direct setting predicate, not an institutional judgement; a non-pass or ambiguous row requires a direct manual setting check. The imported Swiss Maester verdict is never changed.

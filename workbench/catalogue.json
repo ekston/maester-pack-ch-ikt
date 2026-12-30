@@ -1,5 +1,5 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "items": [
     {
       "id": "CHFINMA.LOG.01",
@@ -942,52 +942,52 @@
     },
     "MP.CHFINMA.1001": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1002": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1003": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1004": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1005": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1006": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1007": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1008": {
       "kind": "Unadmitted evidence lead",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1009": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1010": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     },
     "MP.CHFINMA.1011": {
       "kind": "Provisional reference ambition",
-      "version": "0.2.2-rc.6"
+      "version": "0.2.2-rc.7"
     }
   },
   "candidatePacks": {
     "CHIKT": "0.1.2-rc.6",
     "CHBUND": "0.1.2-rc.4",
-    "CHFINMA": "0.2.2-rc.6"
+    "CHFINMA": "0.2.2-rc.7"
   }
 }

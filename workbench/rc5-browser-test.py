@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     state['records']['CHIKT.REV.07']['evidenceSignature']='old-v0.3-signature'
     for t in state['runs'][0]['tests']:t.pop('tags',None)
     page.get_by_role('button',name='New',exact=True).click()
-    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.4.',exact=False).wait_for()
+    upload('projectFile',state);page.get_by_text('Project migrated from catalogue 0.3.0 to 0.4.5.',exact=False).wait_for()
     page.get_by_role('textbox',name='Search').fill('actual encryption')
     assert 'Technical evidence changed' in page.locator('tbody').inner_text()
     assert 'Closed' in page.locator('tbody').inner_text()
@@ -72,11 +72,11 @@ with sync_playwright() as pw:
         if t['id'] in ('MP.CHFINMA.1007','MP.CHFINMA.1010'):t['result']='Passed'
     for pack in prior['runs'][0]['packs']:
         if pack['code']=='CHFINMA':pack['version']='0.2.2-rc.3'
-    for old_version in ('0.4.0','0.4.1','0.4.2','0.4.3'):
+    for old_version in ('0.4.0','0.4.1','0.4.2','0.4.3','0.4.4'):
         prior['catalogueVersion']=old_version
         page.get_by_role('button',name='New',exact=True).click()
         upload('projectFile',prior)
-        page.get_by_text(f'Project migrated from catalogue {old_version} to 0.4.4.',exact=False).wait_for()
+        page.get_by_text(f'Project migrated from catalogue {old_version} to 0.4.5.',exact=False).wait_for()
         assert save()['records']['CHIKT.REV.07']['owner']=='Endpoint team'
     page.get_by_role('button',name='Evidence & decisions').click()
     page.get_by_role('textbox',name='Search').fill('Are external collaborators confined')

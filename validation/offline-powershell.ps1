@@ -451,19 +451,43 @@ foreach($case in @('roleMissing','roleSubstring','excluded','narrow','bypass','u
     Assert-Equal (Test-MtChfinmaPrivilegedMfaReference) $null "MFA $case"
     Assert-Equal $script:detail.Investigate $true "MFA $case review"
 }
-function Invoke-MtGraphRequest {[CmdletBinding()]param([string]$RelativeUri,[string]$ApiVersion,[string]$Filter,[hashtable]$QueryParameters);if($RelativeUri -like '*roleDefinitions'){$script:privRoles}else{$script:privInstances}}
-function Get-MtEmergencyAccessAccount {[CmdletBinding()]param([object[]]$Account);$script:declared}
+function Invoke-MtGraphRequest {
+    [CmdletBinding()]param([string]$RelativeUri,[string]$ApiVersion,[string]$Filter,[hashtable]$QueryParameters,[string[]]$Select)
+    switch ($RelativeUri) {
+        'roleManagement/directory/roleDefinitions' {$script:privRoles}
+        'roleManagement/directory/roleAssignmentScheduleInstances' {$script:privInstances}
+        'users' {
+            if ($script:userLookupError) {throw 'Synthetic access error'}
+            if ($Filter -notin @("id eq '$userId'","userPrincipalName eq 'emergency@example.invalid'","userPrincipalName eq 'o''neil@example.invalid'")) {throw 'Unexpected user query'}
+            $script:resolvedUsers
+        }
+        default {throw 'Unexpected Graph route'}
+    }
+}
 $ga='62e90394-69f5-4237-9190-012177145e10'
-$script:privRoles=@(@{id=$ga});$script:declared=@()
-$script:privInstances=@(@{id='a';roleDefinitionId=$ga;principalId='user-a';principal=@{id='user-a';'@odata.type'='#microsoft.graph.user'};assignmentType='Activated';endDateTime='2027-01-01T00:00:00Z'})
+$userId='11111111-1111-4111-8111-111111111111'
+$script:privRoles=@(@{id=$ga});$script:resolvedUsers=@();$script:userLookupError=$false
+$script:privInstances=@(@{id='a';roleDefinitionId=$ga;principalId=$userId;principal=@{id=$userId;'@odata.type'='#microsoft.graph.user'};assignmentType='Activated';endDateTime='2027-01-01T00:00:00Z'})
 Assert-Equal (Test-MtChfinmaStandingPrivilegeReference) $true 'Activated assignment'
 $script:privInstances[0].assignmentType='Assigned';$script:privInstances[0].endDateTime=$null
 Assert-Equal (Test-MtChfinmaStandingPrivilegeReference) $null 'Undeclared permanent assignment'
-$script:declared=@(@{ObjectId='user-a';Type='user'})
-Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id='user-a'})) $true 'Declared user emergency assignment'
+$script:resolvedUsers=@(@{id=$userId;userPrincipalName='emergency@example.invalid'})
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $true 'Declared GUID emergency user'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{UserPrincipalName='emergency@example.invalid'})) $true 'Declared UPN emergency user'
 if($script:detail.Result -notmatch 'Mandatory manual review'){throw 'Emergency assurance caveat missing'}
+$script:resolvedUsers[0].userPrincipalName="o'neil@example.invalid"
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{UserPrincipalName="o'neil@example.invalid"})) $true 'Escaped exact UPN'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId;Type='group'})) $null 'Group never establishes user exception'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id='not-a-guid'})) $null 'Malformed identifier'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId;Type='unknown'})) $null 'Unknown type'
+$script:resolvedUsers=@(@{id='22222222-2222-4222-8222-222222222222';userPrincipalName='emergency@example.invalid'})
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Wrong resolved id'
+$script:resolvedUsers=@();Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Missing resolved user'
+$script:resolvedUsers=@(@{id=$userId},@{id=$userId});Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Ambiguous resolution'
+$script:userLookupError=$true;Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Lookup error requires review'
+$script:userLookupError=$false;$script:resolvedUsers=@(@{id=$userId})
 $script:privInstances[0].Remove('endDateTime')
-Assert-Equal (Test-MtChfinmaStandingPrivilegeReference) $null 'Missing end date field cannot pass'
+Assert-Equal (Test-MtChfinmaStandingPrivilegeReference -EmergencyAccessAccounts @(@{Id=$userId})) $null 'Missing end date field cannot pass'
 $script:privInstances=@()
 Assert-Equal (Test-MtChfinmaStandingPrivilegeReference) $null 'Missing assignments'
 function Get-ConnectionInformation {[CmdletBinding()]param();$script:connections}

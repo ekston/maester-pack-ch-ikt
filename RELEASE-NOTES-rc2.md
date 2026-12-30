@@ -6,12 +6,12 @@
 | --- | --- | --- |
 | CH-IKT | 0.1.2-rc.6 | 26 unchanged test IDs |
 | CH-BUND | 0.1.2-rc.4 | 7 unchanged test IDs |
-| CH-FINMA | 0.2.2-rc.6 | 11 IDs; six provisional reference ambitions and five unadmitted evidence leads |
-| Second Reading | 0.8-preview.6 (catalogue 0.4.4) | 65 review prompts, 44 linked Swiss test IDs |
+| CH-FINMA | 0.2.2-rc.7 | 11 IDs; six provisional reference ambitions and five unadmitted evidence leads |
+| Second Reading | 0.8-preview.7 (catalogue 0.4.5) | 65 review prompts, 44 linked Swiss test IDs |
 
 ## Changes
 
-- Stronger direct evidence for privileged MFA, standing privileged assignments and unified audit ingestion; manual exception and operational evidence remain essential.
+- Stronger direct evidence for privileged MFA, standing privileged assignments and unified audit ingestion; manual exception and operational evidence remain essential. Corrects 1003 external-pack compatibility with the actual Maester 3.0.0 module.
 - Optional uniquely identifiable same-run native OneDrive evidence, changed-predicate warnings and unchanged raw machine verdicts in Second Reading.
 - Source and alternative-control qualifications from the 30 December owner review, with no silent promotion of provisional or unadmitted sources.
 - Maintainer QA and ongoing real-world community feedback, rather than commissioned independent reviewer sign-off as a release gate.

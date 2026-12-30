@@ -12,3 +12,11 @@ Local author checks performed against the published preview source tree plus can
 - Remaining: explicit versioned installation/lock verification after release with the normal trust policy. No tenant access or live revised-predicate execution performed. Earlier runtime evidence remains attributable only to the recorded versions.
 
 The open-source community review policy is recorded in [ASSURANCE.md](../ASSURANCE.md). Do not equate synthetic fixtures, scan results, or subsequent absence of issue reports with regulatory conformity.
+
+## Corrective CHFINMA rc.7 / Second Reading 0.8-preview.7 (catalogue 0.4.5)
+
+Operator's privacy-filtered rc.6 acceptance at `8cd8057401f644d2292b2611f75d2d9a230927dd` matched all expected versions, scan/installed digests and 44 exact test IDs; the only failed acceptance criterion was one CHFINMA Error, identified as `MP.CHFINMA.1003` (`TestError`). No NotRun or unknown verdicts. The other 43 observations are not a compliance finding.
+
+Reproduced a concrete `CommandNotFoundException` in 1003 offline using the real pinned Maester 3.0.0 module and synthetic Graph reads. The upstream emergency-account resolver is private, not exported to external packs; the earlier synthetic mock concealed this dependency. The correction resolves individual declared users via exported read-only Graph commands by exact ID or UPN. Groups do not establish individual exceptions; ambiguous, missing, malformed or inaccessible declarations require manual review. No intent, source classification, or test IDs changed.
+
+The revised external-module synthetic regression, native scan (all 44 IDs, valid, Low risk, no warnings/findings), and offline tests passed locally. CHFINMA rc.7 scan digest `sha256:69042f838d1f91bbbc7f2f9b56d81050af420475a5e7886f2647c23d2edffb77`. Require final green CI and corrected installed/runtime acceptance; do not assume the rc.6 user-side error is fixed until rerun. CHIKT/CHBUND content and digests remain unchanged. No raw tenant data used in diagnosis.

@@ -1,3 +1,8 @@
+## 0.2.2-rc.7 (2026-12-30) — runtime correction
+
+- Correct 1003 external-pack compatibility: the upstream emergency-access resolver is private to Maester 3.0.0. Resolve declared individual users by exact ID or UPN using exported read-only Graph calls; unresolved and ambiguous declarations require manual review. Group declarations cannot establish individual emergency exceptions. No admission or intent change.
+- Add native-module external-scope synthetic regression; the previous rc.6 operator run returned one Error (1003), with all 44 IDs, installed versions and digests verified.
+
 ## 0.2.2-rc.6 (2026-12-30) — candidate
 
 - Revise 1001, 1003 and 1004 predicates; keep all IDs, permissions and six/five classifications.

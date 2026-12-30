@@ -14,12 +14,42 @@ function Test-MtChfinmaStandingPrivilegeReference {
         Add-MtTestResultDetail -Result 'No privileged assignment instances evaluated; manual inventory review required.' -Investigate
         return $null
     }
-    $declared=@(Get-MtEmergencyAccessAccount -Account $EmergencyAccessAccounts -ErrorAction Stop)
-    if (@($declared | Where-Object {-not $_.ObjectId -or $_.Type -notin @('user','group')}).Count -gt 0) {
-        Add-MtTestResultDetail -Result 'Declared emergency-account inventory is incomplete.' -Investigate
-        return $null
+    # The upstream emergency-account helper is private to Maester 3.0.0.
+    # Resolve declared users through the public read-only Graph command instead.
+    # Groups never establish an individual permanent-Global-Administrator exception.
+    $declaredUsers=@()
+    $guidPattern='^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$'
+    foreach ($entry in $EmergencyAccessAccounts) {
+        $type=if ($null -ne $entry.Type -and $entry.Type -ne '') {$entry.Type} else {'user'}
+        if ($null -eq $entry -or $type -isnot [string] -or $type -notin @('user','group')) {
+            Add-MtTestResultDetail -Result 'Declared emergency-account configuration is malformed; verify it manually.' -Investigate
+            return $null
+        }
+        if ($type -eq 'group') {continue}
+        $identifier=if ($entry.Id) {$entry.Id} else {$entry.UserPrincipalName}
+        if ($identifier -isnot [string] -or $identifier.Length -gt 256) {
+            Add-MtTestResultDetail -Result 'Declared emergency user identifier is missing or malformed; verify it manually.' -Investigate
+            return $null
+        }
+        if ($identifier -match $guidPattern) {$property='id'}
+        elseif ($identifier -match '^[^\s@]+@[^\s@]+\.[^\s@]+$') {$property='userPrincipalName'}
+        else {
+            Add-MtTestResultDetail -Result 'Declared emergency user identifier is malformed; verify it manually.' -Investigate
+            return $null
+        }
+        $escaped=$identifier.Replace("'","''")
+        try {
+            $resolved=@(Invoke-MtGraphRequest -RelativeUri 'users' -Filter "$property eq '$escaped'" -Select @('id','userPrincipalName') -ErrorAction Stop)
+        } catch {
+            Add-MtTestResultDetail -Result 'Unable to resolve a declared emergency user through Graph; verify the account and read access manually.' -Investigate
+            return $null
+        }
+        if ($resolved.Count -ne 1 -or $resolved[0].id -isnot [string] -or $resolved[0].id -notmatch $guidPattern -or $resolved[0].$property -ne $identifier) {
+            Add-MtTestResultDetail -Result 'Declared emergency user could not be uniquely and exactly resolved; verify it manually.' -Investigate
+            return $null
+        }
+        $declaredUsers += $resolved[0].id
     }
-    $declaredUsers=@($declared | Where-Object {$_.Type -eq 'user'} | ForEach-Object {$_.ObjectId})
     $exceptions=0
     $review=0
     foreach ($a in $privileged) {

@@ -15,7 +15,7 @@
 
 Separate authoritative publishers; recommendation-level independence and exact population/predicate alignment are not established. Microsoft implementation documentation is not independent corroboration. Owner approval of scoped ambition recorded 22 December 2026; additional sources are supporting or historical lineage evidence, not independent admission. See validation/finma-owner-admission-review.md in the repository. Owner re-reviewed 30 December 2026. Publish author-verified evidence and unresolved source/lineage limits transparently; community feedback is ongoing, not a publication prerequisite. No admission upgrade by owner decision alone.
 
-**Scope:** Direct guarded active privileged directory role and principal inventory; uses the Maester EmergencyAccessAccounts setting for declared emergency users. Native CIS comparison only; not all PAM approaches.
+**Scope:** Direct guarded active privileged directory role and principal inventory; uses the Maester EmergencyAccessAccounts setting and public Graph reads for exactly resolved declared emergency users. Native CIS comparison only; not all PAM approaches.
 
 **Limitations:** Accepts activated user/group assignments, time-limited service principal assignments and up to two declared permanent Global Administrator emergency users under the native reference treatment. Count is not a universal recommendation. Empty or incomplete inventories, other standing privileges and unknown assignments require review. Every matched emergency candidate requires separate human review of protection, monitoring and recovery testing. Does not verify approval quality, activation duration, application or Azure roles, effective group-PIM paths or external PAM.
 
