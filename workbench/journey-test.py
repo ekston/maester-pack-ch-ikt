@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     page.goto((p/'index.html').resolve().as_uri())
     assert page.title()=='Second Reading — Security assessment review'
     assert page.get_by_role('heading', name='Second Reading', exact=True).is_visible()
-    assert page.get_by_text('Independent companion for Maester',exact=True).is_visible()
+    assert page.get_by_text('Companion for Swiss Maester',exact=True).is_visible()
     assert page.locator('#overview').is_visible()
     assert page.get_by_role('button',name='Overview',exact=True).get_attribute('aria-current')=='page'
     assert page.get_by_role('complementary',name='Assessment references').is_visible()
