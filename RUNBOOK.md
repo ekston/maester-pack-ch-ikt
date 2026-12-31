@@ -1,5 +1,7 @@
 # Publication runbook
 
+> **31 December 2026:** The current RC2 preview is [published](https://github.com/ekston/maester-pack-ch-ikt/releases/tag/swiss-maester-v0.9.0-rc.2); the scoped RC2 technical and companion acceptance is recorded in [the 30 December checkpoint](validation/candidate-2026-12-30.md). For current remote installation commands, expected versions/digests, final release gates and index submission follow [1.0 release preparation](RELEASE-PREPARATION-1.0.md). This runbook below retains historical RC1/RC5 commands and records; do not use its stale tag, versions or independent-review gate for the next release. The runtime helper remains the supported operator path for a fresh reviewed candidate.
+
 > **Current decision, 30 December 2026:** [Release assurance and community review](ASSURANCE.md) supersedes the historical mandatory commissioned independent-review gate below. Historical checkpoints are preserved; author verification and transparent unresolved source limitations remain required. Do not wait for recruited reviewers or a minimum feedback count.
 
 24 December 2026. Step-by-step for the human-only gates in [PUBLICATION.md](PUBLICATION.md). Run in order. Steps marked *verify* could not be confirmed without a live Maester install or the packs.maester.cloud UI.

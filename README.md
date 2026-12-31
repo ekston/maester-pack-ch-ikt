@@ -20,7 +20,7 @@ It helps you answer three questions:
 
 The project is independent of the Swiss authorities and FINMA. Neither a test result nor an assessment is a compliance certificate, a maturity assessment, or an endorsement of a particular configuration.
 
-> **Candidate build; not a stable release or registry listing.** The published preview `swiss-maester-v0.9.0-rc.1` remains unchanged. This candidate retains CHIKT 0.1.2-rc.6 and CHBUND 0.1.2-rc.4 and revises CHFINMA to 0.2.2-rc.7 and Second Reading to 0.8-preview.7 (catalogue 0.4.5). Maester 3.0.0 is the tested engine. The prior [installed runtime acceptance](validation/runtime-acceptance-finma-rc5-2026-12-23.md) and [actual desktop round trip](validation/second-reading-local-acceptance-2026-12-24.md) apply to their stated versions only. See the [candidate checkpoint](validation/candidate-2026-12-30.md) and [current assurance policy](ASSURANCE.md). Six CHFINMA ambitions remain provisional; five remain unadmitted evidence leads.
+> **Public preview RC2.** Use [`swiss-maester-v0.9.0-rc.2`](https://github.com/ekston/maester-pack-ch-ikt/releases/tag/swiss-maester-v0.9.0-rc.2) with Maester 3.0.0. CHIKT 0.1.2-rc.6 (26 IDs), CHBUND 0.1.2-rc.4 (7), CHFINMA 0.2.2-rc.7 (11), and Second Reading 0.8-preview.7 (catalogue 0.4.5). The [scoped runtime and local acceptance](validation/candidate-2026-12-30.md) matched all 44 expected IDs and pack digests without Error or NotRun. It establishes technical execution, not compliance or full predicate coverage. Six CHFINMA ambitions remain provisional; five remain unadmitted evidence leads. Normal-trust remote installation, stable release and [Maester Packs index](https://packs.maester.cloud/) listing are still to be verified. See [release preparation](RELEASE-PREPARATION-1.0.md) and [assurance](ASSURANCE.md).
 
 ## Choose the relevant pack
 
@@ -32,11 +32,19 @@ The project is independent of the Swiss authorities and FINMA. Neither a test re
 
 The packs can be used separately or together. They can share underlying Maester observations and are not additive measures of coverage. Use your organisation's own applicability analysis, approved policies and evidence requirements.
 
+## Why relatively few FINMA and DLP checks?
+
+FINMA's risk and resilience expectations require evidence of effective controls, not a universal set of Microsoft configuration values. An organisation may achieve the objective through different technical or organisational controls. This project identifies selected scoped observations and reference hardening ambitions, rather than expanding the FINMA label to every sound enterprise setting. Use the wider native Maester suite for general hardening.
+
+DLP is not an on/off setting that establishes adequate protection. [FINMA Guidance 03/2024, section 2.3](https://www.finma.ch/en/news/2024/06/20240607-mm-am-cyberrisiken/) highlights gaps when DLP protects customer or payment-card identifiers but overlooks other critical data. A policy's existence cannot establish relevant data classification, channels, matching, enforcement, exceptions, coverage and operational effectiveness. An organisation might use Purview, non-Microsoft controls or both. The two CHIKT DLP tests (1025/1026) are indicators only; use the [CHFINMA manual assessment](maester-pack-ch-finma/docs/manual-assessment.md) and Second Reading to review critical-data inventory, disclosure paths, alternative controls and actual evidence. The absence of a native Purview policy alone is not a FINMA failure.
+
+The [release preparation](RELEASE-PREPARATION-1.0.md#finma-policy-challenge-scope-and-disposition) records the challenge's limitations and future evidence leads. No universal new configuration mandate was established; this is not proof of complete coverage.
+
 ## Quick start
 
 ### 1. Download and prepare
 
-Download the **complete source archive** of the reviewed version from the [release page](https://github.com/ekston/maester-pack-ch-ikt/releases), not individual test files. Extract it to a private working location. Use the explicitly reviewed preview tag when published; do not install from a moving branch for a repeatable assessment.
+Download the **complete source archive** of the reviewed version from the [release page](https://github.com/ekston/maester-pack-ch-ikt/releases), not individual test files. Extract it to a private working location. Use the explicit RC2 release tag linked above; do not install from a moving branch for a repeatable assessment.
 
 You need:
 
@@ -92,7 +100,7 @@ Do not calculate a compliance percentage from these verdicts, or infer that an a
 
 Maester can be used by itself. Second Reading is useful if the next step is to review applicability, locate supporting evidence, document alternative controls, agree actions and return after the next run.
 
-1. Open `workbench/index.html` from the downloaded archive on an approved device, or download the identical standalone Second Reading HTML release asset once published. No server or sign-in is required. Try the fictional **Demo** first if you want to explore.
+1. Open `workbench/index.html` from the downloaded archive on an approved device, or use a verified identical standalone release asset if provided. No server or sign-in is required. Try the fictional **Demo** first if you want to explore.
 2. Start your own assessment. Import the Maester results JSON **locally** and confirm the review profiles. The first report suggests profiles from recognised test IDs; this is a convenience, not an applicability decision. Selecting a profile does not decide whether the standard applies legally.
 3. Go to **Evidence & decisions**, or use the prioritised queue on **Overview**. Start with evidence gaps and changed observations, not attempts to turn everything green.
 4. For a review item, check the original source, the linked observations and their limitations. Record applicable scope, local policy, evidence references/dates, alternative rationale, owner, due date, next action, outcome and follow-up status. A local decision never changes the imported Maester result. Select **Acknowledge the current linked technical snapshot** deliberately after reviewing it; unrelated edits retain the previous acknowledgement and any evidence-change warning.
@@ -117,4 +125,4 @@ Rather than weakening the collaboration architecture to obtain a pass, inspect t
 
 The original code is MIT-licensed. Source publications retain their respective terms.
 
-For maintainers: [handover](HANDOVER.md), [release runbook](RUNBOOK.md), [validation](validation/README.md), and the [prior README at the validated documentation checkpoint](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/README.md) preserve technical and release history. The application identity is agreed for the preview. Tagged release, remote installation verification and independent source/security review remain open.
+For maintainers: [handover](HANDOVER.md), [release runbook](RUNBOOK.md), [validation](validation/README.md), and the [prior README at the validated documentation checkpoint](https://github.com/ekston/maester-pack-ch-ikt/blob/69b2b42346e5a5cf90249fee0a6b5faddddd0e7b/README.md) preserve technical and release history. The application identity is agreed for the preview. RC2 preview has been published; normal-trust remote installation verification, the maintainer's stable release decision, and index acceptance remain open. Independent community feedback is welcome; it is not a prerequisite or an endorsement.
